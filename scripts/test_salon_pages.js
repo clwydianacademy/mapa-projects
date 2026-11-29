@@ -69,8 +69,8 @@ test("salon on: site/ holds the fourteen salon pages and nothing else of a salon
 test("salon on: every academy page links to the salon; nothing unconfirmed is indexed or in the sitemap; robots is as it was", () => {
   const html = walk(SITE, []).filter((f) => f.endsWith(".html"));
   assert.ok(html.length >= 71);
-  assert.match(read(SITE, "index.html"), /<a href="\/salon\/">Our Salon<\/a>/);
-  assert.match(read(SITE, path.join("cy", "index.html")), /<a href="\/cy\/salon\/">Ein Salon<\/a>/);
+  assert.match(read(SITE, "index.html"), /<a (?:class="nav-link" )?href="\/salon\/">Our Salon<\/a>/);
+  assert.match(read(SITE, path.join("cy", "index.html")), /<a (?:class="nav-link" )?href="\/cy\/salon\/">Ein Salon<\/a>/);
   for (const p of PAGES) assert.match(read(SITE, path.join(p, "index.html")), /<meta name="robots" content="noindex/, p + " is indexable while the salon's values are unconfirmed");
   assert.ok(!/clwydianacademy\.co\.uk\/(cy\/)?salon\//.test(read(SITE, "sitemap.xml")), "the sitemap lists a salon page");
   assert.equal(read(SITE, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: https://www.clwydianacademy.co.uk/sitemap.xml\n");
@@ -106,8 +106,8 @@ test("preview: the fourteen salon pages (seven, in both languages) are built, wi
 });
 
 test("preview: the nav item is 'Our Salon' / 'Ein Salon' on every page, and both navs have the same number of links", () => {
-  assert.match(read(PREVIEW, "index.html"), /<a href="\/salon\/">Our Salon<\/a>/);
-  assert.match(read(PREVIEW, "cy/index.html"), /<a href="\/cy\/salon\/">Ein Salon<\/a>/);
+  assert.match(read(PREVIEW, "index.html"), /<a (?:class="nav-link" )?href="\/salon\/">Our Salon<\/a>/);
+  assert.match(read(PREVIEW, "cy/index.html"), /<a (?:class="nav-link" )?href="\/cy\/salon\/">Ein Salon<\/a>/);
   // SINCE ROUND D3 (29 Nov 2026) the salon's pages wear the salon's own header, not the academy's
   // nav: the brand goes to the salon's front page, "The academy" goes back, Book is far right, and
   // the page you are on is marked. The academy's pages still say "Our Salon" (asserted above).

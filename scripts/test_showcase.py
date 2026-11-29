@@ -196,7 +196,9 @@ def t_vercel():
             assert "Bod Hyfryd" not in h
     assert n >= 60
     assert "<loc>" not in open(os.path.join(copy, "site", "sitemap.xml")).read(), "a preview deployment has a sitemap with pages in it"
-    home = open(os.path.join(copy, "site", "index.html"), encoding="utf-8").read()
+    # read from a page that still wears the old chrome: since 29 Nov 2026 the home page, the courses page
+    # and the CPD calendar wear the design system and carry its own nav (scripts/academy_browser.mjs)
+    home = open(os.path.join(copy, "site", "about", "index.html"), encoding="utf-8").read()
     nav = re.findall(r'<a href="([^"]+)"(?: aria-current="page")?>', home[home.index('<nav class="site-nav"'):home.index("</nav>")])
     assert nav == ["/courses/", "/apprenticeships/", "/funding/", "/salon/", "/work/", "/about/", "/contact/"], f"the trimmed nav is not the seven proposed: {nav}"
     foot = home[home.index('<footer class="site-footer">'):]
@@ -237,9 +239,11 @@ def t_preview_home():
     assert BUILD.returncode == 0, BUILD.stderr[-400:]
     for rel, lang in (("index.html", "en"), ("cy/index.html", "cy")):
         h = read(rel)
-        assert h.count('class="sc-path"') == 3, f"{rel}: not three paths"
-        for href in ((("/courses/", "/salon/", "/work/") if lang == "en" else ("/cy/cyrsiau/", "/cy/salon/", "/cy/gwaith/"))):
-            assert f'<a class="sc-path" href="{href}">' in h, f"{rel}: no path to {href}"
+        # RESTATED 29 Nov 2026 (Mark: "replace them please"): the home page is the academy home in the design
+        # system, with four audience buttons, and no longer the showcase's three paths.
+        assert h.count('<a class="audience"') == 4, f"{rel}: not four audience buttons"
+        for href in ((("/courses/?who=new", "/for-salons/", "/apprenticeships/", "/salon/") if lang == "en" else ("/cy/cyrsiau/?who=new", "/cy/i-salonau/", "/cy/prentisiaethau/", "/cy/salon/"))):
+            assert f'href="{href}"' in h, f"{rel}: no way to {href}"
         assert len(re.findall(r"<h1[ >]", h)) == 1
         assert "fonts.googleapis.com" not in h and "fonts.gstatic.com" not in h, f"{rel}: asks a font service"
         assert 'hreflang="en-GB"' in h and 'hreflang="x-default"' in h
@@ -247,7 +251,7 @@ def t_preview_home():
             assert re.search(r'width="\d+" height="\d+"', img), f"{rel}: an image has no size: {img[:80]}"
             assert re.search(r'alt="[^"]*"', img), f"{rel}: an image has no alt"
         assert "illustration" in h or "darlunio" in h, f"{rel}: stock photographs are not labelled as illustration"
-        assert "St Asaph Business Park" in h or "Parc Busnes Llanelwy" in h
+        assert "St Asaph" in h or "Llanelwy" in h
         assert "Unit N" not in h and "Uned N" not in h and "LL17 0LJ" not in h, f"{rel}: the placeholder unit or postcode is printed"
 
 def t_preview_every_page():
@@ -347,7 +351,7 @@ for name, fn in [
     ("Vercel: production builds nothing; a preview builds everything on, marked, noindex, gaps shown as [TBC], seven-item nav", t_vercel),
     ("structured data: review, aggregateRating, additionalType and FAQPage each stop the build", t_ld),
     ("hreflang: a missing pair, a one-way pair, a wrong canonical and a shared path each stop the build", t_hreflang),
-    ("preview: the home page has three paths, sized images, no font service, and no placeholder address — EN and CY", t_preview_home),
+    ("preview: the home page has four audience buttons, sized images, no font service, and no placeholder address — EN and CY", t_preview_home),
     ("preview: every page carries the statutory line and no FAQPage, review markup or third-party font", t_preview_every_page),
     ("preview: HairSalon carries only confirmed values; one address feeds footer and JSON-LD", t_preview_salon_ld),
     ("preview: the learner-work page has four courses, placeholders, no pair, and is in the sitemap", t_preview_work),

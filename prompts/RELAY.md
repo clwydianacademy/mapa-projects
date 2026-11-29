@@ -4535,3 +4535,29 @@ Seven pages, in English and Welsh, at `/design/academy/courses/<unit>/` (e.g. `/
 
 ### WELSH FOR REVIEW
 "Cipolwg" · "Oriau" · "Oriau dysgu dan arweiniad" · "Asesu" · "Beth sydd ei angen arnoch" · "Nodyn pris" · "9am i 5pm, ynghyd â dysgu o bell dan arweiniad" · "Lefel {n} (Dyfarniad)" · "Dyddiadau yn 2027" · "Dyddiadau ar gyfer …" · "Pob dyddiad" · "Diwrnod" · "Pob cwrs" · "Beth mae’r cwrs yn ei gynnwys" · "Darllen tudalen lawn y cwrs" · "I steilwyr cymwysedig." · "Ar agor i bawb. Nid oes angen cymhwyster."
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"replace them please"
+
+### REPORT — 29 Nov 2026 — THE ACADEMY HOME, COURSES PAGE AND CPD CALENDAR ARE THE NEW DESIGN, LIVE
+`/`, `/courses/`, `/courses/cpd-calendar/` and their Welsh twins are now built by `design_academy.restyle()`: the old page's head is kept (title, description, canonical, hreflang, structured data) and the body is new. Every CPD card and every calendar date carries "Register interest", which opens the enquiry form with the course and date written in. The footer line is the one every live page carries (ruling of 11 Sep).
+
+**Not replaced** (old design, still linked from the new pages): the ten individual course pages, For salon owners, Apprenticeships, Funding, About, Contact, guides. The seven CPD course pages in the new design stay preview-only at `/design/academy/courses/<unit>/` until they carry the course description.
+
+**What the old pages said that the new ones do not**: the old home's longer sections (statistics, founder copy, funding summary) and the old courses page's prose are gone from these three pages. The source files are still in `website/_src/pages/`.
+
+**Guards restated, not removed**
+- `test_showcase.py`: the preview home is asserted to have four audience buttons (was the showcase's three paths, superseded by this instruction); the seven-item nav is read from `/about/`, which still wears the old chrome.
+- `test_salon_pages.js`: the "Our Salon" nav link may carry `class="nav-link"`.
+- The course filters are a labelled group, not a `<form>`: `check_forms` rightly refused a form that posts nowhere.
+- `test_showcase` also caught the home's stock photograph with no "for illustration" label; a caption was added.
+
+**Checked on the production build**: `academy_browser.mjs` 302, `salon_browser.mjs` 316, `test_design.py` 97, `test_showcase.py` 17, `test_salon_pages.js` 15, `test_enquiry.js` 23; `check_claims`, `check_links`, `check_locale`, `check_forms`, `check_dates` clean.
+
+### NEEDS A HUMAN
+- The live site is now two designs: these three pages and the salon in the new one, every other academy page in the old one, until the rest are rebuilt.
+- With the showcase switch on, the showcase's three-path home page no longer appears; the academy home takes its place.
+
+### WELSH FOR REVIEW
+- Now LIVE and unreviewed: every string listed under the two D5 reports above.
+- New: "Mae’r ffotograff hwn at ddibenion darlunio. Nid gwaith dysgwr yr academi ydyw." · nav label "Ein Salon" (was "Y salon" on the preview).

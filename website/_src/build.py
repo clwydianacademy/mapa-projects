@@ -20,6 +20,7 @@ import cpd   # everything rendered from _data/cpd-2027.json
 import salon # the training salon's pages, rendered from _data/salon/policy.json
 import salon_design # …and, since round D3, their bodies in the design system of 29 Nov 2026
 import showcase # the three-path home page, learner work, Find us, the statutory footer — behind its own switch
+import design_academy # the academy home, courses page and CPD calendar in the design system (round D5)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -434,10 +435,11 @@ def build():
         pages += showcase.portfolio_pages(preview=PREVIEW)     # /work/<slug>/, one pair of pages per learner portfolio
     else:
         showcase.remove_assets(OUT)
-    if SALON_ON:
-        # the salon pages' stylesheet, script, fonts and photographs (the design system's own)
-        import design
-        design.copy_assets(OUT)
+    # the design system's stylesheet, script, fonts and photographs: the salon pages and the academy's
+    # home, courses and CPD calendar wear it
+    import design
+    design.copy_assets(OUT)
+    if True:
         design.copy_photos(OUT)
         if not SHOWCASE_ON:
             showcase.copy_photos(OUT)                      # the approved photographs live with the showcase; ONLY they are taken
@@ -523,6 +525,12 @@ def build():
                 # live page already carries (Mark's ruling of 11 Sep 2026: the footer stays as it is).
                 legal = ('<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=PREVIEW) + "</span>") if SHOWCASE_ON else CHROME[loc]["legal"][page.get("legal") or "plain"]
                 html = salon_design.restyle(html, page, loc, SITE, PREVIEW, SHOWCASE_ON, legal)
+            elif page.get("key") in design_academy.KEYS:
+                # ROUND D5 (Mark, 29 Nov 2026: "replace them please"): the academy home, the courses page and the
+                # CPD calendar wear the design system. The head is kept; the body is new. The footer line is the
+                # one every live page carries, or the full statutory line when the showcase is on.
+                legal = ('<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=PREVIEW) + "</span>") if SHOWCASE_ON else CHROME[loc]["legal"][page.get("legal") or "plain"]
+                html = design_academy.restyle(html, page["key"], loc, legal)
             elif SHOWCASE_ON and (is_showcase(page) or page.get("generated") == "showcase-portfolio"):
                 # …and so do the learner-work gallery and its portfolios: their own body, the new chrome.
                 html = salon_design.restyle_work(html, loc, SITE, PREVIEW, '<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=PREVIEW) + "</span>",
@@ -548,8 +556,7 @@ def build():
                      ribbon, {loc: showcase.legal_line(loc, SITE, tbc=True) for loc in LOCALES})
         # THE ACADEMY IN THE NEW DESIGN, a first slice for approval (round D5): preview only, at
         # /design/academy/. No live academy page is replaced.
-        import design_academy
-        design_academy.build(OUT, write, ribbon, {loc: showcase.legal_line(loc, SITE, tbc=True) for loc in LOCALES})
+        design_academy.build(OUT, write, ribbon, {loc: '<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=True) + "</span>" for loc in LOCALES})
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']

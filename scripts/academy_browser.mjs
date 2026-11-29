@@ -34,7 +34,7 @@ const diplomas = JSON.parse(readFileSync(path.join(REPO, '_data/courses.json'), 
 const units = new Set(cpd.cohorts.map((c) => c.unit)).size;
 const TOTAL = units + diplomas.length;
 const axePath = [path.join(REPO, 'node_modules/axe-core/axe.min.js'), '/tmp/claude-0/-home-user/b7783828-5981-52ae-b32b-0fd9c15f098e/scratchpad/axe/node_modules/axe-core/axe.min.js'].find((p) => existsSync(p));
-const PAGES = [['home', '/design/academy/', '/cy/design/academy/'], ['courses', '/design/academy/courses/', '/cy/design/academy/courses/'], ['calendar', '/design/academy/cpd-calendar/', '/cy/design/academy/cpd-calendar/'],
+const PAGES = [['home', '/', '/cy/'], ['courses', '/courses/', '/cy/cyrsiau/'], ['calendar', '/courses/cpd-calendar/', '/cy/cyrsiau/calendr-dpp/'],
   ...[...new Set(cpd.cohorts.map((c) => c.unit))].sort().map((u) => [`course ${u}`, `/design/academy/courses/${u.toLowerCase()}/`, `/cy/design/academy/courses/${u.toLowerCase()}/`])];
 
 let passed = 0; let failed = 0;
@@ -61,7 +61,8 @@ try {
       await page.goto(B + url);
       check(await page.locator('h1').count() === 1, `${id}: one H1`);
       check(await page.getAttribute('html', 'lang') === (loc === 'en' ? 'en-GB' : 'cy'), `${id}: the page says its language`);
-      check((await page.getAttribute('meta[name=robots]', 'content')).includes('noindex'), `${id}: not for search engines`);
+      if (name.startsWith('course ')) check((await page.getAttribute('meta[name=robots]', 'content')).includes('noindex'), `${id}: not for search engines`);
+      else check(await page.locator('link[rel=canonical]').count() === 1 && (await page.title()).length > 10, `${id}: the page keeps its title and canonical address`);
       const other = await page.getAttribute('a.lang-switch', 'href');
       check(other === (loc === 'en' ? cy : en), `${id}: the language switch goes to the same page in the other language`, other);
       const header = await page.evaluate(() => getComputedStyle(document.querySelector('.site-header')).backgroundColor);
@@ -93,18 +94,18 @@ try {
 
   // ---- the home page ----
   const { page } = desk;
-  await page.goto(B + '/design/academy/');
+  await page.goto(B + '/');
   check(await page.locator('.audiences a.audience').count() === 4, 'home: four audience buttons');
   const first = await page.evaluate(() => [...document.querySelectorAll('#next .card')].map((c) => c.querySelector('h3').textContent.trim()));
   const want = [...cpd.cohorts].sort((a, b) => a.dates[0].localeCompare(b.dates[0])).slice(0, 3).map((c) => c.title_en);
   check(JSON.stringify(first) === JSON.stringify(want), 'home: the next three CPD dates are the data file\'s first three', `${first} / ${want}`);
   check((await page.locator('#status').innerText()).includes('in progress'), 'home: approval is stated as in progress');
   await page.locator('.audiences a.audience').first().click();
-  check(page.url().endsWith('/design/academy/courses/?who=new'), 'home: "Start a career" opens the courses already filtered', page.url());
+  check(page.url().endsWith('/courses/?who=new'), 'home: "Start a career" opens the courses already filtered', page.url());
   check(await page.locator('#course-cards [data-course]:visible').count() === diplomas.filter((d) => d.who === 'new').length, 'courses: arriving with ?who=new shows only those courses');
 
   // ---- the courses page: filters ----
-  await page.goto(B + '/design/academy/courses/');
+  await page.goto(B + '/courses/');
   check(await page.locator('#course-cards [data-course]').count() === TOTAL, `courses: every course is a card (${TOTAL})`);
   check((await page.locator('.filters .count').innerText()).includes(String(TOTAL)), 'courses: the count says how many');
   await page.locator('label[for=f-type-cpd]').click();
@@ -120,12 +121,12 @@ try {
   const real = new Set(cpd.cohorts.map((c) => `£${c.price}`));
   check(prices.length === units && prices.every((p) => real.has(p)), 'courses: every CPD price is one from the data file', prices.join(' '));
   const nojs = await open({ javaScriptEnabled: false });
-  await nojs.page.goto(B + '/design/academy/courses/?type=cpd');
+  await nojs.page.goto(B + '/courses/?type=cpd');
   check(await nojs.page.locator('#course-cards [data-course]:visible').count() === TOTAL, 'courses: with JavaScript off every course is listed');
   check(!(await nojs.page.locator('.filters').isVisible()), 'courses: with JavaScript off there are no dead filter buttons');
 
   // ---- the calendar ----
-  await page.goto(B + '/design/academy/cpd-calendar/');
+  await page.goto(B + '/courses/cpd-calendar/');
   check(await page.locator('.calendar tbody tr').count() === cpd.cohorts.length, `calendar: every cohort is a row (${cpd.cohorts.length})`);
   const months = await page.locator('.month').count();
   check(months === new Set(cpd.cohorts.map((c) => c.dates[0].slice(0, 7))).size && await page.locator('.tabs a').count() === months, 'calendar: one block and one jump link for each month with a start');
@@ -133,11 +134,11 @@ try {
 
   // ---- register interest: every CPD course and every date opens the enquiry form already filled in ----
   check(await page.locator('.calendar .interest').count() === cpd.cohorts.length, 'calendar: every date has a Register interest button');
-  await page.goto(B + '/design/academy/courses/');
+  await page.goto(B + '/courses/');
   check(await page.locator('#course-cards [data-type=cpd] .interest').count() === units, 'courses: every CPD card has a Register interest button');
   const top = await page.evaluate(() => { const a = document.querySelector('#course-cards [data-type=cpd] .interest'); a.scrollIntoView({ block: 'center' }); const r = a.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest('a') === a; });
   check(top, 'courses: the button is what a click lands on, not the card behind it');
-  await page.goto(B + '/design/academy/cpd-calendar/');
+  await page.goto(B + '/courses/cpd-calendar/');
   const firstCohort = [...cpd.cohorts].sort((a, b) => a.dates[0].localeCompare(b.dates[0]))[0];
   await page.locator('.calendar .interest').first().click();
   await page.waitForLoadState();
@@ -147,7 +148,7 @@ try {
   check(msg.includes(firstCohort.title_en) && msg.includes('2027'), 'register interest: the course and its start date are already in the message', msg);
   await page.goto(B + '/contact/?course=' + encodeURIComponent('<img src=x onerror=alert(1)>') + '#register');
   check(!(await page.locator('[name=message]').inputValue()).includes('<') && await page.locator('main img[src=x]').count() === 0, 'register interest: an address somebody tampered with cannot put markup on the page');
-  await page.goto(B + '/cy/design/academy/cpd-calendar/');
+  await page.goto(B + '/cy/cyrsiau/calendr-dpp/');
   await page.locator('.calendar .interest').first().click();
   await page.waitForLoadState();
   check(new URL(page.url()).pathname === '/cy/cysylltu/' && (await page.locator('[name=message]').inputValue()).startsWith('Hoffwn'), 'register interest: the Welsh page goes to the Welsh form, in Welsh');
@@ -160,9 +161,9 @@ try {
     const txt = await page.locator('main').innerText();
     check(txt.includes(`£${mine[0].price}`) && txt.includes(String(mine[0].glh)) && txt.includes(mine[0].assessment_en), `course ${u}: price, hours and assessment are the data file's`);
   }
-  await page.goto(B + '/design/academy/courses/');
+  await page.goto(B + '/courses/');
   await page.locator('#course-cards [data-type=cpd] h3 a').first().click();
-  check(/\/design\/academy\/courses\/[a-z0-9]+\/$/.test(new URL(page.url()).pathname), 'courses: a CPD card opens its course page in the new design', page.url());
+  check(/^\/courses\/[a-z0-9-]+\/$/.test(new URL(page.url()).pathname) && await page.locator('h1').count() === 1, 'courses: a CPD card opens its course page', page.url());
 
   check(errors.length === 0, 'no script error and no missing file on any page', errors.join(' | '));
 } finally { await browser.close(); server.close(); }

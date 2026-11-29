@@ -591,3 +591,5 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .page-top .hero-line .price { color: var(--white); }
 @media (min-width: 761px) { .ds .course-dates th:nth-child(1) { width: 18%; } .ds .course-dates th:nth-child(2) { width: 14%; } .ds .course-dates th:nth-child(3) { width: 40%; } .ds .course-dates th:nth-child(4) { width: 10%; } .ds .course-dates th:nth-child(5) { width: 18%; } }
 .ds .course-dates tbody th { font-family: var(--font-text); font-size: 1.0625rem; }
+.ds figure.illus { margin: 0; }
+.ds figure.illus figcaption { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--grey-700); }

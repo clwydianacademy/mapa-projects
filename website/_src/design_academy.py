@@ -19,14 +19,16 @@ another on the same page.
 import html
 import json
 import os
+import re
 
 import cpd
 import showcase
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "..", "..")
-BASE = {"en": "/design/academy/", "cy": "/cy/design/academy/"}
-PATHS = {k: {"en": BASE["en"] + s, "cy": BASE["cy"] + s} for k, s in (("home", ""), ("courses", "courses/"), ("calendar", "cpd-calendar/"))}
+PATHS = {"home": {"en": "/", "cy": "/cy/"}, "courses": {"en": "/courses/", "cy": "/cy/cyrsiau/"}, "calendar": {"en": "/courses/cpd-calendar/", "cy": "/cy/cyrsiau/calendr-dpp/"}}
+KEYS = {"home": "home", "courses": "courses", "cpd-calendar": "calendar"}          # pages.json key -> the page here
+UNIT_BASE = {"en": "/design/academy/courses/", "cy": "/cy/design/academy/courses/"}   # the CPD course pages: still preview only
 REAL = {"apprenticeships": {"en": "/apprenticeships/", "cy": "/cy/prentisiaethau/"}, "for_salons": {"en": "/for-salons/", "cy": "/cy/i-salonau/"}, "funding": {"en": "/funding/", "cy": "/cy/ffioedd-a-chyllid/"},
         "about": {"en": "/about/", "cy": "/cy/amdanom/"}, "contact": {"en": "/contact/", "cy": "/cy/cysylltu/"}, "salon": {"en": "/salon/", "cy": "/cy/salon/"}, "privacy": {"en": "/privacy/", "cy": "/cy/preifatrwydd/"}}
 MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -37,12 +39,12 @@ e = html.escape
 T = {
  "en": {
   "skip": "Skip to the page", "brand_small": "Academy", "menu": "Menu", "main": "Main", "other": "Cymraeg", "find": "Find a course",
-  "nav": [("courses", "Courses"), ("calendar", "CPD calendar"), ("apprenticeships", "Apprenticeships"), ("for_salons", "For salon owners"), ("salon", "The salon"), ("contact", "Contact")],
+  "nav": [("courses", "Courses"), ("calendar", "CPD calendar"), ("apprenticeships", "Apprenticeships"), ("for_salons", "For salon owners"), ("salon", "Our Salon"), ("contact", "Contact")],
   "eyebrow": "Hairdressing training · St Asaph", "h1": "Train for the salon floor.", "line": "Diplomas, CPD and apprenticeships, taught in a working training salon.",
   "audience_h": "Where would you like to start?", "audience": [("Start a career", "Level 2 and Level 3 diplomas", "courses", "?who=new"), ("Develop as a stylist", "CPD for qualified stylists", "courses", "?who=qualified"), ("Train my team", "CPD and apprentices for salon owners", "for_salons", ""), ("Apprenticeships", "Earn while you learn", "apprenticeships", "")],
   "next_h": "Next CPD dates", "all_dates": "See every date", "families_h": "What we teach",
   "families": [("Diplomas", "Level 2 and Level 3, for a career in hair or barbering.", "courses", "?type=diploma"), ("CPD units", "One to ten days, for qualified stylists.", "courses", "?type=cpd"), ("Apprenticeships", "Work in a salon and train with us.", "apprenticeships", "")],
-  "salon_h": "Learn in a working salon", "salon_p": "Our learners work on real clients in the academy’s own training salon, with a qualified educator checking every appointment.", "salon_a": "See the salon",
+  "salon_h": "Learn in a working salon", "salon_p": "Our learners work on real clients in the academy’s own training salon, with a qualified educator checking every appointment.", "salon_a": "See the salon", "illus": "This photograph is for illustration. It is not the work of an academy learner.",
   "status_h": "Where we are with approval", "status_p": "VTCT centre approval is in progress. Until it is granted, our CPD masterclasses are mapped to VTCT unit standards and are not yet regulated qualifications. We will say so here the day that changes.",
   "faq_h": "Questions", "faq": [("Who are the courses for?", "Adults starting a career in hair or barbering, and qualified stylists adding a skill."), ("Where do you teach?", "In St Asaph, Denbighshire, in the academy’s own training salon. There is free parking."), ("How many learners are in a group?", "{seats} at most on each CPD course."), ("How do I pay?", "Fees and the ways to pay are on the fees and funding page.")],
   "fees": "Fees and funding",
@@ -55,16 +57,16 @@ T = {
   "glance_h": "At a glance", "g_level": "Level", "g_hours": "Hours", "g_glh": "Guided learning hours", "g_assess": "Assessment", "g_need": "What you need", "g_includes": "Price note", "hours": "9am to 5pm, plus guided distance learning", "level_award": "Level {n} (Award)", "level_n": "Level {n}",
   "dates_h": "Dates in 2027", "dates_cap": "Dates for {c}", "col_days": "Every date", "col_day": "Day", "back": "All courses", "more_h": "What the course covers", "more_a": "Read the full course page", "who_cpd": "For qualified stylists.", "who_open": "Open to everyone. No qualification needed.", "month_cap": "CPD courses starting in {m}", "chips": "Show",
   "f_academy": "The academy", "f_salon": "The salon", "f_contact": "Contact", "about": "About", "privacy": "Privacy", "salon_home": "The training salon", "salon_prices": "Services and prices",
-  "proto": "A first slice of the academy in the new design, for approval. The live academy pages are unchanged.",
+  "proto": "A CPD course page in the new design, for approval. It is not on the live site.",
  },
  "cy": {
   "skip": "Neidio i’r dudalen", "brand_small": "Academi", "menu": "Dewislen", "main": "Prif", "other": "English", "find": "Dod o hyd i gwrs",
-  "nav": [("courses", "Cyrsiau"), ("calendar", "Calendr DPP"), ("apprenticeships", "Prentisiaethau"), ("for_salons", "I berchnogion salon"), ("salon", "Y salon"), ("contact", "Cysylltu")],
+  "nav": [("courses", "Cyrsiau"), ("calendar", "Calendr DPP"), ("apprenticeships", "Prentisiaethau"), ("for_salons", "I berchnogion salon"), ("salon", "Ein Salon"), ("contact", "Cysylltu")],
   "eyebrow": "Hyfforddiant trin gwallt · Llanelwy", "h1": "Hyfforddwch ar gyfer llawr y salon.", "line": "Diplomâu, DPP a phrentisiaethau, wedi’u dysgu mewn salon hyfforddi sy’n gweithio.",
   "audience_h": "Ble hoffech chi ddechrau?", "audience": [("Dechrau gyrfa", "Diplomâu Lefel 2 a Lefel 3", "courses", "?who=new"), ("Datblygu fel steilydd", "DPP i steilwyr cymwysedig", "courses", "?who=qualified"), ("Hyfforddi fy nhîm", "DPP a phrentisiaid i berchnogion salon", "for_salons", ""), ("Prentisiaethau", "Ennill wrth ddysgu", "apprenticeships", "")],
   "next_h": "Dyddiadau DPP nesaf", "all_dates": "Gweld pob dyddiad", "families_h": "Yr hyn rydym yn ei ddysgu",
   "families": [("Diplomâu", "Lefel 2 a Lefel 3, ar gyfer gyrfa mewn gwallt neu farbro.", "courses", "?type=diploma"), ("Unedau DPP", "Un i ddeg diwrnod, i steilwyr cymwysedig.", "courses", "?type=cpd"), ("Prentisiaethau", "Gweithio mewn salon a hyfforddi gyda ni.", "apprenticeships", "")],
-  "salon_h": "Dysgu mewn salon sy’n gweithio", "salon_p": "Mae ein dysgwyr yn gweithio ar gleientiaid go iawn yn salon hyfforddi’r academi ei hun, gydag addysgwr cymwysedig yn gwirio pob apwyntiad.", "salon_a": "Gweld y salon",
+  "salon_h": "Dysgu mewn salon sy’n gweithio", "salon_p": "Mae ein dysgwyr yn gweithio ar gleientiaid go iawn yn salon hyfforddi’r academi ei hun, gydag addysgwr cymwysedig yn gwirio pob apwyntiad.", "salon_a": "Gweld y salon", "illus": "Mae’r ffotograff hwn at ddibenion darlunio. Nid gwaith dysgwr yr academi ydyw.",
   "status_h": "Ble rydym ni gyda chymeradwyaeth", "status_p": "Mae cymeradwyaeth canolfan VTCT ar y gweill. Hyd nes y caiff ei rhoi, mae ein dosbarthiadau meistr DPP wedi’u mapio i safonau unedau VTCT ac nid ydynt eto’n gymwysterau rheoledig. Byddwn yn dweud hynny yma y diwrnod y bydd hynny’n newid.",
   "faq_h": "Cwestiynau", "faq": [("I bwy mae’r cyrsiau?", "Oedolion sy’n dechrau gyrfa mewn gwallt neu farbro, a steilwyr cymwysedig sy’n ychwanegu sgìl."), ("Ble rydych chi’n dysgu?", "Yn Llanelwy, Sir Ddinbych, yn salon hyfforddi’r academi ei hun. Mae parcio am ddim."), ("Faint o ddysgwyr sydd mewn grŵp?", "{seats} ar y mwyaf ar bob cwrs DPP."), ("Sut ydw i’n talu?", "Mae’r ffioedd a’r ffyrdd o dalu ar y dudalen ffioedd a chyllid.")],
   "fees": "Ffioedd a chyllid",
@@ -77,7 +79,7 @@ T = {
   "glance_h": "Cipolwg", "g_level": "Lefel", "g_hours": "Oriau", "g_glh": "Oriau dysgu dan arweiniad", "g_assess": "Asesu", "g_need": "Beth sydd ei angen arnoch", "g_includes": "Nodyn pris", "hours": "9am i 5pm, ynghyd â dysgu o bell dan arweiniad", "level_award": "Lefel {n} (Dyfarniad)", "level_n": "Lefel {n}",
   "dates_h": "Dyddiadau yn 2027", "dates_cap": "Dyddiadau ar gyfer {c}", "col_days": "Pob dyddiad", "col_day": "Diwrnod", "back": "Pob cwrs", "more_h": "Beth mae’r cwrs yn ei gynnwys", "more_a": "Darllen tudalen lawn y cwrs", "who_cpd": "I steilwyr cymwysedig.", "who_open": "Ar agor i bawb. Nid oes angen cymhwyster.", "month_cap": "Cyrsiau DPP sy’n dechrau ym mis {m}", "chips": "Dangos",
   "f_academy": "Yr academi", "f_salon": "Y salon", "f_contact": "Cysylltu", "about": "Amdanom", "privacy": "Preifatrwydd", "salon_home": "Y salon hyfforddi", "salon_prices": "Gwasanaethau a phrisiau",
-  "proto": "Rhan gyntaf yr academi yn y dyluniad newydd, i’w chymeradwyo. Nid yw tudalennau byw’r academi wedi newid.",
+  "proto": "Tudalen cwrs DPP yn y dyluniad newydd, i’w chymeradwyo. Nid yw ar y wefan fyw.",
  },
 }
 
@@ -112,7 +114,7 @@ def footer(loc, legal):
     t = T[loc]; li = lambda href, lab: '<li><a href="%s">%s</a></li>' % (href, e(lab))
     col = lambda h, links: "<div><h2>%s</h2><ul>%s</ul></div>" % (e(h), links)
     return ('<footer class="site-footer site-footer--navy"><div class="wrap"><div class="cols"><div><a class="brand" href="%s"><img src="/assets/img/seal.svg" width="40" height="40" alt=""><span>Clwydian<small>%s</small></span></a></div>%s%s%s</div>'
-            '<div class="legal"><p><span class="sc-legal">%s</span></p></div></div></footer>') % (PATHS["home"][loc], e(t["brand_small"]),
+            '<div class="legal"><p>%s</p></div></div></footer>') % (PATHS["home"][loc], e(t["brand_small"]),
             col(t["f_academy"], "".join(li(link(k, loc), lab) for k, lab in t["nav"][:4]) + li(link("funding", loc), t["fees"]) + li(link("about", loc), t["about"])),
             col(t["f_salon"], li(link("salon", loc), t["salon_home"]) + li(link("salon", loc) + ("prices/" if loc == "en" else "prisiau/"), t["salon_prices"])),
             col(t["f_contact"], li(link("contact", loc), t["nav"][-1][1]) + li(link("privacy", loc), t["privacy"])), legal)
@@ -129,7 +131,7 @@ def records(loc):
         if c["unit"] in seen: continue
         seen[c["unit"]] = True
         days = sorted({strands[x["strand"]]["weekday"] for x in data["cohorts"] if x["unit"] == c["unit"]})
-        out.append({"id": c["unit"].lower(), "type": "cpd", "who": "qualified", "level": c["level"], "title": html.unescape(cpd.title(c, loc)), "line": (" · ".join(DAYS_CY[d] if loc == "cy" else d + "s" for d in days)), "href": unit_path(c["unit"], loc),
+        out.append({"id": c["unit"].lower(), "type": "cpd", "who": "qualified", "level": c["level"], "title": html.unescape(cpd.title(c, loc)), "line": (" · ".join(DAYS_CY[d] if loc == "cy" else d + "s" for d in days)), "href": cpd.page_for(c, loc),
                     "length": t["days"](c["days"]), "band": "short" if c["days"] <= 1 else "mid", "day": " ".join(d.lower() for d in days), "next": c["dates"][0], "price": c["price"], "seats": data["seats_per_cohort"]})
     return out
 
@@ -149,8 +151,8 @@ def filters(loc, recs):
     t = T[loc]; data = cpd.load()
     def chips(nm, opts): return '<fieldset><legend>%s</legend><div class="chips">%s</div></fieldset>' % (e(t["f_" + nm]), "".join('<span class="chip"><input type="checkbox" id="f-%s-%s" name="%s" value="%s"><label for="f-%s-%s">%s</label></span>' % (nm, v, nm, v, nm, v, e(lab)) for v, lab in opts))
     days = [(s["weekday"].lower(), DAYS_CY[s["weekday"]] if loc == "cy" else s["weekday"]) for s in data["strands"]]
-    return ('<form class="filters" data-filter-set="#course-cards" data-no-results="#no-courses" aria-label="%s">%s%s%s%s%s<div class="filter-foot"><p class="count" role="status" aria-live="polite" data-one="%s" data-many="%s"></p>'
-            '<button type="button" class="clear">%s</button></div></form>') % (e(t["filters"]), chips("who", [("new", t["who_new"]), ("qualified", t["who_qualified"])]), chips("type", [("diploma", t["type_diploma"]), ("cpd", t["type_cpd"])]),
+    return ('<div class="filters" role="group" data-filter-set="#course-cards" data-no-results="#no-courses" aria-label="%s">%s%s%s%s%s<div class="filter-foot"><p class="count" role="status" aria-live="polite" data-one="%s" data-many="%s"></p>'
+            '<button type="button" class="clear">%s</button></div></div>') % (e(t["filters"]), chips("who", [("new", t["who_new"]), ("qualified", t["who_qualified"])]), chips("type", [("diploma", t["type_diploma"]), ("cpd", t["type_cpd"])]),
             chips("length", [("short", t["len_short"]), ("mid", t["len_mid"]), ("long", t["len_long"])]), chips("day", days), chips("price", [("low", t["p_low"]), ("mid", t["p_mid"]), ("high", t["p_high"]), ("ask", t["p_ask"])]), e(t["count_one"]), e(t["count_many"]), e(t["clear"]))
 
 
@@ -171,7 +173,7 @@ def home(loc):
             % (e(t["eyebrow"]), e(t["h1"]), e(t["line"]), e(t["audience_h"]), aud)
             + sec("next", t["next_h"], '<ul class="cards block">%s</ul><p class="block-s"><a class="btn btn--secondary" href="%s">%s</a></p>' % (nxt, PATHS["calendar"][loc], e(t["all_dates"])))
             + sec("families", t["families_h"], '<ul class="cards block">%s</ul>' % fam, "section--white")
-            + '<section class="section" id="salon" aria-labelledby="salon-h"><div class="wrap"><div class="split">%s<div><h2 id="salon-h">%s</h2><p>%s</p><p><a class="btn btn--secondary" href="%s">%s</a></p></div></div></div></section>' % (showcase.picture("salon-colour-01", loc, "(max-width: 800px) 100vw, 50vw"), e(t["salon_h"]), e(t["salon_p"]), link("salon", loc), e(t["salon_a"]))
+            + '<section class="section" id="salon" aria-labelledby="salon-h"><div class="wrap"><div class="split"><figure class="illus">%s<figcaption>%s</figcaption></figure><div><h2 id="salon-h">%s</h2><p>%s</p><p><a class="btn btn--secondary" href="%s">%s</a></p></div></div></div></section>' % (showcase.picture("salon-colour-01", loc, "(max-width: 800px) 100vw, 50vw"), e(t["illus"]), e(t["salon_h"]), e(t["salon_p"]), link("salon", loc), e(t["salon_a"]))
             + sec("status", t["status_h"], '<p class="lede">%s</p>' % e(t["status_p"]), "on-heather")
             + sec("faq", t["faq_h"], '<div class="faq block">%s</div><p class="block-s"><a href="%s">%s</a></p>' % (faq, link("funding", loc), e(t["fees"]))))
 
@@ -197,7 +199,7 @@ def calendar(loc):
 
 
 def unit_path(unit, loc):
-    return PATHS["courses"][loc] + unit.lower() + "/"
+    return UNIT_BASE[loc] + unit.lower() + "/"
 
 
 def unit_page(unit, loc):
@@ -266,12 +268,22 @@ def page(key, loc, ribbon, legal, unit=None):
 '''
 
 
+def restyle(old, key, loc, legal):
+    """A LIVE academy page in the design system: the old page's <head> (title, description, canonical,
+    hreflang, robots, structured data) on the new stylesheet, and a wholly new <body>."""
+    t = T[loc]; k = KEYS[key]
+    head = old[:old.index("</head>")]
+    head = re.sub(r'\s*<link rel="(?:stylesheet|preload)"[^>]*(?:/assets/css/|/assets/fonts/)[^>]*>', "", head)
+    head = re.sub(r'\s*<noscript><link rel="stylesheet"[^>]*></noscript>', "", head)
+    head = re.sub(r'\s*<script(?![^>]*application/ld\+json)[^>]*>.*?</script>', "", head, flags=re.S)
+    head += ('\n<link rel="preload" href="/assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/css/design.css">\n<script src="/assets/js/design.js" defer></script>\n')
+    ribbon = re.search(r'<aside class="sc-preview".*?</aside>', old, re.S)
+    return (head + "</head>\n" + '<body class="ds ds--academy academy-%s">\n<a class="skip" href="#main">%s</a>\n%s\n%s\n<main id="main">\n%s\n</main>\n%s\n</body>\n</html>\n'
+            % (k, e(t["skip"]), ribbon.group(0) if ribbon else "", header(loc, k), BODIES[k](loc), footer(loc, legal)))
+
+
 def build(out, write, ribbon, legal):
-    for key in BODIES:
-        for loc in ("en", "cy"):
-            rel = PATHS[key][loc].strip("/") + "/index.html"
-            write(rel, page(key, loc, ribbon, legal[loc]))
-            print("built", rel, "(academy in the new design, preview only)")
+    """Preview only: the CPD course pages, which are not yet on the live site."""
     for unit in units():
         for loc in ("en", "cy"):
             write(unit_path(unit, loc).strip("/") + "/index.html", page("courses", loc, ribbon, legal[loc], unit=unit))
