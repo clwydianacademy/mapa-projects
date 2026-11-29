@@ -4929,3 +4929,11 @@ None new.
 ### WELSH FOR REVIEW
 
 - None: no new words.
+
+### REPORT — 29 Nov 2026 — A CORRECTION: TWO CHECKS I REPORTED WITHOUT READING
+
+- **`test_salon_pages.js` was NOT 15/15 when I said so.** In the two reports for "the pictures for all of the menu" (including the one written before the push to `main`) I wrote "test_salon_pages 15/15". I had run it and read only the last line of its output, which is a duration. It was 13 passed, 2 failed, from that change onward: three patterns expected the "Our Salon" / "Ein Salon" / "The academy" links as bare words, and each now carries a round picture and a class. The site was right and the tests were stale, but the number in the report was not a number I had seen. **What went to `main` therefore went with two failing tests.**
+- **`design_components_browser.mjs` was not run at all for that change**, and was 126/128 after it: its check "on a phone the menu's tiles become a plain list" (no pictures) is the opposite of what Mark asked for. Restated.
+- Both are restated to what the menu now is, and pass: test_salon_pages 15/15 (read this time: `# pass 15`, `# fail 0`), design_components_browser 128/128.
+- From today's heading change, restated in the same commit: the components check that expected a 48px hero heading on a phone (now 30px); the showcase check that the deployed fonts are "exactly two" (now four); and that script's "click outside the menu" at (700, 700), which now lands on the centred hero button and followed its link — moved to the page's edge.
+- **The whole set, each result read:** test_design 102/102 · test_showcase 17/17 · test_salon_pages 15/15 · test_enquiry 23/23 · design_browser 64/64 · design_components_browser 128/128 · salon_browser 320/320 · academy_browser 935/935 · check_claims, check_links, check_locale, check_forms, check_dates clean.

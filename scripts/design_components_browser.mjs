@@ -78,7 +78,7 @@ try {
     check(label.t === 'uppercase' && label.text !== label.text.toUpperCase() && await mega.locator('.mega-tile .tagline').count() === 4, `${name}: menu — each tile has an uppercase label (written in sentence case) and a tagline`);
     await page.keyboard.press('Escape');
     check(!(await mega.evaluate((d) => d.open)) && await page.evaluate(() => document.activeElement.tagName === 'SUMMARY'), `${name}: menu — Esc closes it and focus goes back to the button`);
-    await summary.click(); await page.mouse.click(700, 700);
+    await summary.click(); await page.mouse.click(40, 700);   // was (700, 700): the hero's words are centred since 29 Nov 2026 and that point is now a button
     check(!(await mega.evaluate((d) => d.open)), `${name}: menu — a click outside closes it`);
 
     // ---- hero ----
@@ -164,12 +164,13 @@ try {
     const phone = await open(url, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const p = phone.page;
     const ph = await p.evaluate(() => ({ src: document.querySelector('.hero img').currentSrc, desk: getComputedStyle(document.querySelector('.site-header > .wrap > .bar > .site-nav')).display, toggle: getComputedStyle(document.querySelector('.nav-toggle')).display, h1: parseFloat(getComputedStyle(document.querySelector('h1')).fontSize) }));
-    check(/hero-4x5/.test(ph.src) && ph.h1 === 48, `${name}: phone — the hero takes the 4:5 picture and a 3rem heading`, ph.src);
+    check(/hero-4x5/.test(ph.src) && ph.h1 === 30 /* was 48: light wide capitals since 29 Nov 2026 */, `${name}: phone — the hero takes the 4:5 picture and a 1.875rem heading`, ph.src);
     check(ph.desk === 'none' && ph.toggle !== 'none', `${name}: phone — the nav is one “${words.menu}” disclosure`);
     await p.locator('.nav-toggle > summary').click();
     await p.locator('.nav-toggle details.mega > summary').click();
     const mob = await p.evaluate(() => ({ tiles: document.querySelectorAll('.nav-toggle .mega-tile a').length, pics: [...document.querySelectorAll('.nav-toggle .mega-tile picture')].filter((x) => getComputedStyle(x).display !== 'none').length, h: Math.min(...[...document.querySelectorAll('.nav-toggle .site-nav a.nav-link, .nav-toggle .site-nav summary')].map((n) => n.getBoundingClientRect().height)), over: document.documentElement.scrollWidth - window.innerWidth }));
-    check(mob.tiles === 4 && mob.pics === 0 && mob.h >= 56 && mob.over <= 0, `${name}: phone — the menu's tiles become a plain list, each row ${Math.round(mob.h)}px high, nothing overflowing`, JSON.stringify(mob));
+    // RESTATED 29 Nov 2026 (Mark: pictures for all of the menu): on a phone each tile is a row WITH its round picture, no longer a plain list
+    check(mob.tiles === 4 && mob.pics === 4 && mob.h >= 56 && mob.over <= 0, `${name}: phone — the menu's tiles become rows with their pictures, each row ${Math.round(mob.h)}px high, nothing overflowing`, JSON.stringify(mob));
     await p.keyboard.press('Escape'); await p.keyboard.press('Escape');
     check(!(await p.locator('.nav-toggle').evaluate((d) => d.open)), `${name}: phone — Esc, twice, closes the inner menu then the nav`);
     const bar = p.locator('.book-bar');

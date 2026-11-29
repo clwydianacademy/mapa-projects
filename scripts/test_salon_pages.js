@@ -69,8 +69,10 @@ test("salon on: site/ holds the fourteen salon pages and nothing else of a salon
 test("salon on: every academy page links to the salon; nothing unconfirmed is indexed or in the sitemap; robots is as it was", () => {
   const html = walk(SITE, []).filter((f) => f.endsWith(".html"));
   assert.ok(html.length >= 71);
-  assert.match(read(SITE, "index.html"), /<a (?:class="nav-link" )?href="\/salon\/">Our Salon<\/a>/);
-  assert.match(read(SITE, path.join("cy", "index.html")), /<a (?:class="nav-link" )?href="\/cy\/salon\/">Ein Salon<\/a>/);
+  // RESTATED 29 Nov 2026: since "the pictures for all of the menu" this link carries a round picture before its words. (This test had been
+  // failing since that change; the report then said 15/15 without the result having been read. Corrected in RELAY.)
+  assert.match(read(SITE, "index.html"), /<a class="nav-link nav-pic" href="\/salon\/">[\s\S]{0,1200}?<span>Our Salon<\/span><\/a>/);
+  assert.match(read(SITE, path.join("cy", "index.html")), /<a class="nav-link nav-pic" href="\/cy\/salon\/">[\s\S]{0,1200}?<span>Ein Salon<\/span><\/a>/);
   for (const p of PAGES) assert.match(read(SITE, path.join(p, "index.html")), /<meta name="robots" content="noindex/, p + " is indexable while the salon's values are unconfirmed");
   assert.ok(!/clwydianacademy\.co\.uk\/(cy\/)?salon\//.test(read(SITE, "sitemap.xml")), "the sitemap lists a salon page");
   assert.equal(read(SITE, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: https://www.clwydianacademy.co.uk/sitemap.xml\n");
@@ -106,15 +108,15 @@ test("preview: the fourteen salon pages (seven, in both languages) are built, wi
 });
 
 test("preview: the nav item is 'Our Salon' / 'Ein Salon' on every page, and both navs have the same number of links", () => {
-  assert.match(read(PREVIEW, "index.html"), /<a (?:class="nav-link" )?href="\/salon\/">Our Salon<\/a>/);
-  assert.match(read(PREVIEW, "cy/index.html"), /<a (?:class="nav-link" )?href="\/cy\/salon\/">Ein Salon<\/a>/);
+  assert.match(read(PREVIEW, "index.html"), /<a class="nav-link nav-pic" href="\/salon\/">[\s\S]{0,1200}?<span>Our Salon<\/span><\/a>/);
+  assert.match(read(PREVIEW, "cy/index.html"), /<a class="nav-link nav-pic" href="\/cy\/salon\/">[\s\S]{0,1200}?<span>Ein Salon<\/span><\/a>/);
   // SINCE ROUND D3 (29 Nov 2026) the salon's pages wear the salon's own header, not the academy's
   // nav: the brand goes to the salon's front page, "The academy" goes back, Book is far right, and
   // the page you are on is marked. The academy's pages still say "Our Salon" (asserted above).
   for (const [p, home, academy, back] of [["salon", "/salon/", "/", "The academy"], ["cy/salon", "/cy/salon/", "/cy/", "Yr academi"]]) {
     const header = page(p).match(/<header class="site-header[\s\S]*?<\/header>/)[0];
     assert.match(header, new RegExp('<a class="brand" href="' + home + '">'), p + ": the brand does not go to the salon's front page");
-    assert.match(header, new RegExp('<a class="nav-link" href="' + academy + '">' + back + "</a>"), p + ": no way back to the academy");
+    assert.match(header, new RegExp('<a class="nav-link nav-pic" href="' + academy + '">[\\s\\S]{0,1200}?<span>' + back + "</span></a>"), p + ": no way back to the academy");
     assert.match(header, new RegExp('<a class="btn btn--book" href="' + BOOK.replace(/[.?]/g, "\\$&") + '">'), p + ": no Book button in the header");
     assert.ok(!/For Salons|I Salonau/i.test(header), p + ": the salon's header must not carry the label 'For Salons'");
   }
