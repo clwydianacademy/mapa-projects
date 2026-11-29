@@ -4191,3 +4191,33 @@ Mark's answers of 25 November are saved verbatim in `salon-booking/prompts/RELAY
 
 ### WELSH FOR REVIEW
 None: no page text changed.
+
+### BRIEF — 29 Nov 2026 — design rebuild (approved by Mark)
+The plan is saved verbatim at `docs/CODER-PLAN-design-rebuild-2026-11-29.md`. The PM's covering note, verbatim: "Here is the full plan text, pasted from the Project doc claude/CODER-PLAN-design-rebuild-2026-11-29.md. Please also save it into mapa-projects at docs/CODER-PLAN-design-rebuild-2026-11-29.md on the feature branch so it lives in the repo. Then start D0, D1 and D2 as it says. Note the one change since you last heard about it: the heather is now chosen, Deep heather #3C2848, so the specimen page shows that one only. The "learner check-in and timer" item is parked; the design rebuild comes first." Standing for this work: branches and Vercel previews only; **no push to main until Mark says "push"**.
+
+### REPORT — 29 Nov 2026 — round D0: the twelve-point self-audit of the PR #3 preview
+
+Measured in a real browser on a local build of this branch's preview (`build.py --preview`) and on the booking system's demo; nothing here is from reading the source alone. Screenshots at 390px and 1440px of the salon home, services (`/salon/prices/`) and booking steps 1 to 3 are in `docs/design-rebuild/d0/` (ten files).
+
+**Five pass, three part, four fail. Mark's verdict stands on the evidence: no bold type, no image, no Book in the header.**
+
+1. **PASS** — the mobile business's sections are gone: no areas, vans, "at your door"; the only "travel" is the Traveline bus note on the find-us block.
+2. **PART** — salon pages use the academy's header and footer; the nav says "Our Salon" and "For Salons" is only in the footer, so the two are distinct but one word apart. A second, teal sub-navigation bar sits under the header and belongs to neither system.
+3. **FAIL** — the booking site has its own header (name and "Cymraeg", no nav, no way back to the main site), headings in Fraunces 500 at 27px, buttons in the old heather `#574463`, and a one-line footer. Body text is 19px Inter, which does match.
+4. **FAIL** — there is no image on the salon home at all (the page's only two images are the logos), so there is no grade to judge. No group stock shot, because no shot.
+5. **FAIL** — the hero is a full-width band with no image; the H1 is 8 words ("Hair by our learners, checked by an educator."), in Fraunces 600, not uppercase; no buttons in the hero; a 43-word paragraph and an "Opening soon" notice sit above the fold.
+6. **FAIL** — no Book in the header (its button is "Register interest"); no sticky mobile bar. Book is in the sub-nav and once in the page.
+7. **PART** — the services page gives a price per level and the time to allow for every service; unconfirmed values say "To be confirmed" and the page carries a draft notice, but individual prices are not marked as placeholders.
+8. **PASS** — every Book link goes to `book.clwydianacademy.co.uk/book/`, each service row to `?service=<its id>` (checked against the feed by `test_salon_feed.py`); `check_links` on the preview: 3,136 references, 0 broken. ⚠ That host is not live, so "reaches the engine" is true of the address, not yet of a visit.
+9. **PASS** — no learner is named (the sample portfolio is "Sample learner A1"); adults only (18 or over) and the 48-hour allergy alert test are stated on the home, prices and terms pages.
+10. **PASS** — no horizontal overflow on seven salon and work pages at 320, 768, 1440 and 1920px (28 measurements, all 0); every image has a width and a height.
+11. **PASS, with a finding** — nothing moves by itself (no animation, no video, no carousel; 19 transitions; reduced motion honoured in three places). But the find-us block at the foot of the salon home is hidden until a scroll reveals it: in the full-page screenshot it is a blank band 470px tall. Content that is invisible until a script runs is the kind of motion the new plan drops.
+12. **PASS** — the Welsh salon pages have the same sections in the same order as the English.
+
+**Also measured, for D1**: body text on the main site is 17px (plan: 19px). The old heather `#574463` is in the favicon, `build.py`, `cpd.py` and at least seventeen page sources — more places than the plan lists.
+
+### NEEDS A HUMAN
+- Nothing blocks D1 or D2.
+
+### WELSH FOR REVIEW
+None: no page text changed.
