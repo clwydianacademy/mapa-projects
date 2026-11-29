@@ -550,6 +550,12 @@ def terms_body(loc, site):
 """
 
 BODIES = {"salon": home_body, "salon-prices": prices_body, "salon-models": models_body, "salon-terms": terms_body}
+# Round D3 (29 Nov 2026): three more salon pages. Their bodies are written by salon_design.py,
+# which replaces the body of EVERY salon page; what is returned here is only ever a stand-in
+# that the build throws away, so that the head (title, canonical, hreflang, robots) is made by
+# the same code as the other salon pages'.
+for _kind in ("salon-barbering", "salon-how", "salon-visit"):
+    BODIES[_kind] = lambda loc, site: ""
 
 def body(kind, loc, site):
     return BODIES[kind](loc, site)

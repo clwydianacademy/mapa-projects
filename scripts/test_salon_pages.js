@@ -25,7 +25,8 @@ const REPO = path.join(__dirname, "..");
 const SITE = path.join(REPO, "site");
 const POLICY = JSON.parse(fs.readFileSync(path.join(REPO, "_data", "salon", "policy.json"), "utf8"));
 const BOOK = "https://book.clwydianacademy.co.uk/book/";
-const PAGES = ["salon", "salon/prices", "salon/models", "salon/terms", "cy/salon", "cy/salon/prisiau", "cy/salon/modelau", "cy/salon/telerau"];
+const PAGES = ["salon", "salon/prices", "salon/barbering", "salon/how-it-works", "salon/models", "salon/visit", "salon/terms",
+  "cy/salon", "cy/salon/prisiau", "cy/salon/barbwr", "cy/salon/sut-maen-gweithio", "cy/salon/modelau", "cy/salon/ymweld", "cy/salon/telerau"];   // seven pages, twice (round D3 added three)
 
 const PREVIEW = fs.mkdtempSync(path.join(os.tmpdir(), "salon-preview-"));
 execFileSync("python3", [path.join(REPO, "website", "_src", "build.py"), "--salon-preview", PREVIEW], { encoding: "utf8" });
@@ -111,7 +112,7 @@ test("flag off: the deployed output is what main deploys — but for the retired
 // =================================================================================================
 // The switch is ON (preview build): what the pages will be
 // =================================================================================================
-test("preview: the eight salon pages are built, in both languages, with nothing unfinished showing", () => {
+test("preview: the fourteen salon pages (seven, in both languages) are built, with nothing unfinished showing", () => {
   for (const p of PAGES) {
     const text = visible(page(p));
     assert.ok(!/\{[a-z_]+\}/.test(text), p + ": an unfilled {token} is visible: " + (text.match(/\{[a-z_]+\}/) || [""])[0]);
@@ -123,7 +124,23 @@ test("preview: the eight salon pages are built, in both languages, with nothing 
 test("preview: the nav item is 'Our Salon' / 'Ein Salon' on every page, and both navs have the same number of links", () => {
   assert.match(read(PREVIEW, "index.html"), /<a href="\/salon\/">Our Salon<\/a>/);
   assert.match(read(PREVIEW, "cy/index.html"), /<a href="\/cy\/salon\/">Ein Salon<\/a>/);
-  assert.match(page("salon"), /<a href="\/salon\/" aria-current="page">Our Salon<\/a>/);
+  // SINCE ROUND D3 (29 Nov 2026) the salon's pages wear the salon's own header, not the academy's
+  // nav: the brand goes to the salon's front page, "The academy" goes back, Book is far right, and
+  // the page you are on is marked. The academy's pages still say "Our Salon" (asserted above).
+  for (const [p, home, academy, back] of [["salon", "/salon/", "/", "The academy"], ["cy/salon", "/cy/salon/", "/cy/", "Yr academi"]]) {
+    const header = page(p).match(/<header class="site-header[\s\S]*?<\/header>/)[0];
+    assert.match(header, new RegExp('<a class="brand" href="' + home + '">'), p + ": the brand does not go to the salon's front page");
+    assert.match(header, new RegExp('<a class="nav-link" href="' + academy + '">' + back + "</a>"), p + ": no way back to the academy");
+    assert.match(header, new RegExp('<a class="btn btn--book" href="' + BOOK.replace(/[.?]/g, "\\$&") + '">'), p + ": no Book button in the header");
+    assert.ok(!/For Salons|I Salonau/i.test(header), p + ": the salon's header must not carry the label 'For Salons'");
+  }
+  for (const p of PAGES) {
+    const header = page(p).match(/<header class="site-header[\s\S]*?<\/header>/);
+    assert.ok(header, p + " has no salon header");
+    if (!/^(cy\/)?salon$/.test(p)) assert.ok(page(p).includes('href="/' + p + '/" aria-current="page"'), p + ": no link marks the page you are on");
+  }
+  const count = (p) => (page(p).match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0].match(/<a /g) || []).length;
+  assert.equal(count("salon"), count("cy/salon"), "the English and Welsh salon navs have different numbers of links");
 });
 
 test("preview: every 'Book' control goes to the booking site, and nothing posts to this site", () => {

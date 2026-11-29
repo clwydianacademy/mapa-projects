@@ -49,3 +49,5 @@
 .ds .matrix-wrap { margin-top: 2rem; }
 .ds .filters { margin-top: 2rem; }
 .ds .hero .btn--hero:focus-visible, .ds .hero .btn--hero-2:focus-visible { outline-color: var(--gold); }
+.ds .ribbon .site-nav { display: inline; margin: 0; }
+.ds .ribbon .site-nav a.lang-switch { display: inline; min-height: 0; padding: 0; color: var(--white); text-decoration: underline; font-size: inherit; letter-spacing: 0; text-transform: none; }

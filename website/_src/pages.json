@@ -574,6 +574,60 @@
     }
   },
   {
+    "key": "salon-barbering",
+    "nav": "/salon/",
+    "noindex": false,
+    "priority": "0.5",
+    "legal": "plain",
+    "generated": "salon-barbering",
+    "en": {
+      "path": "/salon/barbering/",
+      "title": "Barbering | Clwydian Academy Training Salon",
+      "desc": "Gents cuts and fades by learners at the Clwydian Academy training salon in St Asaph, checked by a qualified educator."
+    },
+    "cy": {
+      "path": "/cy/salon/barbwr/",
+      "title": "Barbwr | Salon Hyfforddi Clwydian Academy",
+      "desc": "Toriadau dynion a phylu gan ddysgwyr yn salon hyfforddi Clwydian Academy yn Llanelwy, wedi'u gwirio gan addysgwr cymwysedig."
+    }
+  },
+  {
+    "key": "salon-how",
+    "nav": "/salon/",
+    "noindex": false,
+    "priority": "0.5",
+    "legal": "plain",
+    "generated": "salon-how",
+    "en": {
+      "path": "/salon/how-it-works/",
+      "title": "How the Training Salon Works | Clwydian Academy",
+      "desc": "What to expect at the Clwydian Academy training salon: supervision, the time to allow, allergy alert tests and what to wear."
+    },
+    "cy": {
+      "path": "/cy/salon/sut-maen-gweithio/",
+      "title": "Sut Mae'r Salon Hyfforddi'n Gweithio | Clwydian Academy",
+      "desc": "Beth i'w ddisgwyl yn salon hyfforddi Clwydian Academy: goruchwyliaeth, yr amser i'w ganiatáu, profion rhybudd alergedd a beth i'w wisgo."
+    }
+  },
+  {
+    "key": "salon-visit",
+    "nav": "/salon/",
+    "noindex": false,
+    "priority": "0.5",
+    "legal": "plain",
+    "generated": "salon-visit",
+    "en": {
+      "path": "/salon/visit/",
+      "title": "Visit the Training Salon, St Asaph | Clwydian Academy",
+      "desc": "Where the Clwydian Academy training salon is, when it is open, and how to get there."
+    },
+    "cy": {
+      "path": "/cy/salon/ymweld/",
+      "title": "Ymweld â'r Salon Hyfforddi, Llanelwy | Clwydian Academy",
+      "desc": "Ble mae salon hyfforddi Clwydian Academy, pryd mae ar agor, a sut i gyrraedd."
+    }
+  },
+  {
     "key": "404",
     "nav": null,
     "noindex": true,

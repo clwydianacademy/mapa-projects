@@ -23,7 +23,7 @@ PAIRS = [("white", "heather"), ("heather", "paper"), ("gold", "heather"), ("ink"
 
 T = {
  "en": {
-  "title": "Design specimen", "skip": "Skip to the specimen", "other": "Cymraeg", "ribbon": "Preview · design specimen · not the live site",
+  "title": "Design specimen", "skip": "Skip to the specimen", "other": "Cymraeg", "lang_nav": "Language", "ribbon": "Preview · design specimen · not the live site",
   "eyebrow": "Training salon · St Asaph", "h1": "Train here. Be styled here.", "line": "Hair by our learners, checked by a qualified educator, at learner prices.",
   "book": "Book an appointment", "prices": "See prices",
   "hero_note": "The hero: a full-bleed picture, an eyebrow, a heading of seven words or fewer, one line and two buttons. The headline is the plan's default and is Mark's to change.",
@@ -46,7 +46,7 @@ T = {
   "hr": lambda m: ("%d hr %d min" % (m // 60, m % 60)) if m % 60 and m >= 60 else ("%d hr" % (m // 60) if m >= 60 else "%d min" % m),
  },
  "cy": {
-  "title": "Sbesimen dylunio", "skip": "Neidio i’r sbesimen", "other": "English", "ribbon": "Rhagolwg · sbesimen dylunio · nid y wefan fyw",
+  "title": "Sbesimen dylunio", "skip": "Neidio i’r sbesimen", "other": "English", "lang_nav": "Iaith", "ribbon": "Rhagolwg · sbesimen dylunio · nid y wefan fyw",
   "eyebrow": "Salon hyfforddi · Llanelwy", "h1": "Hyfforddwch yma. Cewch eich steilio yma.", "line": "Gwallt gan ein dysgwyr, wedi’i wirio gan addysgwr cymwysedig, am brisiau dysgwyr.",
   "book": "Archebu apwyntiad", "prices": "Gweld y prisiau",
   "hero_note": "Yr arwr: llun lled llawn, label, pennawd o saith gair neu lai, un llinell a dau fotwm. Pennawd diofyn y cynllun yw hwn; Mark sy’n penderfynu arno.",
@@ -88,6 +88,13 @@ def copy_assets(out):
         if os.path.exists(os.path.join(ASSETS, name)):
             os.makedirs(os.path.join(out, dst), exist_ok=True)
             shutil.copyfile(os.path.join(ASSETS, name), os.path.join(out, dst, name))
+
+def copy_photos(out):
+    """The hero's 16:9 and 4:5 crops."""
+    target = os.path.join(out, "assets", "img", "design"); os.makedirs(target, exist_ok=True)
+    for name in sorted(os.listdir(os.path.join(ASSETS, "photos"))):
+        if name != "manifest.json":
+            shutil.copyfile(os.path.join(ASSETS, "photos", name), os.path.join(target, name))
 
 def _picture(stem, alt, sizes, manifest):
     dims = manifest[stem]; base = "/assets/img/photos/" + stem
@@ -135,7 +142,7 @@ def page(loc, manifest, photo_alt, ribbon="", legal=""):
 <body class="ds ds--salon">
 <a class="skip" href="#main">{e(t["skip"])}</a>
 {ribbon}
-<p class="ribbon">{e(t["ribbon"])} · <a href="{PATHS[other]}" lang="{"cy" if loc == "en" else "en"}" hreflang="{"cy" if loc == "en" else "en-GB"}">{e(t["other"])}</a></p>
+<div class="ribbon"><span>{e(t["ribbon"])}</span> · <nav class="site-nav" aria-label="{e(t["lang_nav"])}"><a class="lang-switch" href="{PATHS[other]}" lang="{"cy" if loc == "en" else "en"}" hreflang="{"cy" if loc == "en" else "en-GB"}">{e(t["other"])}</a></nav></div>
 <main id="main">
 <section class="hero" aria-labelledby="hero-h">
   <picture class="hero-media"><source media="(max-width: 700px)" type="image/webp" srcset="{tall[0].split('srcset="')[1].split('"')[0]}" sizes="100vw">{wide[0]}{wide[1]}</picture>
@@ -203,10 +210,7 @@ def build(out, write, manifest, photo_alt, ribbon, legal):
         print("built", path.strip("/") + "/index.html", "(design specimen, preview only)")
     # round D2: the shared components, on one page, and the hero's two crops
     import design_components
-    target = os.path.join(out, "assets", "img", "design"); os.makedirs(target, exist_ok=True)
-    for name in sorted(os.listdir(os.path.join(ASSETS, "photos"))):
-        if name != "manifest.json":
-            shutil.copyfile(os.path.join(ASSETS, "photos", name), os.path.join(target, name))
+    copy_photos(out)
     for loc, path in design_components.PATHS.items():
         write(path.strip("/") + "/index.html", design_components.page(loc, ribbon, legal[loc]))
         print("built", path.strip("/") + "/index.html", "(shared components, preview only)")

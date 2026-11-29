@@ -18,6 +18,7 @@ import html as html_mod
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cpd   # everything rendered from _data/cpd-2027.json
 import salon # the training salon's pages, rendered from _data/salon/policy.json
+import salon_design # …and, since round D3, their bodies in the design system of 29 Nov 2026
 import showcase # the three-path home page, learner work, Find us, the statutory footer — behind its own switch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -435,6 +436,13 @@ def build():
         pages += showcase.portfolio_pages(preview=PREVIEW)     # /work/<slug>/, one pair of pages per learner portfolio
     else:
         showcase.remove_assets(OUT)
+    if SALON_ON:
+        # the salon pages' stylesheet, script, fonts and photographs (the design system's own)
+        import design
+        design.copy_assets(OUT)
+        design.copy_photos(OUT)
+        if not SHOWCASE_ON:
+            showcase.copy_assets(OUT)                      # the approved photographs live with the showcase
     for page in pages:
         for loc in LOCALES:
             if not page.get(loc):
@@ -510,6 +518,11 @@ def build():
                 foot = html.index('<footer class="site-footer">')
                 html = html[:foot] + html[foot:].replace("<h4>", '<h2 class="footer-h">').replace("</h4>", "</h2>")
                 html = html.replace(f'aria-label="{CHROME[loc]["home_label"]}"', 'aria-label="Clwydian Academy &middot; CBC &mdash; ' + ("home" if loc == "en" else "hafan") + '"')
+            if is_salon(page):
+                # ROUND D3: every salon page wears the design system of 29 Nov 2026. The head made
+                # above is kept (title, canonical, hreflang, robots, structured data); the body is new.
+                html = salon_design.restyle(html, page, loc, SITE, PREVIEW, SHOWCASE_ON,
+                                            '<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=PREVIEW) + "</span>")
             if SHOWCASE_ON:
                 built[page[loc]["path"]] = html
             rel = out_path(page[loc]["path"])

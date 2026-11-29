@@ -41,7 +41,7 @@
 .ds, .ds *, .ds *::before, .ds *::after { box-sizing: border-box; }
 html:has(> body.ds) { font-size: 100%; -webkit-text-size-adjust: 100%; }
 body.ds { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-text); font-size: 1.1875rem; line-height: 1.6; font-weight: 400; -webkit-font-smoothing: antialiased; }
-.ds--salon { background: var(--white); }
+body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white; the academy's is paper */
 .ds img, .ds picture, .ds video { display: block; max-width: 100%; height: auto; }
 .ds p { margin: 0 0 1em; max-width: 52ch; }   /* about 68 characters a line in Inter: "ch" is the width of a nought, wider than the average letter */
 .ds a { color: var(--heather); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
@@ -67,7 +67,7 @@ body.ds { margin: 0; background: var(--paper); color: var(--ink); font-family: v
   .ds h3, .ds .h3 { font-size: 1.5rem; }
 }
 .ds .eyebrow { font-family: var(--font-text); font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--heather); margin: 0 0 1rem; }
-.ds .on-dark .eyebrow, .ds .eyebrow.on-dark { color: var(--gold); }
+.ds .on-dark .eyebrow, .ds .on-navy .eyebrow, .ds .image-band .eyebrow, .ds .site-footer .eyebrow { color: var(--gold); }
 .ds .lede { font-size: 1.1875rem; max-width: 48ch; }
 .ds .secondary { color: var(--grey-700); }
 .ds .price { font-family: var(--font-text); font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; white-space: nowrap; }
@@ -166,11 +166,11 @@ body.ds { margin: 0; background: var(--paper); color: var(--ink); font-family: v
 .ds .brand small { display: block; font-family: var(--font-text); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; margin-top: 0.3em; }
 .ds .site-nav { margin-left: auto; }
 .ds .site-nav > ul { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
-.ds .site-nav a.nav-link, .ds .site-nav summary { display: inline-flex; align-items: center; gap: 0.4em; min-height: 48px; padding: 0 0.85rem; color: inherit; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; list-style: none; }
+.ds .site-nav a.nav-link, .ds .site-nav a.lang-switch, .ds .site-nav summary { display: inline-flex; align-items: center; gap: 0.4em; min-height: 48px; padding: 0 0.85rem; color: inherit; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; list-style: none; }
 .ds .site-nav summary::-webkit-details-marker { display: none; }
 .ds .site-nav summary::after { content: ""; width: 0.5em; height: 0.5em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-25%) rotate(45deg); transition: transform var(--t-menu) ease; }
 .ds .site-nav details[open] > summary::after { transform: translateY(15%) rotate(225deg); }
-.ds .site-nav a.nav-link:hover, .ds .site-nav summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.ds .site-nav a.nav-link:hover, .ds .site-nav a.lang-switch:hover, .ds .site-nav summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .ds .site-nav [aria-current="page"] { box-shadow: inset 0 -3px 0 var(--heather); }
 .ds .site-header--navy .site-nav [aria-current="page"], .ds--academy .site-nav [aria-current="page"] { box-shadow: inset 0 -3px 0 var(--gold); }
 .ds .site-header .btn--book { min-height: 56px; flex: none; }
@@ -178,7 +178,7 @@ body.ds { margin: 0; background: var(--paper); color: var(--ink); font-family: v
 .ds.js .site-header--over-hero:not(.is-solid):not(.has-open) { background: transparent; color: var(--white); border-bottom-color: transparent; }
 .ds.js .site-header--over-hero:not(.is-solid):not(.has-open) .btn--book { background: var(--white); color: var(--ink); border-color: var(--white); }
 .ds .site-header--over-hero + main > .hero:first-child { margin-top: -73px; }
-.ds .lang-link { font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.ds .site-nav a.lang-switch { font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 
 /* ---------- 2. mega-menu: a <details> disclosure; tiles with an uppercase label and a tagline ---------- */
 .ds .mega { position: static; }
@@ -200,7 +200,7 @@ body.ds { margin: 0; background: var(--paper); color: var(--ink); font-family: v
   .ds .nav-toggle > summary::-webkit-details-marker { display: none; }
   .ds .nav-toggle > .site-nav { position: absolute; left: 0; right: 0; top: 100%; margin: 0; background: var(--white); color: var(--ink); border-bottom: 1px solid var(--ink); padding: 0.5rem var(--gutter) 1.5rem; max-height: calc(100svh - 64px); overflow-y: auto; }
   .ds .site-nav > ul { flex-direction: column; align-items: stretch; gap: 0; }
-  .ds .site-nav a.nav-link, .ds .site-nav summary { min-height: 56px; width: 100%; justify-content: space-between; padding: 0; border-bottom: 1px solid var(--heather-tint); }
+  .ds .site-nav a.nav-link, .ds .site-nav a.lang-switch, .ds .site-nav summary { min-height: 56px; width: 100%; justify-content: space-between; padding: 0; border-bottom: 1px solid var(--heather-tint); }
   .ds .mega-panel { position: static; border: 0; padding-block: 0.5rem 1rem; }
   .ds .mega-panel .wrap { padding-inline: 0; }
   .ds .mega-tiles { grid-template-columns: 1fr; gap: 0; }
@@ -400,3 +400,77 @@ body.ds { margin: 0; background: var(--paper); color: var(--ink); font-family: v
 .ds .site-footer .legal p { max-width: none; margin: 0; }
 .ds .site-footer :focus-visible { outline-color: var(--gold); }
 .ds .site-footer .brand { margin-bottom: 1rem; }
+
+/* ==========================================================================
+   PAGE PARTS (round D3): what a real page needs beyond the ten components.
+   ========================================================================== */
+.ds .skip { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--ink); color: var(--white); padding: 0.75rem 1rem; }
+.ds .skip:focus { left: 0; }
+.ds .sc-preview { margin: 0; padding: 0.4rem var(--gutter); background: var(--gold); color: var(--ink); font-size: 0.9375rem; font-weight: 700; text-align: center; }
+.ds .hero .btn--hero, .ds .image-band .btn--hero { background: var(--white); color: var(--ink); border-color: var(--white); }
+.ds .hero .btn--hero:hover, .ds .image-band .btn--hero:hover { background: transparent; color: var(--white); }
+.ds .hero .btn--hero-2 { color: var(--white); border-color: var(--white); }
+.ds .hero .btn--hero-2:hover { background: var(--white); color: var(--ink); }
+.ds .hero :focus-visible { outline-color: var(--gold); }
+.ds .block { margin-top: 3rem; }
+.ds .block-s { margin-top: 2rem; }
+.ds .section h2 + .lede { margin-top: 1rem; }
+.ds .band-cta { margin: 1.5rem 0 0; }
+.ds .section--flush { padding-top: 0; }
+/* the top of an inner page: no picture — an eyebrow, the H1, one line */
+.ds .page-top { padding-block: clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 3.5rem); }
+.ds .page-top .hero-line { margin: 1.25rem 0 0; max-width: 48ch; }
+.ds .page-top.on-dark .eyebrow { color: var(--gold); }
+/* a notice: a draft, or "opening soon". A border and a heading, never colour alone. */
+.ds .notice { margin-block: 2rem; padding: 1.25rem 1.5rem; border: 2px solid var(--ink); background: var(--white); color: var(--ink); max-width: 62rem; }
+.ds .notice--draft { background: var(--heather-tint); border-color: var(--heather); }
+.ds .notice .notice-h { margin: 0 0 0.35rem; font-family: var(--font-display); font-weight: 800; font-stretch: 87.5%; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.ds .notice p { margin: 0; max-width: none; }
+.ds .notice a { color: var(--heather); }
+/* two or three cards side by side: choose your level; the three kinds of model */
+.ds .level-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin-inline: 0; padding: 0; }
+.ds .level-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .ds .level-cards, .ds .level-cards--3 { grid-template-columns: 1fr; } }
+.ds .level-card { display: flex; flex-direction: column; gap: 0.75rem; padding: 2rem; border: 1px solid var(--ink); background: var(--white); }
+.ds .level-card > :last-child { margin: auto 0 0; padding-top: 0.75rem; }
+.ds .level-card p { margin: 0; }
+.ds .level-from { font-weight: 700; }
+/* anchor tabs above the price tables */
+.ds .tabs ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+.ds .tabs a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.1rem; border: 2px solid var(--ink); color: var(--ink); font-weight: 700; text-decoration: none; }
+.ds .tabs a:hover { background: var(--ink); color: var(--white); }
+.ds .matrix-wrap { margin-top: 2rem; }
+.ds .matrix-group { margin-top: 3rem; scroll-margin-top: 6rem; }
+.ds .matrix-group:first-of-type { margin-top: 0; }
+.ds .matrix-group > h2 { margin-bottom: 1rem; }
+/* running text: policies, how it works */
+.ds .prose { max-width: 46rem; }
+.ds .prose h2 { font-size: 1.75rem; margin-top: 2.5rem; }
+.ds .prose h3 { font-size: 1.375rem; margin-top: 2rem; }
+.ds .prose h2 + p, .ds .prose h3 + p { margin-top: 0.6rem; }
+.ds .prose--rules h2 { padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+.ds .prose > :first-child { margin-top: 0; }
+/* barbering: the inverted band — ink, white type, gold hairlines */
+.ds .barber { padding-top: 0; }
+.ds .on-dark .matrix th, .ds .on-dark .matrix td { border-top-color: var(--gold); }
+.ds .on-dark .matrix tbody tr:last-child > * { border-bottom-color: var(--gold); }
+.ds .on-dark .matrix thead th, .ds .on-dark .matrix .secondary, .ds .on-dark .matrix td[data-label]::before { color: var(--white); }
+.ds .on-dark .matrix-switch { border-color: var(--white); }
+.ds .on-dark .matrix-switch input:checked + label { background: var(--white); color: var(--ink); }
+.ds .on-dark .matrix-switch input:focus-visible + label { outline-color: var(--gold); }
+@media (max-width: 700px) { .ds .on-dark .matrix tr { border-top-color: var(--gold); } }
+.ds .close-band .btn-row { margin-top: 1.5rem; }
+/* the price tables are the old generator's own rows (scripts/test_salon_feed.py reads them):
+   a price in bold, that level's time under it, and "how this is calculated" beside every from-price */
+.ds .salon-prices td b { display: block; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds .salon-prices td small, .ds .salon-prices th small { display: block; font-size: 1rem; font-weight: 400; font-family: var(--font-text); }
+.ds .salon-prices td { text-align: right; }
+.ds .salon-prices thead th + th { text-align: right; }
+.ds .salon-prices th small a, .ds .salon-prices td small a { display: inline-flex; align-items: center; min-height: 44px; }
+.ds .salon-table-wrap { overflow-x: auto; }
+.ds .section--tint { background: var(--paper); }
+.ds .on-dark .salon-prices a { color: var(--white); }
+@media (max-width: 700px) { .ds .salon-prices td { text-align: left; } .ds .salon-prices td b { display: inline; margin-right: 0.5rem; } .ds .salon-prices td small { display: inline; } .ds .salon-prices td small.salon-how { display: block; } }
+/* "not offered at this level": a dash on a desk (the words are there for a screen reader); the words themselves on a phone */
+.ds .salon-na .na-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 700px) { .ds .salon-na .na-words { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; color: var(--grey-700); } .ds .salon-na [aria-hidden="true"] { display: none; } .ds .on-dark .salon-na .na-words { color: var(--white); } }

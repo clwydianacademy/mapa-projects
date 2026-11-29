@@ -144,7 +144,7 @@ def page(loc, ribbon, legal):
                 items.append('<li><details class="mega"><summary>%s</summary><div class="mega-panel"><div class="wrap"><ul class="mega-tiles">%s</ul></div></div></details></li>' % (e(label), tiles))
             else:
                 items.append('<li><a class="nav-link" href="#%s">%s</a></li>' % ({"academy": "courses", "work": "strip", "visit": "arrival"}[key], e(label)))
-        items.append('<li><a class="nav-link lang-link" href="%s" lang="%s" hreflang="%s">%s</a></li>' % (PATHS[other], other, "cy" if other == "cy" else "en-GB", e(t["other"])))
+        items.append('<li><a class="lang-switch" href="%s" lang="%s" hreflang="%s">%s</a></li>' % (PATHS[other], other, "cy" if other == "cy" else "en-GB", e(t["other"])))
         return '<nav class="site-nav" aria-label="%s"><ul>%s</ul></nav>' % ("Main" if loc == "en" else "Prif", "".join(items))
     header = f'''<header class="site-header site-header--over-hero"><div class="wrap"><div class="bar">
   <a class="brand" href="{PATHS[loc]}"><img src="/assets/img/seal.svg" width="40" height="40" alt=""><span>Clwydian<small>{e(t["brand_small"])}</small></span></a>
@@ -246,7 +246,7 @@ def page(loc, ribbon, legal):
   <div class="block" id="steps"><h3 class="h2">{e(t["steps_h"])}</h3><ol class="steps">{steps}</ol></div>
   <div class="split block">{pic("salon-colour-01", "(max-width: 800px) 100vw, 50vw")}<div><h3 class="h2">{e(t["split_h"])}</h3><p>{e(t["split_p"])}</p><p><a class="btn btn--secondary" href="#steps">{e(t["split_a"])}</a></p></div></div>
 </div></section>
-<section class="image-band" id="band" aria-labelledby="band-h">{pic("salon-gents-01", "100vw")}<div class="wrap"><p class="eyebrow on-dark">{e(t["band_eyebrow"])}</p><h2 id="band-h">{e(t["band_h"])}</h2><p class="band-cta"><a class="btn btn--hero" href="#matrix">{e(t["band_a"])}</a></p></div></section>
+<section class="image-band" id="band" aria-labelledby="band-h">{pic("salon-gents-01", "100vw")}<div class="wrap"><p class="eyebrow">{e(t["band_eyebrow"])}</p><h2 id="band-h">{e(t["band_h"])}</h2><p class="band-cta"><a class="btn btn--hero" href="#matrix">{e(t["band_a"])}</a></p></div></section>
 {sec("s_matrix", "matrix", f"""<div class="matrix-wrap"><fieldset class="matrix-switch"><legend class="visually-hidden">{e(t["show"])}</legend><input type="radio" name="lvl" id="lvl-l2" checked><label for="lvl-l2">{t["l2"]}</label><input type="radio" name="lvl" id="lvl-l3"><label for="lvl-l3">{t["l3"]}</label></fieldset>
 <table class="matrix"><caption class="visually-hidden">{e(t["matrix_cap"])}</caption><thead><tr><th scope="col">{t["service"]}</th><th scope="col" class="num">{t["l2"]}</th><th scope="col" class="num">{t["l3"]}</th><th scope="col" class="num">{e(t["time"])}</th><th scope="col"><span class="visually-hidden">{e(t["book"])}</span></th></tr></thead><tbody>{rows}</tbody></table>
 <p class="secondary matrix-note"><span class="placeholder-mark">{e(t["placeholder"])}</span></p></div>""")}
@@ -262,7 +262,7 @@ def page(loc, ribbon, legal):
   <div class="arrival block"><dl>{arrival}</dl><a class="map" href="https://www.openstreetmap.org/search?query=St%20Asaph%20Business%20Park" rel="noopener">{map_art}<span>{e(t["map"])}{ARROW.replace('class="arrow"', 'class="arrow" width="32" height="32"')}</span></a></div>
 </div></section>
 </main>
-<footer class="site-footer" aria-labelledby="footer-h"><div class="wrap"><p class="eyebrow on-dark" id="footer-h">{t["s_footer"][0]} · {e(t["s_footer"][1])}</p>
+<footer class="site-footer" aria-labelledby="footer-h"><div class="wrap"><p class="eyebrow" id="footer-h">{t["s_footer"][0]} · {e(t["s_footer"][1])}</p>
   <div class="cols"><div><a class="brand" href="{PATHS[loc]}"><img src="/assets/img/seal.svg" width="40" height="40" alt=""><span>Clwydian<small>{e(t["brand_small"])}</small></span></a></div>{foot("salon", t["f_salon"])}{foot("academy", t["f_academy"])}{foot("visit", t["f_visit"])}</div>
   <div class="legal"><p><span class="sc-legal">{legal}</span></p></div>
 </div></footer>

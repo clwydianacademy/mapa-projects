@@ -4304,3 +4304,76 @@ All ten parts of the plan's section 4 are built once, in `website/_design/design
 - "Cyn" / "Ar ôl"; "Sgroliwch i’r ochr. Nid oes dim yn symud ar ei ben ei hun."
 - Arrival: "Dod o hyd i’r salon", "Cyfeiriad", "Sesiynau", "Parcio", "Mynediad", "Ar y ffordd", "Agor y map", "Yn ystod y tymor yn unig."
 - Footer: "Y salon", "Yr academi", "Ymweld a chysylltu", "Gwasanaethau a phrisiau", "Polisïau", "I berchnogion salon", "Dod o hyd i’r salon", "Cysylltu"
+
+### BRIEF — 29 Nov 2026 — from the designer, relayed (verbatim)
+"From the designer: Mark has APPROVED the D1 specimen (11:55). Go ahead with D3 (salon pages) once D2 is done. Two small fixes to fold in: 1. Hero on mobile (390px, both languages): the gold eyebrow sits over the model's hair and is hard to read. Give it a stronger scrim behind it or move the text block lower, so the eyebrow and H1 always sit on dark. 2. The scrollable contrast table wrapper (div.scroll, tabindex="0") needs an accessible name, e.g. role="region" with aria-label "Contrast table", and the same for any other scroll wrapper you build. The hero photo is from the approved sister-site set, so it stays. Everything else as the plan says: branches and previews only, no push to main until Mark says "push". Post the preview URL for each salon page when D3 is up."
+
+### REPORT — 29 Nov 2026 — the designer's two fixes, and round D3: the salon pages
+
+**Fix 1 — the hero's words always sit on dark.** I measured it before changing it: with the text hidden, the brightest pixels behind the gold eyebrow gave **1.5:1 on a phone and 1.7:1 on a desk** — so it failed at every width, not only at 390px. A scrim now rises behind the text block and is solid ink before the first word. Measured again: eyebrow 7.6 to 8.7:1, heading and line 17:1, at 320, 390 and 1440px in both languages. The measurement is a standing check (`scripts/luminance.py`, used by the browser suites), so a different photograph cannot quietly undo it.
+**Fix 2 — scroll wrappers.** The contrast table's wrapper now has `role="region"` and `aria-label="Contrast table"` ("Tabl cyferbyniad"). It did already have a name, by `aria-labelledby`; the explicit label is what was asked for. Every focusable scroll region on every page is held to a role and a name by a check in each browser suite.
+
+**D3 — seven salon pages, each in English and Welsh, in the new design.** Preview paths (host: the `feat/salon` branch alias):
+
+| Page | English | Welsh |
+|---|---|---|
+| Home | `/salon/` | `/cy/salon/` |
+| Services and prices | `/salon/prices/` | `/cy/salon/prisiau/` |
+| Barbering | `/salon/barbering/` | `/cy/salon/barbwr/` |
+| How it works | `/salon/how-it-works/` | `/cy/salon/sut-maen-gweithio/` |
+| Be a model | `/salon/models/` | `/cy/salon/modelau/` |
+| Visit | `/salon/visit/` | `/cy/salon/ymweld/` |
+| Policies | `/salon/terms/` | `/cy/salon/telerau/` |
+
+The plan says to keep the slugs PR #3 built, so services stays at `/salon/prices/` and policies at `/salon/terms/`; barbering, how-it-works and visit are new. Screenshots: `docs/design-rebuild/d3/`.
+
+**How it is built.** `website/_src/salon_design.py`. The old generator still makes each page's `<head>` — title, canonical, hreflang, robots, the HairSalon structured data — and the statutory line; none of that changed. The body is new on every salon page: the shared header (brand, "The salon" menu of picture tiles, Visit, Learner work, The academy, the language switch, Book far right), the page, the shared footer, the phone's Book bar. **No figure is typed.** Every price, time, deposit and opening hour still comes through `salon.py` from the booking system's feed, and every policy sentence is `salon.py`'s own, word for word.
+
+**The self-audit, re-run on the new pages in a browser** (`scripts/salon_browser.mjs`, **284 checks**, all fourteen pages, phone and desk). Against D0's five pass, three part, four fail:
+1. **PASS** — nothing of a mobile business.
+2. **PASS** (was part) — shared header and footer; "The academy" leads back; no "For Salons" label in the salon's header; the second teal sub-nav is gone.
+3. **NOT YET** — the booking site is round D4.
+4. **PASS** (was fail) — one photograph in the hero, the approved one, in its 16:9 and 4:5 crops. ⚠ "One image grade" is not done: the photographs are the 19 Nov set as supplied, not regraded.
+5. **PASS** (was fail) — full-bleed hero, an H1 of five words (six in Welsh), two buttons, one line above the fold (twelve words in English), no stats strip.
+6. **PASS** (was fail) — Book in the header on every page at every width, and a sticky bar at the foot of a phone once you scroll.
+7. **PASS** (was part) — every service at each level with that level's own price and time; all of it under a "Draft" notice that comes before the first table.
+8. **PASS** — every Book link is the booking page or one service the feed lists; `check_links` clean. The host is still not live.
+9. **PASS** — no learner named; adults only and the 48-hour allergy alert test stated on how-it-works, policies and services.
+10. **PASS** — no overflow at 320, 768, 1440, 1920px on any of the fourteen; every image sized.
+11. **PASS** — nothing moves by itself; reduced motion honoured; the hidden-until-scrolled block is gone.
+12. **PASS** — each Welsh page has the same sections in the same order as its English twin.
+Also: axe clean on all fourteen on a desk and on a phone; with JavaScript off the header is solid, Book is there and the level switch works.
+
+**The existing guards, kept.** `test_salon_pages.js` (15, now covering all fourteen pages), `test_salon_feed.py` (9), `test_showcase.py` (17), `check_claims`, `check_links`, `check_locale`, `check_forms` — all pass on the new pages. They did not at first, and each failure was a real claim:
+- The price guards read each level's own price **and its own time**, and a "how this is calculated" link beside every from-price. So the services and barbering tables are the old generator's own rows, restyled — not a new table. **This departs from the plan**, which asks for one "Time to allow" column: a Level 2 learner takes longer than a Level 3 one, so one column would be wrong for one of them.
+- `check_forms` forbids an email link dressed as a button, so the models page's two enquiry buttons go to the site's contact form.
+- One guard was restated, not loosened: "the nav item is Our Salon on every page" is now "the academy's pages say Our Salon; the salon's pages have their own header, with the brand to the salon, a way back to the academy, Book, and the current page marked".
+- The policies page came out with two H1s on the first build (the old hero's and the new). Caught by the browser suite, fixed.
+- On a phone, a service not sold at Level 2 showed a faint dash and nothing else. It now says "Not offered at this level" in words; a check reads it.
+
+**Not done in D3, said plainly**
+- **`/work/` is not restyled.** The plan lists it under the salon pages. It still wears the old chrome. It is the next piece of this round, not a decision to leave it.
+- **No enquiry form on the models page.** The plan asks for a short one; a standing guard says no salon page may post to this site. The three cards are there; enquiries go to the contact form. This needs a ruling, not a workaround.
+- **Barbering lists two services** (gents cut, faded gents cut): the booking system sells no beard or shave service, so Beard and Shave say "not on the menu yet" rather than print services nobody can book.
+- **The business-park selling points** (purpose-built, free parking at the door, A55) are not claimed: the plan says to confirm each fact first. Visit shows what `_data/site.json` already holds, and its parking line says it is to be confirmed.
+- **Prices are under a Draft notice**, not marked row by row.
+- The salon's ground is white and the photographs are not regraded.
+- The production build is unchanged: `site/` has no salon page and the switch is off.
+
+### NEEDS A HUMAN
+- A ruling on the models enquiry form (above).
+- The home headline (plan's open item 1): built as "Train here. Be styled here."
+- The arrival facts: unit and postcode, parking, access.
+- Whether per-level times in the price table (as built) or one "Time to allow" column (as planned) is wanted.
+
+### WELSH FOR REVIEW (machine-written; in `website/_src/salon_design.py` and `website/_src/pages.json`; on preview pages only)
+- Header and footer: "Y salon", "Ymweld", "Gwaith dysgwyr", "Yr academi", "Dewislen", "Archebu", "Archebu apwyntiad", "Preifatrwydd"
+- Home: "Hyfforddwch yma. Cewch eich steilio yma."; "Dewiswch eich lefel"; "Mae pob apwyntiad gyda dysgwr, ac mae addysgwr yn gwirio pob un."; "Dysgwr Lefel 2 — Yn gynharach yn yr hyfforddiant. Y prisiau isaf, a’r mwyaf o amser i’w ganiatáu."; "Dysgwr Lefel 3 — Ymhellach ymlaen. Lefel 3 yn unig yw torri creadigol, lliwio creadigol, cywiro lliw a gwallt achlysur."; "Torri a chwythsychu o"; "Gweld yr holl brisiau"; "Mwy am sut mae’n gweithio"; "Toriadau dynion a phylu"; "Salon wedi’i adeiladu i hyfforddi"; "Cleient ydych chi yma, nid pen ymarfer."; "Cynllunio eich ymweliad"; "Gwallt a wnaed yn yr academi, wedi’i ddangos yn ôl lefel a byth yn ôl enw."; "Yn barod pan fyddwch chi"; "Dewiswch wasanaeth, lefel ac amser."; "Ar agor yn ystod y tymor"
+- Services: "Gwasanaethau a phrisiau"; "Y pris ar bob lefel, a’r amser i’w ganiatáu."; "Neidio i"; "Dangos prisiau ar gyfer"
+- Barbering: "Barbwr"; "Toriadau dynion gan ddysgwyr, wedi’u gwirio gan addysgwr."; "Gwallt" / "Barf" / "Eillio"; "Ddim ar y ddewislen eto. Caiff ei restru yma, gyda’i bris, pan fydd modd ei archebu."
+- How it works: "Beth i’w ddisgwyl, o archebu hyd at y drych."; "Goruchwyliaeth"; "Beth i’w wisgo"; the two paragraphs beginning "Mae dysgwr yn gweithio’n ofalus…" and "Gwisgwch rywbeth nad oes ots gennych…"
+- Models: "Bod yn fodel"; "Mae angen gwallt go iawn ar ddysgwyr ar gyfer eu hasesiadau."; "Cleient y salon"; "Model asesu"; "Model creadigol"; "Ar gyfer gwaith torri a lliwio creadigol gan ddysgwyr Lefel 3. Dywedwch wrthym beth fyddech yn agored iddo."; "Gofyn am fod yn fodel"
+- Visit: "Ymweld â’r salon"; "Ble rydym ni a phryd rydym ar agor."; "Dyddiadau’r tymor"; "E-bostiwch … Nid ydym yn cymryd archebion dros y ffôn."
+- Policies: "Blaendal, canslo, oedolion yn unig, profion rhybudd alergedd."
+- Page titles and descriptions for the three new pages (`pages.json`): "Barbwr | Salon Hyfforddi Clwydian Academy", "Sut Mae'r Salon Hyfforddi'n Gweithio | Clwydian Academy", "Ymweld â'r Salon Hyfforddi, Llanelwy | Clwydian Academy", and their descriptions.
+- Specimen: "Tabl cyferbyniad", "Iaith".
