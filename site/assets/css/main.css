@@ -4,9 +4,9 @@
    ========================================================================== */
 
 :root {
-  --heather: #574463;
-  --heather-deep: #453550;
-  --heather-ink: #33283b;
+  --heather: #3C2848;
+  --heather-deep: #2B1C34;
+  --heather-ink: #21152A;
   --heather-tint: #eee9f0;
   --heather-tint-2: #e3dbe7;
   --slate: #30363c;
@@ -147,8 +147,8 @@ strong { color: var(--slate); }
 .btn:active { transform: translateY(0); }
 .btn .arr { transition: transform 0.25s var(--ease); }
 .btn:hover .arr { transform: translateX(3px); }
-.btn-primary { background: var(--heather); color: #fff; box-shadow: 0 6px 20px rgba(87, 68, 99, 0.28); }
-.btn-primary:hover { background: var(--heather-deep); color: #fff; box-shadow: 0 10px 26px rgba(87, 68, 99, 0.34); }
+.btn-primary { background: var(--heather); color: #fff; box-shadow: 0 6px 20px rgba(60, 40, 72, 0.28); }
+.btn-primary:hover { background: var(--heather-deep); color: #fff; box-shadow: 0 10px 26px rgba(60, 40, 72, 0.34); }
 /* `.site-nav a` is more specific than `.btn-primary` and was painting the header button's label
    slate on heather (1.4:1). Restate the button colours at nav specificity: white on heather, 8.7:1. */
 .site-nav a.btn-primary, .site-nav a.btn-primary:hover { color: #fff; }
@@ -202,7 +202,7 @@ strong { color: var(--slate); }
 .hero-bg {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(60% 90% at 85% 10%, rgba(87, 68, 99, 0.09), transparent 60%),
+    radial-gradient(60% 90% at 85% 10%, rgba(60, 40, 72, 0.09), transparent 60%),
     radial-gradient(45% 70% at 5% 95%, rgba(194, 161, 77, 0.08), transparent 60%);
 }
 .hero-ridge { position: absolute; right: -14%; top: 50%; width: 62vw; max-width: 980px; transform: translateY(-50%); opacity: 0.10; pointer-events: none; }
@@ -235,9 +235,9 @@ strong { color: var(--slate); }
 
 .hero-art { margin-inline: auto; width: min(100%, 500px); }
 .hero-art .seal-wrap { position: relative; aspect-ratio: 1; }
-.hero-art .seal-main { width: 100%; filter: drop-shadow(0 24px 48px rgba(87, 68, 99, 0.3)); }
+.hero-art .seal-main { width: 100%; filter: drop-shadow(0 24px 48px rgba(60, 40, 72, 0.3)); }
 .hero-art .orbit {
-  position: absolute; inset: -7.5%; border: 1px solid rgba(87, 68, 99, 0.25); border-radius: 50%;
+  position: absolute; inset: -7.5%; border: 1px solid rgba(60, 40, 72, 0.25); border-radius: 50%;
 }
 .hero-art .orbit::after {
   content: ""; position: absolute; top: 11%; right: 11%; width: 10px; height: 10px;
@@ -293,7 +293,7 @@ a.card { text-decoration: none; color: inherit; display: flex; flex-direction: c
 .feature-list li::before {
   content: ""; flex: none; width: 20px; height: 20px; margin-top: 0.25rem;
   background: var(--heather-tint); border-radius: 50%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23574463' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%233C2848' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-size: 14px; background-position: center; background-repeat: no-repeat;
 }
 
@@ -405,7 +405,7 @@ a.card { text-decoration: none; color: inherit; display: flex; flex-direction: c
   transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 .field input:focus, .field select:focus, .field textarea:focus {
-  outline: none; border-color: var(--heather); box-shadow: 0 0 0 4px rgba(87, 68, 99, 0.12);
+  outline: none; border-color: var(--heather); box-shadow: 0 0 0 4px rgba(60, 40, 72, 0.12);
 }
 .form-note { font-size: 0.86rem; color: var(--muted); }
 /* a field the server (or main.js) sent back for correction, and the message that says so */

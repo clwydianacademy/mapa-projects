@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Clwydian Academy">
   <defs><clipPath id="sc"><circle cx="120" cy="120" r="108"/></clipPath></defs>
-  <circle cx="120" cy="120" r="114" fill="#574463"/>
+  <circle cx="120" cy="120" r="114" fill="#3C2848"/>
   <g clip-path="url(#sc)" fill="none" stroke-linecap="round">
     <path d="M4,112 C56,52 92,44 128,76 C160,104 192,96 236,108" stroke="#f7f5f2" stroke-width="11.5"/>
     <path d="M4,136 C56,80 92,72 128,104 C160,132 192,124 236,132" stroke="#c2a14d" stroke-width="11.5"/>
