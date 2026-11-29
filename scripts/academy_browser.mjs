@@ -133,7 +133,8 @@ try {
   const first = await page.evaluate(() => [...document.querySelectorAll('#next .card')].map((c) => c.querySelector('h3').textContent.trim()));
   const want = [...cpd.cohorts].sort((a, b) => a.dates[0].localeCompare(b.dates[0])).slice(0, 3).map((c) => c.title_en);
   check(JSON.stringify(first) === JSON.stringify(want), 'home: the next three CPD dates are the data file\'s first three', `${first} / ${want}`);
-  check((await page.locator('#status').innerText()).includes('in progress'), 'home: approval is stated as in progress');
+  // RESTATED 29 Nov 2026 (Mark: "we have approval"): this check used to DEFEND the old claim. The home page says the academy is an approved centre, and has no approval section.
+  check((await page.locator('.trust').innerText()).includes('VTCT Approved Centre') && await page.locator('#status').count() === 0 && !/in progress|not yet regulated/i.test(await page.locator('main').innerText()), 'home: says VTCT Approved Centre, and nothing says approval is pending');
   await page.locator('.audiences a.audience').first().click();
   check(page.url().endsWith('/courses/?who=new'), 'home: "Start a career" opens the courses already filtered', page.url());
   check(await page.locator('#course-cards [data-course]:visible').count() === diplomas.filter((d) => d.who === 'new').length, 'courses: arriving with ?who=new shows only those courses');

@@ -49,10 +49,9 @@ T = {
   "next_h": "Next CPD dates", "all_dates": "See every date", "families_h": "What we teach",
   "families": [("Diplomas", "Level 2 and Level 3, for a career in hair or barbering.", "courses", "?type=diploma"), ("CPD units", "One to ten days, for qualified stylists.", "courses", "?type=cpd"), ("Apprenticeships", "Work in a salon and train with us.", "apprenticeships", "")],
   "salon_h": "Learn in a working salon", "salon_p": "Our learners work on real clients in the academy’s own training salon, with a qualified educator checking every appointment.", "salon_a": "See the salon", "illus": "This photograph is for illustration. It is not the work of an academy learner.", "illus_all": "The photographs on this page are for illustration. They are not the work of academy learners.",
-  "trust": ["Groups of up to {seats}", "Taught in a working salon", "Daytime and evening courses", "Free parking"],
+  "trust": ["VTCT Approved Centre", "Groups of up to {seats}", "Taught in a working salon", "Daytime and evening courses", "Free parking"],
   "how_h": "How it works", "steps": [("Choose a course", "Every course is listed with its dates, its length and its price."), ("Register your interest", "Tell us which course and which date. It takes two minutes."), ("We reply within two working days", "A person answers, by email, and confirms whether the place is free.")],
   "band_eyebrow": "The training salon", "close_h": "Ready when you are", "close_p": "Choose a course and register your interest.",
-  "status_h": "Where we are with approval", "status_p": "VTCT centre approval is in progress. Until it is granted, our CPD masterclasses are mapped to VTCT unit standards and are not yet regulated qualifications. We will say so here the day that changes.",
   "faq_h": "Questions", "faq": [("Who are the courses for?", "Adults starting a career in hair or barbering, and qualified stylists adding a skill."), ("Where do you teach?", "In St Asaph, Denbighshire, in the academy’s own training salon. There is free parking."), ("How many learners are in a group?", "{seats} at most on each CPD course."), ("How do I pay?", "Fees and the ways to pay are on the fees and funding page.")],
   "fees": "Fees and funding",
   "courses_h1": "Courses", "courses_line": "Every course we run, in one place.", "calendar_h1": "CPD calendar 2027", "calendar_line": "Every date, with its length and price.",
@@ -74,10 +73,9 @@ T = {
   "next_h": "Dyddiadau DPP nesaf", "all_dates": "Gweld pob dyddiad", "families_h": "Yr hyn rydym yn ei ddysgu",
   "families": [("Diplomâu", "Lefel 2 a Lefel 3, ar gyfer gyrfa mewn gwallt neu farbro.", "courses", "?type=diploma"), ("Unedau DPP", "Un i ddeg diwrnod, i steilwyr cymwysedig.", "courses", "?type=cpd"), ("Prentisiaethau", "Gweithio mewn salon a hyfforddi gyda ni.", "apprenticeships", "")],
   "salon_h": "Dysgu mewn salon sy’n gweithio", "salon_p": "Mae ein dysgwyr yn gweithio ar gleientiaid go iawn yn salon hyfforddi’r academi ei hun, gydag addysgwr cymwysedig yn gwirio pob apwyntiad.", "salon_a": "Gweld y salon", "illus": "Mae’r ffotograff hwn at ddibenion darlunio. Nid gwaith dysgwr yr academi ydyw.", "illus_all": "Mae’r ffotograffau ar y dudalen hon at ddibenion darlunio. Nid gwaith dysgwyr yr academi ydynt.",
-  "trust": ["Grwpiau o hyd at {seats}", "Dysgu mewn salon sy’n gweithio", "Cyrsiau dydd a min nos", "Parcio am ddim"],
+  "trust": ["Canolfan Gymeradwy VTCT", "Grwpiau o hyd at {seats}", "Dysgu mewn salon sy’n gweithio", "Cyrsiau dydd a min nos", "Parcio am ddim"],
   "how_h": "Sut mae’n gweithio", "steps": [("Dewiswch gwrs", "Mae pob cwrs wedi’i restru gyda’i ddyddiadau, ei hyd a’i bris."), ("Cofrestrwch eich diddordeb", "Dywedwch wrthym pa gwrs a pha ddyddiad. Mae’n cymryd dau funud."), ("Rydym yn ateb o fewn dau ddiwrnod gwaith", "Mae person yn ateb, drwy e-bost, ac yn cadarnhau a yw’r lle’n rhydd.")],
   "band_eyebrow": "Y salon hyfforddi", "close_h": "Yn barod pan fyddwch chi", "close_p": "Dewiswch gwrs a chofrestrwch eich diddordeb.",
-  "status_h": "Ble rydym ni gyda chymeradwyaeth", "status_p": "Mae cymeradwyaeth canolfan VTCT ar y gweill. Hyd nes y caiff ei rhoi, mae ein dosbarthiadau meistr DPP wedi’u mapio i safonau unedau VTCT ac nid ydynt eto’n gymwysterau rheoledig. Byddwn yn dweud hynny yma y diwrnod y bydd hynny’n newid.",
   "faq_h": "Cwestiynau", "faq": [("I bwy mae’r cyrsiau?", "Oedolion sy’n dechrau gyrfa mewn gwallt neu farbro, a steilwyr cymwysedig sy’n ychwanegu sgìl."), ("Ble rydych chi’n dysgu?", "Yn Llanelwy, Sir Ddinbych, yn salon hyfforddi’r academi ei hun. Mae parcio am ddim."), ("Faint o ddysgwyr sydd mewn grŵp?", "{seats} ar y mwyaf ar bob cwrs DPP."), ("Sut ydw i’n talu?", "Mae’r ffioedd a’r ffyrdd o dalu ar y dudalen ffioedd a chyllid.")],
   "fees": "Ffioedd a chyllid",
   "courses_h1": "Cyrsiau", "courses_line": "Pob cwrs rydym yn ei gynnal, mewn un lle.", "calendar_h1": "Calendr DPP 2027", "calendar_line": "Pob dyddiad, gyda’i hyd a’i bris.",
@@ -214,7 +212,7 @@ def home(loc):
     t = T[loc]; data = cpd.load(); strands = {s["id"]: s for s in data["strands"]}
     aud = "".join('<li class="tile"><a class="audience" href="%s">%s<span class="tile-body"><span class="tile-name">%s</span><span class="tile-from">%s</span>%s</span></a></li>'
                   % (link(k, loc, q), showcase.picture(stem, loc, "(max-width: 1000px) 50vw, 25vw"), e(a), e(b), salon_design.ARROW) for (a, b, k, q), stem in zip(t["audience"], ("salon-cut-01", "salon-colour-03", "academy-styles-01", "salon-gents-01")))
-    trust = "".join("<li>%s<span>%s</span></li>" % (salon_design.icon(i), e(x).replace("{seats}", str(data["seats_per_cohort"]))) for i, x in zip(("person", "check", "clock", "car"), t["trust"]))
+    trust = "".join("<li>%s<span>%s</span></li>" % (salon_design.icon(i), e(x).replace("{seats}", str(data["seats_per_cohort"]))) for i, x in zip(("check", "person", "pin", "clock", "car"), t["trust"]))
     steps = "".join("<li><h3>%s</h3><p>%s</p></li>" % (e(a), e(b)) for a, b in t["steps"])
     upcoming = sorted(data["cohorts"], key=lambda c: c["dates"][0])[:3]
     nxt = "".join('<li class="card card--photo">%s<span class="tag">%s</span><h3><a href="%s">%s</a></h3><dl><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd><span class="price">£%s</span></dd></dl>%s</li>'
@@ -231,7 +229,6 @@ def home(loc):
             + '<section class="image-band" id="salon" aria-labelledby="salon-h">%s<div class="wrap"><p class="eyebrow">%s</p><h2 id="salon-h">%s</h2><p class="lede">%s</p><p class="band-cta"><a class="btn btn--hero" href="%s">%s</a></p></div></section>'
               % (showcase.picture("salon-blonde-01", loc, "100vw"), e(t["band_eyebrow"]), e(t["salon_h"]), e(t["salon_p"]), link("salon", loc), e(t["salon_a"]))
             + sec("families", t["families_h"], '<ul class="cards block">%s</ul>' % fam)
-            + sec("status", t["status_h"], '<p class="lede">%s</p>' % e(t["status_p"]), "section--tint")
             + sec("faq", t["faq_h"], '<div class="faq block">%s</div><p class="block-s"><a href="%s">%s</a></p>' % (faq, link("funding", loc), e(t["fees"])))
             + '<section class="section on-navy close-band"><div class="wrap"><h2>%s</h2><p class="lede">%s</p><div class="btn-row"><a class="btn" href="%s">%s</a></div></div></section>' % (e(t["close_h"]), e(t["close_p"]), PATHS["courses"][loc], e(t["find"])))
 
@@ -333,7 +330,7 @@ def restyle_body(old, page, loc, legal):
                     + '<section class="section section--white glance-wide"><div class="wrap">%s</div></section>' % m.group(1) + main[m.end():])
     if unit:
         data = cpd.load(); c0 = sorted([c for c in data["cohorts"] if c["unit"] == unit], key=lambda c: c["dates"][0])[0]
-        facts = [("check", (t["level_award"] if c0.get("award") else t["level_n"]).replace("{n}", str(c0["level"]))), ("clock", t["days"](c0["days"])), ("tag", "£%s" % c0["price"]), ("person", t["trust"][0].replace("{seats}", str(data["seats_per_cohort"])))]
+        facts = [("check", (t["level_award"] if c0.get("award") else t["level_n"]).replace("{n}", str(c0["level"]))), ("clock", t["days"](c0["days"])), ("tag", "£%s" % c0["price"]), ("person", t["trust"][1].replace("{seats}", str(data["seats_per_cohort"])))]
         cut = main.index("</section>") + len("</section>")
         main = main[:cut] + '<div class="wrap"><ul class="trust">%s</ul></div>' % "".join("<li>%s<span>%s</span></li>" % (salon_design.icon(i), e(x)) for i, x in facts) + main[cut:]
     if stem and "cta-banner" in main:

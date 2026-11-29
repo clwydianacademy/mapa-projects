@@ -60,6 +60,12 @@ BANNED = [
     (r"in-?house\s+(internal\s+)?quality",  "quality assurance is independent and external, not in-house"),
     (r"quality\s+assurance[^.]{0,40}in-?house", "quality assurance is independent and external"),
     (r"Deeside",                            "the academy is in St Asaph, Denbighshire"),
+    # THE ACADEMY IS A VTCT APPROVED CENTRE (Mark, 29 Nov 2026: "we have approval and this undermines everything the
+    # students have signed up for"). Nothing on the site may say approval is pending, in English or Welsh.
+    (r"application\s+(?:is\s+)?in\s+progress|approval\s+(?:is\s+)?in\s+progress|ahead\s+of\s+centre\s+approval|follows\s+our\s+centre\s+approval|Approval\s+precedes|not\s+yet\s+regulated|Where\s+we\s+are\s+with\s+approval|Until\s+it\s+is\s+granted",
+     "the academy IS a VTCT Approved Centre (Mark, 29 Nov 2026) — nothing may say approval is pending"),
+    (r"ar\s+y\s+gweill|cyn\s+cymeradwyaeth\s+y\s+ganolfan|wedi\s+cymeradwyaeth\s+ein\s+canolfan|Daw(?:&rsquo;|’|')r\s+gymeradwyaeth|Hyd\s+nes\s+y\s+caiff\s+ei\s+rhoi|nid\s+ydynt\s+eto",
+     "the academy IS a VTCT Approved Centre (Mark, 29 Nov 2026) — nothing may say approval is pending (Welsh)"),
     (r"Check\s+PLA\s+funding",              "PLA is not a promise the academy can make"),
     (r"PLA\s+eligibility",                  "PLA is not a promise the academy can make"),
 ]

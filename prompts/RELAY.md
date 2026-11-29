@@ -4807,3 +4807,23 @@ None new.
 
 ### REPORT — 29 Nov 2026 — PUSHED TO MAIN
 `main` fast-forwarded to `5ebb45f`: the redrawn logo, the CPD pages taking their days from the data file, and the faster page check are live.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"On the site what is absolutely crucial is "where we are with approval on vtct, we have approval and this undermines everything the students have signed up for. Please remove"
+
+### REPORT — 29 Nov 2026 — THE ACADEMY IS A VTCT APPROVED CENTRE: EVERY "IN PROGRESS" STATEMENT REMOVED
+**Guard first.** `scripts/check_claims.py` now bans, in English and Welsh, any wording that approval is pending ("application in progress", "approval in progress", "ahead of centre approval", "follows our centre approval", "Approval precedes", "not yet regulated", "Where we are with approval", "Until it is granted", and "ar y gweill", "cyn cymeradwyaeth y ganolfan", "Daw'r gymeradwyaeth", "nid ydynt eto"). Run before any fix: **57 findings on 28 pages**. After: clean, and no built file holds any of them.
+- **Home**: the "Where we are with approval" section is gone. The facts strip under the hero now opens with "VTCT Approved Centre".
+- **Every course page, apprenticeships, taking an apprentice** (24 files, both languages): the "Centre status" row said "VTCT Approved Centre application in progress — Approval precedes first delivery". It now says "VTCT Approved Centre".
+- **Funding FAQ** and its structured data: "our VTCT Approved Centre application is in progress ahead of the founding cohort" → "we are a VTCT Approved Centre".
+- The unused old home and courses sources were corrected too, so the wording cannot come back from them.
+- `academy_browser.mjs` had a check that DEFENDED the old claim ("home: approval is stated as in progress"). It now asserts the opposite. 924 of 924; `test_design` 98, `test_showcase` 17, `test_salon_pages` 15, links, locale, forms, dates clean.
+
+**Pushed to `main`** on the strength of the brief: it is a removal Mark called crucial.
+
+### NEEDS A HUMAN
+- The site now says "VTCT Approved Centre" on Mark's word. A centre number, or the date of approval, could be shown if he wants it.
+- Several pages still say "VTCT-standard" and "mapped to VTCT unit standards" from before approval. They are true but weaker than the approval allows; the Director may want them restated.
+
+### WELSH FOR REVIEW
+- "Canolfan Gymeradwy VTCT" · "rydym yn Ganolfan Gymeradwy VTCT" · "pob un yn uned VTCT" · "Mae pob dosbarth meistr yn uned VTCT, ac yn rhedeg"
