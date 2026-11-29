@@ -4453,3 +4453,39 @@ None new: the learner-work pages' words did not change.
 
 ### WELSH FOR REVIEW
 None new. ⚠ But all of the D3 Welsh listed above is now on the live site, unreviewed.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"Two things firstly can I have a demo please of the calendar.. second I want to restructure the clwydian academy to look more like the Salon pages and be more attractive, I did a lot of research which was supposed to be sent to you to work from. Did this happen?"
+
+(The research then arrived in full: "Clwydian Academy: Design Teardown and Build Direction for the Salon and Education Sites". Recorded in `docs/RESEARCH-design-teardown.md`.)
+
+### REPORT — 29 Nov 2026 — THE ACADEMY IN THE NEW DESIGN: a first slice, preview only (round D5)
+Three pages, in English and Welsh, on preview builds only. **No live academy page is changed.**
+- `/design/academy/` (`/cy/design/academy/`) — home: one H1, four audience buttons, the next three CPD dates, what we teach, "Learn in a working salon", approval status, questions.
+- `/design/academy/courses/` — all ten courses as cards, with filters (who it is for, type, length, day, price). With JavaScript off every course is listed and the filters are not shown.
+- `/design/academy/cpd-calendar/` — the eleven 2027 CPD starts, grouped by month.
+
+**One source.** CPD dates, lengths and prices come from `_data/cpd-2027.json`. The three diplomas are a new file, `_data/courses.json`, with lengths as the live course pages state them (Level 2 Hairdressing 6 months, Barbering 32 weeks, Level 3 6 months).
+
+**Where the research and the approved plan differ, the plan was followed**: Deep heather stays as the accent, and buttons are gold on navy.
+
+**Checked**: `scripts/academy_browser.mjs` 97 of 97 (one H1, navy header, language switch, every link resolves, no PLA, no telephone number, axe WCAG 2.2 AA clean, no sideways scroll at 1440, 390 and 320, 44px targets, filters by mouse and keyboard, address state, JavaScript off, every price from the data file). Watched fail first on the Welsh pages at phone width (the header button pushed the page 32px wide); fixed by leaving that button out under 520px, where the menu's first item is Courses.
+
+**Not yet built**: the course page template, For salon owners, Apprenticeships and Contact in the new design; replacing the live pages.
+
+### NEEDS A HUMAN
+- Mark: look at the three pages on the preview and say whether to carry on in this direction and replace the live academy pages.
+- Level 2 and Level 3 Hairdressing are shown as "6 months" because the live pages say so. Confirm these lengths.
+- The approval paragraph says CPD courses "are not yet regulated qualifications". Confirm the wording.
+- Diplomas show "See fees" rather than a price on the cards. Say if a price should show.
+
+### WELSH FOR REVIEW
+All machine-written, in `website/_src/design_academy.py` (the `cy` block) and `_data/courses.json`:
+- "Hyfforddwch ar gyfer llawr y salon." · "Diplomâu, DPP a phrentisiaethau, wedi’u dysgu mewn salon hyfforddi sy’n gweithio."
+- "Dechrau gyrfa" · "Datblygu fel steilydd" · "Hyfforddi fy nhîm" · "Ennill wrth ddysgu" · "DPP a phrentisiaid i berchnogion salon"
+- "Dyddiadau DPP nesaf" · "Gweld pob dyddiad" · "Yr hyn rydym yn ei ddysgu" · "Dysgu mewn salon sy’n gweithio" · "Gweld y salon"
+- "Ble rydym ni gyda chymeradwyaeth" and its paragraph · the four questions and answers
+- Filters: "I bwy mae" · "Newydd i wallt" · "Steilydd cymwysedig" · "Uned DPP" · "Wythnosau lawer" · "Dan £450" · "Clirio’r hidlwyr" · "Yn dangos {n} cwrs o {total}" · "Nid oes cwrs yn cyfateb i’r rheini i gyd. Cliriwch hidlydd i weld mwy."
+- Cards and calendar: "Dechrau nesaf" · "Maint y grŵp" · "hyd at 10" · "Yn dechrau" · "Manylion" · "Cyrsiau DPP sy’n dechrau ym mis …" · "Dod o hyd i gwrs"
+- Diplomas: "Y cymhwyster cyntaf ar gyfer gyrfa mewn gwallt." · "Un nos Fawrth yr wythnos, o gwmpas y swydd sydd gennych eisoes." · "O steilydd i uwch-steilydd."
+- Notice: "Rhan gyntaf yr academi yn y dyluniad newydd, i’w chymeradwyo. Nid yw tudalennau byw’r academi wedi newid."

@@ -1,0 +1,20 @@
+{
+  "_source": "The three diplomas, as the live course pages state them (29 Nov 2026). The CPD units are NOT here: they are _data/cpd-2027.json. One place for each fact.",
+  "diplomas": [
+    {"id": "l2-hair", "level": 2, "who": "new",
+     "title": {"en": "NVQ Level 2 Hairdressing", "cy": "Trin Gwallt NVQ Lefel 2"},
+     "line": {"en": "The first qualification for a career in hair.", "cy": "Y cymhwyster cyntaf ar gyfer gyrfa mewn gwallt."},
+     "length": {"en": "6 months", "cy": "6 mis"},
+     "path": {"en": "/courses/nvq-level-2-hairdressing/", "cy": "/cy/cyrsiau/trin-gwallt-nvq-lefel-2/"}},
+    {"id": "l2-barber", "level": 2, "who": "new",
+     "title": {"en": "NVQ Level 2 Barbering", "cy": "Barbro NVQ Lefel 2"},
+     "line": {"en": "One Tuesday evening a week, around the job you already have.", "cy": "Un nos Fawrth yr wythnos, o gwmpas y swydd sydd gennych eisoes."},
+     "length": {"en": "32 weeks", "cy": "32 wythnos"},
+     "path": {"en": "/courses/nvq-level-2-barbering/", "cy": "/cy/cyrsiau/barbro-nvq-lefel-2/"}},
+    {"id": "l3-hair", "level": 3, "who": "qualified",
+     "title": {"en": "NVQ Level 3 Hairdressing", "cy": "Trin Gwallt NVQ Lefel 3"},
+     "line": {"en": "From stylist to senior stylist.", "cy": "O steilydd i uwch-steilydd."},
+     "length": {"en": "6 months", "cy": "6 mis"},
+     "path": {"en": "/courses/nvq-level-3-hairdressing/", "cy": "/cy/cyrsiau/trin-gwallt-nvq-lefel-3/"}}
+  ]
+}

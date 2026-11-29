@@ -546,6 +546,10 @@ def build():
                   + (" &middot; " + VERCEL_REF if VERCEL_REF else "") + "</aside>")
         design.build(OUT, write, showcase.manifest(), {loc: showcase.photos()["showcase-hero"]["alt"][loc] for loc in LOCALES},
                      ribbon, {loc: showcase.legal_line(loc, SITE, tbc=True) for loc in LOCALES})
+        # THE ACADEMY IN THE NEW DESIGN, a first slice for approval (round D5): preview only, at
+        # /design/academy/. No live academy page is replaced.
+        import design_academy
+        design_academy.build(OUT, write, ribbon, {loc: showcase.legal_line(loc, SITE, tbc=True) for loc in LOCALES})
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
