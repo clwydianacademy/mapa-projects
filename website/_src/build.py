@@ -211,7 +211,7 @@ def head(page, loc, jsonld):
             f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{page["en"]["path"]}">',
         ]
     lines += [
-        '<meta name="theme-color" content="#3C2848">',
+        '<meta name="theme-color" content="#2B1A35">',
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="Clwydian Academy">',
         f'<meta property="og:title" content="{me["title"]}">',

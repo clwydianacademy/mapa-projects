@@ -4750,3 +4750,19 @@ None new.
 
 ### REPORT — 29 Nov 2026 — THE FULL BROWSER RUNS ON THE FULL-WIDTH HEROES
 `academy_browser.mjs` 924 of 924; `salon_browser.mjs` 316 of 316. The two specimen runs failed six checks that pinned the old hero heading (110px or more on a desk, 48px on a phone): the phone size was a real slip (44px) and is put back to 3rem; the desk figure is restated to 64px or more, because the heading is now sized for its panel. After that: `design_browser.mjs` 64 of 64, `design_components_browser.mjs` 128 of 128, `test_design.py` 98. On `feat/salon` only.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"Yes heroes on all, it looks better I think. Yes on accent and buttons"
+
+### REPORT — 29 Nov 2026 — HEROES ON THE SALON'S INNER PAGES; THE ACCENT HEATHER DARKER
+- **Salon inner pages** (services and prices, barbering, how it works, models, visit, booking terms, and their Welsh twins) now open with a full-width photograph and the heading in a panel, like every other page. `page_head()` in `salon_design.py` takes the photograph; all six are landscape.
+- **The accent heather is darker**: `--heather` `#3C2848` → `#2B1A35` (buttons, links, focus rings, chips, tints' borders, the theme colour). The seal and favicon keep the colour they were drawn in. `test_design.py` 98, recomputing every contrast pair.
+- Course-card photographs now run the full width of their card (they stopped 3rem short on the right).
+- Fast guards clean; the full browser runs follow this commit. On `feat/salon` only.
+
+### NEEDS A HUMAN
+- The booking system (`salon-booking`) still uses the earlier Deep heather `#3C2848` and the earlier dark ground. Matching it means re-measuring its contrast table again; not done in this step.
+- The seal and favicon are still the earlier heather.
+
+### WELSH FOR REVIEW
+None new.

@@ -195,8 +195,11 @@ def hero(c, h1, line, buttons, inverted=False):
             '<button type="button" class="hero-pause" hidden></button></section>') % (" hero--short" if inverted else "", pic, e(c.w["eyebrow"]), e(h1), e(line), btns)
 
 
-def page_head(c, h1, line, inverted=False):
-    """The top of an inner page: no picture, an eyebrow, the H1 and one line. Inverted for barbering."""
+def page_head(c, h1, line, inverted=False, stem=None):
+    """The top of an inner page: a full-width photograph with the eyebrow, the H1 and one line in a panel on it
+    (Mark, 29 Nov 2026: "heroes on all"). With no photograph named, the plain top it was before."""
+    if stem:
+        return '<section class="hero hero--short">%s<div class="wrap hero-body"><p class="eyebrow">%s</p><h1 class="display-l">%s</h1><p class="hero-line">%s</p></div></section>' % (showcase.picture(stem, c.loc, "100vw", cls="hero-media", eager=True), e(c.w["eyebrow"]), e(h1), e(line))
     return '<section class="page-top%s"><div class="wrap"><p class="eyebrow">%s</p><h1 class="display-l">%s</h1><p class="hero-line">%s</p></div></section>' % (" on-dark" if inverted else "", e(c.w["eyebrow"]), e(h1), e(line))
 
 
@@ -217,7 +220,7 @@ def arrival(c, full=False):
     dl = "".join("<div>%s<dt>%s</dt><dd>%s</dd></div>" % (icon(i), k, v) for i, k, v in rows)
     art = ('<svg class="map-art" viewBox="0 0 400 300" role="img" aria-label="%s"><rect width="400" height="300" fill="#EDE8F1"/><path d="M-10 210 C120 170 250 190 410 120" fill="none" stroke="#0B0B0C" stroke-width="10"/>'
            '<path d="M-10 210 C120 170 250 190 410 120" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="14 12"/><path d="M215 183 C215 140 250 120 268 96" fill="none" stroke="#0B0B0C" stroke-width="4"/>'
-           '<rect x="246" y="62" width="48" height="34" fill="#3C2848"/><circle cx="215" cy="183" r="9" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="24" y="250" font-family="Inter, sans-serif" font-weight="700" font-size="20" fill="#0B0B0C">A55</text></svg>') % e(w["map_alt"])
+           '<rect x="246" y="62" width="48" height="34" fill="#2B1A35"/><circle cx="215" cy="183" r="9" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="24" y="250" font-family="Inter, sans-serif" font-weight="700" font-size="20" fill="#0B0B0C">A55</text></svg>') % e(w["map_alt"])
     return '<div class="arrival"><dl>%s</dl><a class="map" href="https://www.openstreetmap.org/search?query=St%%20Asaph%%20Business%%20Park" rel="noopener">%s<span>%s%s</span></a></div>' % (dl, art, e(w["map"]), ARROW)
 
 
@@ -265,14 +268,14 @@ def prices(c):
     for n, g in enumerate(groups): tables = tables.replace('<h2 class="salon-h2 mt-3">%s</h2>' % g, '</div><div class="matrix-group" id="g-%d"><h2>%s</h2>' % (n, g), 1)
     tables = tables.replace("</div>", "", 1) + "</div>"
     tabs = '<nav class="tabs" aria-label="%s"><ul>%s</ul></nav>' % (e(w["jump"]), "".join('<li><a href="#g-%d">%s</a></li>' % (n, g) for n, g in enumerate(groups)))
-    return (page_head(c, w["prices_h1"], w["prices_line"]) + '<section class="section section--flush"><div class="wrap">%s%s<div class="matrix-wrap">%s%s</div></div></section>' % (c.dress(notices), tabs, c.switch(), c.dress(tables))
+    return (page_head(c, w["prices_h1"], w["prices_line"], stem="salon-colour-01") + '<section class="section section--flush"><div class="wrap">%s%s<div class="matrix-wrap">%s%s</div></div></section>' % (c.dress(notices), tabs, c.switch(), c.dress(tables))
             + '<section class="section section--tint" aria-label="%s"><div class="wrap"><div class="prose prose--rules">%s</div></div></section>' % (e(w["notes_h"]), c.dress(notes)) + close_band(c))
 
 
 def barbering(c):
     w = c.w; hair = [c.by_id[i] for i in ("gents-cut", "faded-gents-cut") if i in c.by_id]
     menu = lambda h, body: '<div class="matrix-group"><h2>%s</h2>%s</div>' % (e(h), body)
-    return (page_head(c, w["barber_h1"], w["barber_line"], inverted=True)
+    return (page_head(c, w["barber_h1"], w["barber_line"], inverted=True, stem="salon-gents-01")
             + '<section class="section on-dark barber"><div class="wrap"><hr class="rule-gold">%s<div class="matrix-wrap">%s%s</div>%s%s<div class="btn-row block"><a class="btn" href="%s">%s</a></div></div></section>'
             % (c.draft(), c.switch(), menu(w["hair"], c.table([x["id"] for x in hair], w["barber_h1"] + ": " + w["hair"]).replace('href="#how"', 'href="%s#how"' % c.path("prices"))), menu(w["beard"], "<p>%s</p>" % e(w["not_yet"])), menu(w["shave"], "<p>%s</p>" % e(w["not_yet"])), c.book_home, e(w["book_long"])))
 
@@ -281,7 +284,7 @@ def how(c):
     w = c.w; t = lambda k: salon.t(k, c.loc)
     parts = [(w["supervision"], t("how_level")), (w["time_h"], e(w["time_p"])), (t("test_h"), t("test_p").replace("{patch_hours}", str(c.p["patch_test"]["min_hours"])) + " " + t("how_consult")), (w["wear_h"], e(w["wear_p"])), (t("adults_h"), t("adults_p").replace("{age}", str(c.p["adults_only"]["minimum_age"])))]
     steps = "".join("<li><h3>%s</h3><p>%s</p></li>" % (e(a), e(b)) for a, b in w["steps"])
-    return (page_head(c, w["how_h1"], w["how_line"]) + '<section class="section section--flush"><div class="wrap"><ol class="steps">%s</ol></div></section>' % steps
+    return (page_head(c, w["how_h1"], w["how_line"], stem="salon-cut-01") + '<section class="section section--flush"><div class="wrap"><ol class="steps">%s</ol></div></section>' % steps
             + '<section class="section"><div class="wrap"><div class="prose prose--rules">%s</div></div></section>' % "".join("<h2>%s</h2><p>%s</p>" % (h, p_) for h, p_ in parts) + close_band(c))
 
 
@@ -294,13 +297,13 @@ def models(c):
     cards = ('<li class="level-card"><h2 class="h3">%s</h2><p>%s</p><p><a class="btn" href="%s">%s</a></p></li>' % (e(w["m_client"]), e(w["m_client_p"]), c.book_home, e(w["book_long"]))
              + '<li class="level-card"><h2 class="h3">%s</h2><p>%s</p>%s</li>' % (e(w["m_assess"]), what, mail)
              + '<li class="level-card"><h2 class="h3">%s</h2><p>%s</p>%s</li>' % (e(w["m_creative"]), e(w["m_creative_p"]), mail))
-    return (page_head(c, w["models_h1"], w["models_line"]) + '<section class="section section--flush"><div class="wrap">%s<ul class="level-cards level-cards--3">%s</ul><div class="prose block"><p>%s</p><p>%s</p></div></div></section>'
+    return (page_head(c, w["models_h1"], w["models_line"], stem="salon-waves-01") + '<section class="section section--flush"><div class="wrap">%s<ul class="level-cards level-cards--3">%s</ul><div class="prose block"><p>%s</p><p>%s</p></div></div></section>'
             % (c.draft() if salon.printable(m) else "", cards, salon.t("models_join", c.loc).replace("{email}", email), salon.t("adults_p", c.loc).replace("{age}", str(c.p["adults_only"]["minimum_age"]))))
 
 
 def visit(c):
     w = c.w; email = c.site["email"]
-    return (page_head(c, w["visit_h1"], w["visit_line"]) + '<section class="section section--flush"><div class="wrap">%s%s<div class="prose block"><h2>%s</h2><p>%s</p></div></div></section>'
+    return (page_head(c, w["visit_h1"], w["visit_line"], stem="salon-blonde-01") + '<section class="section section--flush"><div class="wrap">%s%s<div class="prose block"><h2>%s</h2><p>%s</p></div></div></section>'
             % (c.soon(), arrival(c, full=True), e(w["contact"]), e(w["contact_p"]).replace("{email}", '<a href="mailto:%s">%s</a>' % (email, email))) + close_band(c))
 
 
@@ -309,7 +312,7 @@ def terms(c):
     old = salon.terms_body(c.loc, c.site)
     body = old[old.index("</section>"):]                                     # past the old hero, which had its own H1
     inner = body[body.index('<div class="wrap">') + len('<div class="wrap">'):body.rindex('<p class="hero-actions')]
-    top = page_head(c, "\x00", c.w["terms_line"]).replace("\x00", salon.t("terms_h1", c.loc))   # the old heading is already escaped
+    top = page_head(c, "\x00", c.w["terms_line"], stem="salon-curl-01").replace("\x00", salon.t("terms_h1", c.loc))   # the old heading is already escaped
     return top + '<section class="section section--flush"><div class="wrap"><div class="prose prose--rules">%s</div></div></section>' % c.dress(inner) + close_band(c)
 
 

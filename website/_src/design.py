@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "..", "_design")
 GLYPHS = "Ŵŷ âêîôû ïë ẁẃẅ ỳý — Gwasanaethau Trin Gwallt a Barbwro"
 PATHS = {"en": "/design/specimen/", "cy": "/cy/design/specimen/"}
-TOKENS = [("ink", "#0B0B0C"), ("paper", "#F5F2EC"), ("white", "#FFFFFF"), ("grey-700", "#4A4A4A"), ("heather", "#3C2848"), ("heather-tint", "#EDE8F1"),
+TOKENS = [("ink", "#0B0B0C"), ("paper", "#F5F2EC"), ("white", "#FFFFFF"), ("grey-700", "#4A4A4A"), ("heather", "#2B1A35"), ("heather-tint", "#EDE8F1"),
           ("gold", "#D1A23F"), ("bronze", "#7A5C2E"), ("navy", "#120A17"), ("forest", "#0E2A1C"), ("error", "#B3261E")]
 PAIRS = [("white", "heather"), ("heather", "paper"), ("gold", "heather"), ("ink", "heather-tint"), ("ink", "paper"), ("grey-700", "paper"),
          ("white", "navy"), ("gold", "navy"), ("gold", "ink"), ("bronze", "paper"), ("error", "white")]
@@ -132,7 +132,7 @@ def page(loc, manifest, photo_alt, ribbon="", legal=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t["title"])} — Clwydian Academy</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#3C2848">
+<meta name="theme-color" content="#2B1A35">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{"cy" if loc == "en" else "en-GB"}" href="{PATHS[other]}">
 <link rel="preload" href="/assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>

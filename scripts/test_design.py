@@ -21,7 +21,7 @@ css = open(os.path.join(DESIGN, "design.css"), encoding="utf-8").read()
 plain = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
 
 # 1. the colours, exactly, and no others: the plan's ten, and the forest green of the Draft notices (Mark, 29 Nov 2026)
-TOKENS = {"ink": "#0B0B0C", "paper": "#F5F2EC", "white": "#FFFFFF", "grey-700": "#4A4A4A", "heather": "#3C2848", "heather-tint": "#EDE8F1", "gold": "#D1A23F", "bronze": "#7A5C2E", "navy": "#120A17", "error": "#B3261E", "forest": "#0E2A1C"}
+TOKENS = {"ink": "#0B0B0C", "paper": "#F5F2EC", "white": "#FFFFFF", "grey-700": "#4A4A4A", "heather": "#2B1A35", "heather-tint": "#EDE8F1", "gold": "#D1A23F", "bronze": "#7A5C2E", "navy": "#120A17", "error": "#B3261E", "forest": "#0E2A1C"}
 for name, value in TOKENS.items():
     check(re.search(r"--%s:\s*%s\s*;" % (re.escape(name), value), plain, re.I), "--%s is %s" % (name, value))
 used = set(h.upper() for h in re.findall(r"#[0-9a-fA-F]{6}\b", plain))

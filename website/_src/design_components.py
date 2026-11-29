@@ -204,7 +204,7 @@ def page(loc, ribbon, legal):
     arrival = "".join("<div>%s<dt>%s</dt><dd>%s</dd></div>" % (icon(i), e(k), tbc(v if v is not None else sessions)) for i, k, v in t["arrival"])
     map_art = ('<svg class="map-art" viewBox="0 0 400 300" role="img" aria-label="%s"><rect width="400" height="300" fill="#EDE8F1"/><path d="M-10 210 C120 170 250 190 410 120" fill="none" stroke="#0B0B0C" stroke-width="10"/>'
                '<path d="M-10 210 C120 170 250 190 410 120" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="14 12"/><path d="M215 183 C215 140 250 120 268 96" fill="none" stroke="#0B0B0C" stroke-width="4"/>'
-               '<rect x="246" y="62" width="48" height="34" fill="#3C2848"/><circle cx="215" cy="183" r="9" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/>'
+               '<rect x="246" y="62" width="48" height="34" fill="#2B1A35"/><circle cx="215" cy="183" r="9" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/>'
                '<text x="24" y="250" font-family="Inter, sans-serif" font-weight="700" font-size="20" fill="#0B0B0C">A55</text><text x="196" y="218" font-family="Inter, sans-serif" font-weight="700" font-size="16" fill="#0B0B0C">26</text></svg>') % e(t["map_alt"])
     foot = lambda key, head: '<div><h2>%s</h2><ul>%s</ul></div>' % (e(head), "".join('<li><a href="#main">%s</a></li>' % e(x) for x in t["f_links"][key]))
     sec = lambda key, ident, body, cls="": '<section class="section %s" id="%s" aria-labelledby="%s-h"><div class="wrap"><p class="eyebrow">%s</p><h2 id="%s-h">%s</h2>%s%s</div></section>' % (cls, ident, ident, t[key][0], ident, e(t[key][1]), ('<p class="lede intro">%s</p>' % e(t[key][2])) if len(t[key]) > 2 else "", body)
@@ -216,7 +216,7 @@ def page(loc, ribbon, legal):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t["title"])} — Clwydian Academy</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#3C2848">
+<meta name="theme-color" content="#2B1A35">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{"cy" if loc == "en" else "en-GB"}" href="{PATHS[other]}">
 <link rel="preload" href="/assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
