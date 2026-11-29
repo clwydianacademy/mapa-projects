@@ -36,3 +36,16 @@
 .ds .sc-preview { margin: 0; padding: 0.4rem var(--gutter); background: var(--gold); color: var(--ink); font-size: 0.9375rem; font-weight: 700; text-align: center; }
 .ds .specimen-footer { padding-block: 2rem; font-size: 0.9375rem; }
 .ds .specimen-footer p { max-width: none; margin: 0; }
+/* the components page */
+.ds .block { margin-top: 3.5rem; }
+.ds .block > .h2 { margin-bottom: 1.5rem; }
+.ds .intro { margin-top: 1rem; max-width: 60ch; }
+.ds .small { font-size: 0.9375rem; }
+.ds .band-cta { margin: 1.5rem 0 0; }
+.ds .image-band .btn--hero { background: var(--white); color: var(--ink); border-color: var(--white); }
+.ds .image-band .btn--hero:hover { background: transparent; color: var(--white); }
+.ds .paper-band { background: var(--paper); }
+.ds .matrix-note { margin-top: 1rem; }
+.ds .matrix-wrap { margin-top: 2rem; }
+.ds .filters { margin-top: 2rem; }
+.ds .hero .btn--hero:focus-visible, .ds .hero .btn--hero-2:focus-visible { outline-color: var(--gold); }

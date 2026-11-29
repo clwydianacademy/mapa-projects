@@ -143,3 +143,254 @@ body.ds { margin: 0; background: var(--paper); color: var(--ink); font-family: v
 @media (prefers-reduced-motion: reduce) {
   .ds *, .ds *::before, .ds *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ==========================================================================
+   SHARED COMPONENTS (plan section 4, round D2). Built once, used by both sites.
+   Every one works with JavaScript off; design.js only adds behaviour.
+   ========================================================================== */
+
+/* ---------- 1. header: logo, nav, Book far right ----------
+   Solid by default. Over a hero, and only when design.js is running, it starts transparent
+   and turns solid once the hero's top has scrolled away (.is-solid). */
+.ds .site-header { position: sticky; top: 0; z-index: 50; background: var(--white); color: var(--ink); border-bottom: 1px solid var(--ink); transition: background-color var(--t-menu) linear, color var(--t-menu) linear, border-color var(--t-menu) linear; }
+.ds--academy .site-header, .ds .site-header--navy { background: var(--navy); color: var(--white); border-bottom-color: var(--navy); }
+.ds .site-header .bar { display: flex; align-items: center; gap: 1.5rem; min-height: 72px; }
+.ds .brand { display: inline-flex; align-items: center; gap: 0.75rem; color: inherit; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-stretch: 87.5%; font-size: 1.25rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; }
+.ds .brand img { width: 40px; height: 40px; }
+.ds .brand small { display: block; font-family: var(--font-text); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; margin-top: 0.3em; }
+.ds .site-nav { margin-left: auto; }
+.ds .site-nav > ul { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+.ds .site-nav a.nav-link, .ds .site-nav summary { display: inline-flex; align-items: center; gap: 0.4em; min-height: 48px; padding: 0 0.85rem; color: inherit; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; list-style: none; }
+.ds .site-nav summary::-webkit-details-marker { display: none; }
+.ds .site-nav summary::after { content: ""; width: 0.5em; height: 0.5em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-25%) rotate(45deg); transition: transform var(--t-menu) ease; }
+.ds .site-nav details[open] > summary::after { transform: translateY(15%) rotate(225deg); }
+.ds .site-nav a.nav-link:hover, .ds .site-nav summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.ds .site-nav [aria-current="page"] { box-shadow: inset 0 -3px 0 var(--heather); }
+.ds .site-header--navy .site-nav [aria-current="page"], .ds--academy .site-nav [aria-current="page"] { box-shadow: inset 0 -3px 0 var(--gold); }
+.ds .site-header .btn--book { min-height: 56px; flex: none; }
+.ds .site-header :focus-visible { outline-color: currentColor; }
+.ds.js .site-header--over-hero:not(.is-solid):not(.has-open) { background: transparent; color: var(--white); border-bottom-color: transparent; }
+.ds.js .site-header--over-hero:not(.is-solid):not(.has-open) .btn--book { background: var(--white); color: var(--ink); border-color: var(--white); }
+.ds .site-header--over-hero + main > .hero:first-child { margin-top: -73px; }
+.ds .lang-link { font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* ---------- 2. mega-menu: a <details> disclosure; tiles with an uppercase label and a tagline ---------- */
+.ds .mega { position: static; }
+.ds .mega-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--white); color: var(--ink); border-bottom: 1px solid var(--ink); padding-block: 2rem; }
+.ds .mega-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.ds .mega-tile a { display: block; color: var(--ink); text-decoration: none; }
+.ds .mega-tile picture, .ds .mega-tile img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; }
+.ds .mega-tile .label { display: block; margin-top: 0.75rem; font-family: var(--font-display); font-weight: 800; font-stretch: 87.5%; font-size: 1.125rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.ds .mega-tile .tagline { display: block; font-size: 1rem; color: var(--grey-700); }
+.ds .mega-tile a:hover .label { text-decoration: underline; text-decoration-thickness: 2px; }
+@media (prefers-reduced-motion: no-preference) { .ds .mega[open] > .mega-panel { animation: ds-menu-in var(--t-menu) ease both; } @keyframes ds-menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } } }
+/* small screens: the whole nav is one disclosure, and the tiles become a plain list */
+.ds .nav-toggle { display: none; }
+@media (max-width: 1000px) {
+  .ds .site-header .bar { min-height: 64px; gap: 0.75rem; }
+  .ds .site-header--over-hero + main > .hero:first-child { margin-top: -65px; }
+  .ds .nav-toggle { display: block; margin-left: auto; }
+  .ds .nav-toggle > summary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 0.75rem; font-weight: 700; cursor: pointer; list-style: none; border: 2px solid currentColor; }
+  .ds .nav-toggle > summary::-webkit-details-marker { display: none; }
+  .ds .nav-toggle > .site-nav { position: absolute; left: 0; right: 0; top: 100%; margin: 0; background: var(--white); color: var(--ink); border-bottom: 1px solid var(--ink); padding: 0.5rem var(--gutter) 1.5rem; max-height: calc(100svh - 64px); overflow-y: auto; }
+  .ds .site-nav > ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .ds .site-nav a.nav-link, .ds .site-nav summary { min-height: 56px; width: 100%; justify-content: space-between; padding: 0; border-bottom: 1px solid var(--heather-tint); }
+  .ds .mega-panel { position: static; border: 0; padding-block: 0.5rem 1rem; }
+  .ds .mega-panel .wrap { padding-inline: 0; }
+  .ds .mega-tiles { grid-template-columns: 1fr; gap: 0; }
+  .ds .mega-tile picture { display: none; }
+  .ds .mega-tile a { padding: 0.75rem 0 0.75rem 1rem; }
+  .ds .mega-tile .label { margin-top: 0; }
+  .ds .site-header .btn--book { padding-inline: 1rem; }
+  .ds .nav-toggle > .site-nav { color: var(--ink); }
+  .ds .site-header > .wrap > .bar > .site-nav { display: none; }
+}
+@media (min-width: 1001px) { .ds .nav-toggle { display: none; } }
+/* the narrowest phones: the brand gives up its second line, and Book its side padding */
+@media (max-width: 420px) {
+  .ds .brand { font-size: 1.0625rem; gap: 0.5rem; letter-spacing: 0.04em; }
+  .ds .brand small { display: none; }
+  .ds .brand img { width: 32px; height: 32px; }
+  .ds .site-header .bar { gap: 0.5rem; }
+  .ds .site-header .btn--book { padding-inline: 0.75rem; letter-spacing: 0.04em; }
+  .ds .nav-toggle > summary { padding: 0 0.5rem; }
+}
+/* 360px and under (and Welsh, whose "Dewislen" and "Archebu" are longer): the seal alone is the
+   brand. The word stays in the link for a screen reader; it is only taken off the screen. */
+@media (max-width: 360px) {
+  .ds .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ds .brand img { width: 40px; height: 40px; }
+}
+
+/* ---------- 3. hero, with room for a film later ----------
+   A <video muted loop playsinline poster> goes inside .hero-media beside the picture; design.js
+   then shows the pause button. With no video there is no button: nothing moves. */
+.ds .hero-pause { position: absolute; right: var(--gutter); bottom: 1.5rem; z-index: 1; min-width: 56px; min-height: 56px; padding: 0 1rem; background: rgba(11, 11, 12, 0.6); color: var(--white); border: 2px solid var(--white); font: 700 0.9375rem var(--font-text); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.ds .hero-pause[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .ds .hero-media video { display: none; } }
+
+/* ---------- 4. the sticky Book bar on a phone, once the hero has gone ----------
+   Shown only by design.js (.is-on). While it is up, the page keeps a strip clear at the foot
+   (scroll-padding and a spacer), so it never sits on top of the thing that has focus. */
+.ds .book-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: none; padding: 0.5rem var(--gutter) calc(0.5rem + env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid var(--ink); }
+.ds .book-bar .btn { width: 100%; }
+@media (max-width: 700px) {
+  .ds .book-bar.is-on { display: block; }
+  html:has(.book-bar.is-on) { scroll-padding-bottom: 88px; }
+  .ds:has(.book-bar.is-on) { padding-bottom: 76px; }
+}
+
+/* ---------- 5. trust strip, service tile, steps, split row, image band ---------- */
+.ds .trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0; list-style: none; margin: 0; padding: 0; border-block: 1px solid var(--ink); }
+.ds .trust li { display: flex; align-items: center; gap: 0.75rem; padding: 1.25rem 1rem; font-weight: 700; font-size: 1.0625rem; line-height: 1.3; }
+.ds .trust svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ds .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 1000px) { .ds .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+.ds .tile a { position: relative; display: block; color: var(--white); text-decoration: none; background: var(--ink); overflow: hidden; }
+.ds .tile picture, .ds .tile img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; transition: transform var(--t-reveal) ease; }
+.ds .tile a::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, rgba(11, 11, 12, 0), rgba(11, 11, 12, 0.85)); }
+.ds .tile .tile-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.25rem 0.75rem; padding: 1.25rem; }
+.ds .tile .tile-name { font-family: var(--font-display); font-weight: 800; font-stretch: 87.5%; font-size: 1.5rem; line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; }
+.ds .tile .tile-from { grid-column: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ds .tile .arrow { grid-row: 1 / span 2; grid-column: 2; width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform var(--t-hover) linear; }
+.ds .tile a:hover img { transform: scale(1.03); }
+.ds .tile a:hover .arrow { transform: translateX(4px); }
+.ds .tile a:focus-visible { outline-offset: -6px; outline-color: var(--gold); }
+@media (max-width: 480px) { .ds .tile .tile-body { padding: 0.75rem; } .ds .tile .tile-name { font-size: 1.125rem; } .ds .tile .arrow { display: none; } }
+.ds .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; list-style: none; margin: 0; padding: 0; }
+.ds .steps li { counter-increment: step; padding-top: 1.25rem; border-top: 1px solid currentColor; }
+.ds .steps li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-display); font-weight: 900; font-stretch: 70%; font-size: 4rem; line-height: 1; margin-bottom: 0.75rem; }
+.ds .steps h3 { margin-bottom: 0.5rem; }
+.ds .steps p { margin: 0; }
+.ds .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
+.ds .split--flip > :first-child { order: 2; }
+.ds .split picture, .ds .split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 800px) { .ds .split { grid-template-columns: 1fr; } .ds .split--flip > :first-child { order: 0; } }
+.ds .image-band { position: relative; isolation: isolate; max-width: 1920px; margin-inline: auto; min-height: min(70svh, 640px); display: grid; align-items: center; color: var(--white); background: var(--ink); overflow: hidden; }
+.ds .image-band > picture { position: absolute; inset: 0; z-index: -2; }
+.ds .image-band > picture img { width: 100%; height: 100%; object-fit: cover; }
+.ds .image-band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(11, 11, 12, 0.55); }
+.ds .image-band :focus-visible { outline-color: var(--gold); }
+
+/* ---------- 6. price matrix: a table on a desk; on a phone, cards with a Level 2 / Level 3 switch ----------
+   The switch is two radio buttons and the stylesheet: it works with JavaScript off. */
+.ds .matrix-switch { display: none; }
+.ds .matrix { width: 100%; border-collapse: collapse; }
+.ds .matrix caption { text-align: left; padding-bottom: 1rem; }
+.ds .matrix th, .ds .matrix td { padding: 1.1rem 1rem 1.1rem 0; border-top: 1px solid var(--ink); text-align: left; vertical-align: baseline; font-weight: 400; }
+.ds .matrix thead th { border-top: 0; font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--grey-700); }
+.ds .matrix tbody th { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.2; }
+.ds .matrix tbody th a { color: inherit; text-decoration: none; }
+.ds .matrix tbody th a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.ds .matrix .num { text-align: right; white-space: nowrap; }
+.ds .matrix tbody tr:last-child > * { border-bottom: 1px solid var(--ink); }
+.ds .matrix .book-cell { text-align: right; padding-right: 0; }
+.ds .matrix .book-cell a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
+@media (max-width: 700px) {
+  .ds .matrix-switch { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); margin-bottom: 1rem; }
+  .ds .matrix-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ds .matrix-switch label { display: flex; align-items: center; justify-content: center; min-height: 56px; font-weight: 700; font-size: 1.0625rem; cursor: pointer; }
+  .ds .matrix-switch input:checked + label { background: var(--ink); color: var(--white); }
+  .ds .matrix-switch input:focus-visible + label { outline: 3px solid var(--heather); outline-offset: 3px; }
+  .ds .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ds .matrix, .ds .matrix tbody, .ds .matrix tr, .ds .matrix th, .ds .matrix td { display: block; }
+  .ds .matrix tr { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; padding: 1rem 0; border-top: 1px solid var(--ink); }
+  .ds .matrix th, .ds .matrix td { border: 0 !important; padding: 0; }
+  .ds .matrix tbody th { grid-column: 1 / -1; }
+  .ds .matrix .num { text-align: left; white-space: normal; }
+  .ds .matrix td[data-label]::before { display: block; }
+  .ds .matrix td[data-label]::before { content: attr(data-label) " "; font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--grey-700); }
+  .ds .matrix .book-cell { grid-column: 2; grid-row: 2 / span 2; align-self: center; }
+  .ds .matrix-wrap:has(#lvl-l2:checked) td[data-level="l3"], .ds .matrix-wrap:has(#lvl-l3:checked) td[data-level="l2"] { display: none; }
+}
+
+/* ---------- 7. course card and filter set ---------- */
+.ds .filters { display: grid; gap: 1rem; padding: 1.5rem; background: var(--white); border: 1px solid var(--ink); border-radius: var(--radius-card); margin-bottom: 1.5rem; }
+.ds .filters fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ds .filters legend { padding: 0; margin-bottom: 0.5rem; font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
+.ds .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ds .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ds .chip label { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1rem; border: 2px solid var(--heather); border-radius: var(--radius-button); color: var(--heather); font-weight: 700; font-size: 1rem; cursor: pointer; }
+.ds .chip input:checked + label { background: var(--heather); color: var(--white); }
+.ds .chip input:checked + label::before { content: "✓"; margin-right: 0.4em; }
+.ds .chip input:focus-visible + label { outline: 3px solid var(--heather); outline-offset: 3px; }
+.ds .filters .filter-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.ds .filters .count { margin: 0; font-weight: 700; }
+.ds .filters .clear { min-height: 48px; padding: 0 1rem; background: none; border: 0; color: var(--heather); font: 700 1rem var(--font-text); text-decoration: underline; cursor: pointer; }
+.ds:not(.js) .filters { display: none; }                 /* no script: no filters, and every course is listed */
+.ds .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.ds .card { display: flex; flex-direction: column; gap: 0.75rem; height: 100%; padding: 1.5rem; background: var(--white); border: 1px solid var(--ink); border-radius: var(--radius-card); box-shadow: var(--shadow-card); transition: box-shadow var(--t-hover) linear, transform var(--t-hover) linear; }
+.ds--academy .card { border-color: transparent; }
+.ds--academy .card:hover { box-shadow: 0 2px 4px rgba(11, 11, 12, 0.1), 0 14px 32px rgba(11, 11, 12, 0.12); transform: translateY(-2px); }
+.ds .card[hidden] { display: none; }
+.ds .card .tag { align-self: flex-start; padding: 0.2rem 0.6rem; background: var(--heather-tint); color: var(--ink); font-size: 0.9375rem; font-weight: 700; border-radius: var(--radius-button); }
+.ds .card h3 { font-size: 1.5rem; }
+.ds .card h3 a { color: inherit; text-decoration: none; }
+.ds .card h3 a::after { content: ""; position: absolute; inset: 0; }
+.ds .card { position: relative; }
+.ds .card:has(h3 a:focus-visible) { outline: 3px solid var(--heather); outline-offset: 3px; }
+.ds .card h3 a:focus-visible { outline: none; }
+.ds .card p { margin: 0; }
+.ds .card dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; margin: auto 0 0; padding-top: 0.75rem; border-top: 1px solid var(--heather-tint); font-size: 1rem; }
+.ds .card dt { font-weight: 700; }
+.ds .card dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.ds .no-results { padding: 1.5rem; background: var(--heather-tint); }
+.ds .no-results[hidden] { display: none; }
+
+/* ---------- 8. FAQ, before/after, scroll strip ---------- */
+.ds .faq details { border-top: 1px solid var(--ink); }
+.ds .faq details:last-child { border-bottom: 1px solid var(--ink); }
+.ds .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding: 0.75rem 0; font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.2; cursor: pointer; list-style: none; }
+.ds .faq summary::-webkit-details-marker { display: none; }
+.ds .faq summary::after { content: "+"; flex: none; font-family: var(--font-text); font-weight: 400; font-size: 2rem; line-height: 1; }
+.ds .faq details[open] > summary::after { content: "−"; }
+.ds .faq .answer { padding: 0 0 1.5rem; }
+.ds .faq .answer > :last-child { margin-bottom: 0; }
+/* before / after: two pictures, the top one clipped by --pos, which a range input sets.
+   Without script the range does nothing, so both pictures are shown side by side instead. */
+.ds .ba { --pos: 50%; display: grid; gap: 1rem; max-width: 40rem; }
+.ds .ba-stage { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ink); }
+.ds .ba-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ds.js .ba-stage .ba-after { clip-path: inset(0 0 0 var(--pos)); }
+.ds.js .ba-stage::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--white); }
+.ds .ba-label { position: absolute; bottom: 0.75rem; z-index: 1; padding: 0.2rem 0.6rem; background: var(--ink); color: var(--white); font-size: 0.9375rem; font-weight: 700; }
+.ds .ba-label--before { left: 0.75rem; } .ds .ba-label--after { right: 0.75rem; }
+.ds .ba-controls { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; }
+.ds .ba-controls button { min-height: 48px; padding: 0 1rem; background: var(--white); color: var(--ink); border: 2px solid var(--ink); font: 700 1rem var(--font-text); cursor: pointer; }
+.ds .ba-controls input[type="range"] { width: 100%; min-height: 48px; accent-color: var(--heather); }
+.ds:not(.js) .ba-controls { display: none; }
+.ds:not(.js) .ba-stage { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.ds:not(.js) .ba-stage img { position: static; aspect-ratio: 4 / 5; }
+/* a strip you scroll yourself: scroll-snap, no autoplay, reachable by keyboard */
+.ds .strip { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 1rem; margin: 0; list-style: none; scrollbar-width: thin; }
+.ds .strip > li { flex: 0 0 min(78vw, 22rem); scroll-snap-align: start; }
+.ds .strip picture, .ds .strip img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+.ds .strip figcaption { margin-top: 0.5rem; font-size: 1rem; font-weight: 700; }
+.ds .strip figure { margin: 0; }
+
+/* ---------- 9. arrival block ---------- */
+.ds .arrival { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+@media (max-width: 800px) { .ds .arrival { grid-template-columns: 1fr; } }
+.ds .arrival dl { margin: 0; }
+.ds .arrival dl > div { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.25rem 0.75rem; padding: 1.1rem 0; border-top: 1px solid var(--ink); }
+.ds .arrival dl > div:last-child { border-bottom: 1px solid var(--ink); }
+.ds .arrival svg { grid-row: 1 / span 2; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ds .arrival dt { font-weight: 700; }
+.ds .arrival dd { margin: 0; grid-column: 2; }
+.ds .arrival .map { display: block; color: var(--ink); text-decoration: none; border: 1px solid var(--ink); }
+.ds .arrival .map img, .ds .arrival .map svg.map-art { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.ds .arrival .map span { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 1rem; font-weight: 700; border-top: 1px solid var(--ink); }
+.ds .tbc { background: var(--heather-tint); padding: 0 0.3em; font-weight: 700; }
+
+/* ---------- 10. footer ---------- */
+.ds .site-footer { background: var(--ink); color: var(--white); padding-block: 4rem 2rem; }
+.ds--academy .site-footer, .ds .site-footer--navy { background: var(--navy); }
+.ds .site-footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2.5rem; }
+.ds .site-footer h2 { font-family: var(--font-text); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.ds .site-footer ul { list-style: none; margin: 0; padding: 0; }
+.ds .site-footer li a { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); text-decoration: none; }
+.ds .site-footer li a:hover { text-decoration: underline; }
+.ds .site-footer .legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--gold); font-size: 0.9375rem; }
+.ds .site-footer .legal p { max-width: none; margin: 0; }
+.ds .site-footer :focus-visible { outline-color: var(--gold); }
+.ds .site-footer .brand { margin-bottom: 1rem; }

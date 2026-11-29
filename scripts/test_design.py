@@ -41,8 +41,11 @@ for fg, bg, need in PAIRS:
     r = ratio(fg, bg); measured["%s on %s" % (fg, bg)] = round(r, 1)
     check(r >= need, "%s on %s is %.1f:1 (needs %s)" % (fg, bg, r, need))
 check(ratio("gold", "paper") < 3 and ratio("gold", "white") < 3, "gold on a light background fails contrast (%.1f:1) — which is why the rule 'never text on light' exists" % ratio("gold", "paper"))
-gold_on_light = re.findall(r"[^{}]*\{[^{}]*color:\s*var\(--gold\)[^{}]*\}", plain)
-check(all(re.search(r"on-dark|on-navy|on-heather|\.hero|:hover", rule.split("{")[0]) for rule in gold_on_light), "every rule that sets gold TEXT is for a dark surface", [r.split("{")[0].strip() for r in gold_on_light])
+# TEXT colour only: `color:` at the start of a declaration, not border-color or outline-color.
+# The dark surfaces are the ones the stylesheet paints ink, navy or heather.
+gold_text = [r for r in re.findall(r"[^{}]*\{[^{}]*\}", plain) if re.search(r"(?:\{|;)\s*color:\s*var\(--gold\)", r)]
+DARK = r"on-dark|on-navy|on-heather|\.hero|\.site-footer|\.image-band|\.btn--gold:hover"
+check(gold_text and all(all(re.search(DARK, sel) for sel in rule.split("{")[0].split(",")) for rule in gold_text), "every rule that sets gold TEXT is for a dark surface (%d rules)" % len(gold_text), [r.split("{")[0].strip() for r in gold_text])
 
 # 3. type: two families, the scale as the plan gives it
 families = set(re.findall(r'font-family:\s*"([^"]+)"', re.sub(r"\{[^{}]*\}", lambda m: m.group(0), plain.split(":root")[0])))
@@ -109,6 +112,26 @@ if os.path.exists(pages["en"]):
     check(all(("£%s" % first["levels"][l]["price"]) in h for l in first["levels"] if first["levels"][l]) and first["book"].replace("&", "&amp;") in h, "the price row's figures and Book link are the feed's, not typed (%s)" % first["name"])
     check(open(pages["cy"], encoding="utf-8").read().count("<section") == h.count("<section"), "the Welsh specimen has the same sections as the English")
 check(os.path.exists(os.path.join(preview, "assets", "fonts", "archivo-display.woff2")) and os.path.exists(os.path.join(preview, "assets", "css", "design.css")), "the preview carries the fonts and the stylesheet")
+# 6. round D2: the shared components page, and the hero's two crops
+comp = {"en": os.path.join(preview, "design", "components", "index.html"), "cy": os.path.join(preview, "cy", "design", "components", "index.html")}
+cpd_data = json.load(open(os.path.join(REPO, "_data", "cpd-2027.json"), encoding="utf-8"))
+for loc, path in comp.items():
+    if not os.path.exists(path): check(False, "the %s components page is built in a preview" % loc); continue
+    h = open(path, encoding="utf-8").read()
+    check('name="robots" content="noindex' in h and '<aside class="sc-preview"' in h and '<span class="sc-legal">' in h, "%s components: noindex, says it is a preview, carries the statutory line" % loc)
+    parts = ["site-header", "mega-panel", 'class="hero"', "book-bar", 'class="trust', 'class="tile"', 'class="steps"', 'class="split', "image-band", 'class="matrix"', "matrix-switch", 'class="filters"', 'class="card"', 'class="faq', 'class="ba"', 'class="strip"', 'class="arrival', "site-footer"]
+    check(all(p in h for p in parts), "%s components: all ten parts are on the page" % loc, [p for p in parts if p not in h])
+    check(h.count("data-course") == len(cpd_data["cohorts"]) and all(("£%s" % c["price"]) in h for c in cpd_data["cohorts"]), "%s components: one card for each of the %d courses in the calendar, at the calendar's price" % (loc, len(cpd_data["cohorts"])))
+    check("<iframe" not in h and not re.search(r'<script[^>]*src="https?://', h) and h.count("<script") == 1 and 'src="/assets/js/design.js" defer' in h, "%s components: one script, our own; no embedded map, nothing from a CDN" % loc)
+    check("<video" not in h and "hero-pause" in h and "autoplay" not in h, "%s components: no film and nothing that plays by itself — but the hero has its pause button ready" % loc)
+    check("&amp;amp;" not in h and "&amp;lt;" not in h, "%s components: nothing is escaped twice" % loc)
+    check("hero-4x5" in h and "hero-16x9" in h and 'media="(max-width: 700px)"' in h, "%s components: the hero has a 4:5 crop for a phone and a 16:9 one for a desk" % loc)
+    check(not re.search(r"review|rating|★|stars?\b", re.sub(r"<[^>]+>", " ", h), re.I), "%s components: no reviews, ratings or counters (left out until they are real)" % loc)
+man = json.load(open(os.path.join(DESIGN, "photos", "manifest.json"), encoding="utf-8"))
+check(all(abs(w / hh - 16 / 9) < 0.01 for w, hh in man["hero-16x9"]) and all(abs(w / hh - 4 / 5) < 0.01 for w, hh in man["hero-4x5"]), "the hero crops are 16:9 and 4:5 to the pixel")
+js = open(os.path.join(DESIGN, "design.js"), encoding="utf-8").read()
+check(not re.search(r"https?://|\beval\(|innerHTML|document\.write|setInterval", js), "design.js loads nothing, builds no markup from strings, and runs no timer (nothing can autoplay)")
+check(not os.path.exists(os.path.join(REPO, "site", "assets", "js", "design.js")) and not os.path.exists(os.path.join(REPO, "site", "assets", "img", "design")), "and none of D2 is in the deployed folder")
 shutil.rmtree(preview, ignore_errors=True)
 site = os.path.join(REPO, "site")
 check(not os.path.exists(os.path.join(site, "design")) and not os.path.exists(os.path.join(site, "assets", "css", "design.css")) and not os.path.exists(os.path.join(site, "assets", "fonts", "archivo-display.woff2")),

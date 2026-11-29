@@ -201,3 +201,12 @@ def build(out, write, manifest, photo_alt, ribbon, legal):
     for loc, path in PATHS.items():
         write(path.strip("/") + "/index.html", page(loc, manifest, photo_alt[loc], ribbon, legal[loc]))
         print("built", path.strip("/") + "/index.html", "(design specimen, preview only)")
+    # round D2: the shared components, on one page, and the hero's two crops
+    import design_components
+    target = os.path.join(out, "assets", "img", "design"); os.makedirs(target, exist_ok=True)
+    for name in sorted(os.listdir(os.path.join(ASSETS, "photos"))):
+        if name != "manifest.json":
+            shutil.copyfile(os.path.join(ASSETS, "photos", name), os.path.join(target, name))
+    for loc, path in design_components.PATHS.items():
+        write(path.strip("/") + "/index.html", design_components.page(loc, ribbon, legal[loc]))
+        print("built", path.strip("/") + "/index.html", "(shared components, preview only)")
