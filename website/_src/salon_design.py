@@ -339,6 +339,8 @@ def restyle(old, page, loc, site, preview, work, legal):
     over = key == "home"
     body = ('<body class="ds ds--salon salon-%s">\n<a class="skip" href="#main">%s</a>\n%s\n%s\n<main id="main">\n%s\n</main>\n%s\n<div class="book-bar"><a class="btn" href="%s">%s</a></div>\n</body>\n</html>\n'
             % (key, e(c.w["skip"]), ribbon.group(0) if ribbon else "", header(c, key, over), PAGES[key](c), footer(c, legal, key), c.book_home, e(c.w["book_long"])))
+    # every notice that says "Draft" wears the Draft notice's colours, the terms page's among them
+    body = body.replace('class="notice" role="note"><p><strong>Dra', 'class="notice notice--draft" role="note"><p><strong>Dra')
     return head + "</head>\n" + body
 
 

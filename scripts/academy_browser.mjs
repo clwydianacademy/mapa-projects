@@ -89,7 +89,7 @@ try {
       const other = await page.getAttribute('a.lang-switch', 'href');
       check(other === (loc === 'en' ? cy : en), `${id}: the language switch goes to the same page in the other language`, other);
       const header = await page.evaluate(() => getComputedStyle(document.querySelector('.site-header')).backgroundColor);
-      check(header === 'rgb(29, 19, 36)', `${id}: the header is the dark heather`, header);
+      check(header === 'rgb(18, 10, 23)', `${id}: the header is the dark heather`, header);
       check(await overflow(page) <= 0, `${id}: no sideways scroll on a desk`);
       for (const w of [1024, 1280]) { await page.setViewportSize({ width: w, height: 800 }); check(await overflow(page) <= 0, `${id}: no sideways scroll at ${w}px`); }
       await page.setViewportSize({ width: 1440, height: 900 });

@@ -168,28 +168,29 @@ def filters(loc, recs):
 
 NOTE = {"en": "Photograph for illustration", "cy": "Ffotograff at ddibenion darlunio"}
 TRAINING_ALT = {"en": "Learners working on clients in a training salon, with an educator guiding a cut", "cy": "Dysgwyr yn gweithio ar gleientiaid mewn salon hyfforddi, gydag addysgwr yn arwain toriad"}
-# which approved photograph heads which page (all stock, each labelled as illustration)
-PHOTO = (("/courses/cpd-calendar/", "salon-curl-01"), ("/courses/nvq-level-2-barbering/", "salon-gents-01"), ("/courses/hair-extensions-course/", "salon-waves-01"), ("/courses/perming-course/", "salon-perm-01"),
-         ("/courses/hair-relaxing-course/", "salon-colour-03"), ("/courses/colour-and-lightening/", "salon-colour-01"), ("/courses/consultation-retail-cpd/", "salon-blonde-01"), ("/courses/salon-business-course/", "salon-colour-02"),
-         ("/courses/skin-cancer-awareness/", "salon-gents-02"), ("/courses/nvq-level-3-hairdressing/", "salon-cut-02"), ("/courses/", "salon-cut-01"), ("/apprenticeships/", "salon-gents-01"), ("/for-salons/", "academy-styles-01"),
-         ("/funding/", "salon-waves-02"), ("/about/", "academy-styles-01"), ("/contact/", "salon-blonde-01"), ("/guides/", "salon-cut-01"))
+# which approved photograph heads which page (licensed for this use: Mark, 29 Nov 2026 — no "for illustration" label)
+PHOTO = (("/courses/cpd-calendar/", "salon-curl-01"), ("/courses/nvq-level-2-barbering/", "salon-gents-01"), ("/courses/hair-extensions-course/", "salon-waves-01"), ("/courses/perming-course/", "salon-curl-01"),
+         ("/courses/hair-relaxing-course/", "salon-blonde-01"), ("/courses/colour-and-lightening/", "salon-colour-01"), ("/courses/consultation-retail-cpd/", "salon-cut-01"), ("/courses/salon-business-course/", "academy-styles-01"),
+         ("/courses/skin-cancer-awareness/", "salon-blonde-01"), ("/courses/nvq-level-3-hairdressing/", "academy-styles-01"), ("/courses/", "salon-cut-01"), ("/apprenticeships/", "salon-gents-01"), ("/for-salons/", "academy-styles-01"),
+         ("/funding/", "salon-waves-01"), ("/about/", "academy-styles-01"), ("/contact/", "salon-blonde-01"), ("/guides/", "salon-cut-01"))
+# ONLY LANDSCAPE PHOTOGRAPHS HEAD A PAGE: the hero runs the full width, and a portrait one is cropped to a forehead and blurred.
 
 
 def photo_for(path):
     return next((stem for prefix, stem in PHOTO if path.startswith(prefix)), None)
 
 
-def media(stem, loc, sizes="(max-width: 800px) 100vw, 44vw"):
-    """The picture at the top of a page, with its 'for illustration' label on it."""
+def media(stem, loc, sizes="100vw"):
+    """The picture at the top of a page."""
     pic = showcase.picture(stem, loc, sizes, cls="hero-media", eager=True)
-    return pic.replace("</picture>", '<span class="hero-note">%s</span></picture>' % e(NOTE[loc]))
+    return pic
 
 
 def training_media(loc):
     """The academy home's own photograph: the training-salon scene the old home page carried."""
     ws = ((960, 640), (1440, 960), (1920, 1280), (2560, 1707)); src = lambda ext: ", ".join("/assets/img/hero-training-%d.%s %dw" % (w, ext, w) for w, _h in ws)
-    return ('<picture class="hero-media"><source type="image/webp" srcset="%s" sizes="(max-width: 800px) 100vw, 54vw"><img src="/assets/img/hero-training-960.jpg" srcset="%s" sizes="(max-width: 800px) 100vw, 54vw" width="960" height="640" alt="%s" loading="eager" fetchpriority="high" decoding="async">'
-            '<span class="hero-note">%s</span></picture>') % (src("webp"), src("jpg"), e(TRAINING_ALT[loc]), e(NOTE[loc]))
+    return ('<picture class="hero-media"><source type="image/webp" srcset="%s" sizes="100vw"><img src="/assets/img/hero-training-960.jpg" srcset="%s" sizes="100vw" width="960" height="640" alt="%s" loading="eager" fetchpriority="high" decoding="async">'
+            '</picture>') % (src("webp"), src("jpg"), e(TRAINING_ALT[loc]))
 
 
 def thumb(stem, loc):
@@ -202,7 +203,7 @@ STRIP = ("salon-cut-01", "salon-colour-02", "salon-waves-01", "salon-gents-01", 
 def photo_strip(loc, skip, seed):
     """Three photographs across the page, none of them the one already at its top. `seed` moves the choice from page to page."""
     pool = [x for x in STRIP if x not in (skip if isinstance(skip, (list, tuple, set)) else [skip])]; start = seed % len(pool); pick = [pool[(start + i * 2) % len(pool)] for i in range(3)]
-    return '<div class="photo-strip">%s<p class="illus-line">%s</p></div>' % ("".join(showcase.picture(x, loc, "(max-width: 700px) 50vw, 33vw") for x in pick), e(T[loc]["illus_all"]))
+    return '<div class="photo-strip">%s</div>' % "".join(showcase.picture(x, loc, "(max-width: 700px) 50vw, 33vw") for x in pick)
 
 
 def page_top(loc, h1, line, stem):
@@ -224,7 +225,7 @@ def home(loc):
     return ('<section class="hero" aria-labelledby="hero-h">%s<div class="wrap hero-body"><p class="eyebrow">%s</p><h1 class="display-xl" id="hero-h">%s</h1><p class="hero-line">%s</p><div class="btn-row"><a class="btn btn--gold" href="%s">%s</a><a class="btn btn--secondary btn--hero-2" href="%s">%s</a></div></div></section>'
             % (training_media(loc), e(t["eyebrow"]), e(t["h1"]), e(t["line"]), PATHS["courses"][loc], e(t["find"]), PATHS["calendar"][loc], e(t["all_dates"]))
             + '<div class="wrap"><ul class="trust">%s</ul></div>' % trust
-            + sec("start", t["audience_h"], '<ul class="tiles audiences block">%s</ul><p class="illus-line">%s</p>' % (aud, e(t["illus_all"])))
+            + sec("start", t["audience_h"], '<ul class="tiles audiences block">%s</ul>' % aud)
             + sec("next", t["next_h"], '<ul class="cards block">%s</ul><p class="block-s"><a class="btn btn--secondary" href="%s">%s</a></p>' % (nxt, PATHS["calendar"][loc], e(t["all_dates"])), "section--white")
             + sec("how", t["how_h"], '<ol class="steps block">%s</ol>' % steps)
             + '<section class="image-band" id="salon" aria-labelledby="salon-h">%s<div class="wrap"><p class="eyebrow">%s</p><h2 id="salon-h">%s</h2><p class="lede">%s</p><p class="band-cta"><a class="btn btn--hero" href="%s">%s</a></p></div></section>'
@@ -237,7 +238,7 @@ def home(loc):
 
 def courses(loc):
     t = T[loc]; recs = records(loc)
-    return page_top(loc, t["courses_h1"], t["courses_line"], "salon-cut-01") + '<section class="section"><div class="wrap">%s<ul class="cards" id="course-cards">%s</ul><p class="no-results" id="no-courses" hidden>%s</p><p class="illus-line">%s</p></div></section>' % (filters(loc, recs), "".join(card(r, loc) for r in recs), e(t["none"]), e(t["illus_all"]))
+    return page_top(loc, t["courses_h1"], t["courses_line"], "salon-cut-01") + '<section class="section"><div class="wrap">%s<ul class="cards" id="course-cards">%s</ul><p class="no-results" id="no-courses" hidden>%s</p></div></section>' % (filters(loc, recs), "".join(card(r, loc) for r in recs), e(t["none"]))
 
 
 def calendar(loc):

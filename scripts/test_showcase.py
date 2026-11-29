@@ -250,7 +250,8 @@ def t_preview_home():
         for img in re.findall(r"<img [^>]+>", h):
             assert re.search(r'width="\d+" height="\d+"', img), f"{rel}: an image has no size: {img[:80]}"
             assert re.search(r'alt="[^"]*"', img), f"{rel}: an image has no alt"
-        assert "illustration" in h or "darlunio" in h, f"{rel}: stock photographs are not labelled as illustration"
+        # RESTATED 29 Nov 2026 (Mark: "these photos are permitted use so take off the for illustration only"): no label is asked for.
+        assert "for illustration" not in h and "at ddibenion darlunio" not in h, f"{rel}: a photograph still carries the 'for illustration' label Mark had removed"
         assert "St Asaph" in h or "Llanelwy" in h
         assert "Unit N" not in h and "Uned N" not in h and "LL17 0LJ" not in h, f"{rel}: the placeholder unit or postcode is printed"
 

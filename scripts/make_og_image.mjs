@@ -17,7 +17,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: Archivo; src: url(data:font/woff2;base64,${b64('website/_design/fonts/archivo-display.woff2')}); font-weight: 100 900; font-stretch: 62% 125%; }
 @font-face { font-family: Inter; src: url(data:font/woff2;base64,${b64('website/_design/fonts/inter-text.woff2')}); font-weight: 100 900; }
 * { margin: 0; box-sizing: border-box; }
-body { width: 1200px; height: 630px; background: #1D1324; color: #fff; font-family: Inter, sans-serif; padding: 64px 72px; display: flex; flex-direction: column; border-top: 10px solid #D1A23F; }
+body { width: 1200px; height: 630px; background: #120A17; color: #fff; font-family: Inter, sans-serif; padding: 64px 72px; display: flex; flex-direction: column; border-top: 10px solid #D1A23F; }
 .brand { display: flex; align-items: center; gap: 20px; font-family: Archivo; font-weight: 800; font-size: 34px; letter-spacing: 0.08em; text-transform: uppercase; }
 .brand img { width: 72px; height: 72px; }
 .brand small { display: block; font-size: 17px; letter-spacing: 0.24em; font-weight: 600; color: #D1A23F; }

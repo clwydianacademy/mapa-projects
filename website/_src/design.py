@@ -17,7 +17,7 @@ ASSETS = os.path.join(HERE, "..", "_design")
 GLYPHS = "Ŵŷ âêîôû ïë ẁẃẅ ỳý — Gwasanaethau Trin Gwallt a Barbwro"
 PATHS = {"en": "/design/specimen/", "cy": "/cy/design/specimen/"}
 TOKENS = [("ink", "#0B0B0C"), ("paper", "#F5F2EC"), ("white", "#FFFFFF"), ("grey-700", "#4A4A4A"), ("heather", "#3C2848"), ("heather-tint", "#EDE8F1"),
-          ("gold", "#D1A23F"), ("bronze", "#7A5C2E"), ("navy", "#1D1324"), ("error", "#B3261E")]
+          ("gold", "#D1A23F"), ("bronze", "#7A5C2E"), ("navy", "#120A17"), ("forest", "#0E2A1C"), ("error", "#B3261E")]
 PAIRS = [("white", "heather"), ("heather", "paper"), ("gold", "heather"), ("ink", "heather-tint"), ("ink", "paper"), ("grey-700", "paper"),
          ("white", "navy"), ("gold", "navy"), ("gold", "ink"), ("bronze", "paper"), ("error", "white")]
 
@@ -34,7 +34,7 @@ T = {
   "glyph_h": "Welsh letters", "glyph_p": "Every accented Welsh letter is drawn by the typeface itself, in both faces. If one fell back to another font it would look wrong here first.",
   "colour_h": "Colour", "colour_p": "Ink, paper and white carry the page. Deep heather is the one brand accent. Gold is for dark surfaces only: on a light one it cannot be read.",
   "roles": {"ink": "Text, dark surfaces, salon buttons", "paper": "Page background", "white": "Cards, salon background", "grey-700": "Secondary text", "heather": "The brand accent", "heather-tint": "Tags and panels",
-            "gold": "Rules and labels on dark", "bronze": "Gold-family text on light", "navy": "Academy header and footer", "error": "Form errors, with icon and text"},
+            "gold": "Rules and labels on dark", "bronze": "Gold-family text on light", "navy": "Academy header and footer", "error": "Form errors, with icon and text", "forest": "Draft notices, with white words"},
   "contrast_h": "Contrast, measured", "contrast_region": "Contrast table", "contrast_cap": "Contrast ratio of each pairing the system uses, calculated from the colour values", "on": "on", "pair": "Pairing", "ratio": "Ratio", "use": "Passes",
   "aa": "AA", "aaa": "AAA", "labels": "labels only",
   "buttons_h": "Buttons", "buttons_p": "56 pixels high. One primary action on a screen.",
@@ -57,7 +57,7 @@ T = {
   "glyph_h": "Llythrennau Cymraeg", "glyph_p": "Mae pob llythyren Gymraeg ag acen yn cael ei lluniadu gan y teip ei hun, yn y ddau deip. Pe bai un yn disgyn yn ôl i ffont arall, yma y byddai’n edrych o’i le gyntaf.",
   "colour_h": "Lliw", "colour_p": "Inc, papur a gwyn sy’n cario’r dudalen. Grug dwfn yw unig acen y brand. Mae aur ar gyfer arwynebau tywyll yn unig: ar un golau ni ellir ei ddarllen.",
   "roles": {"ink": "Testun, arwynebau tywyll, botymau’r salon", "paper": "Cefndir y dudalen", "white": "Cardiau, cefndir y salon", "grey-700": "Testun eilaidd", "heather": "Acen y brand", "heather-tint": "Tagiau a phaneli",
-            "gold": "Llinellau a labeli ar dywyll", "bronze": "Testun lliw aur ar olau", "navy": "Pennyn a throedyn yr academi", "error": "Gwallau ffurflen, gydag eicon a thestun"},
+            "gold": "Llinellau a labeli ar dywyll", "bronze": "Testun lliw aur ar olau", "navy": "Pennyn a throedyn yr academi", "error": "Gwallau ffurflen, gydag eicon a thestun", "forest": "Hysbysiadau drafft, gyda geiriau gwyn"},
   "contrast_h": "Cyferbyniad, wedi’i fesur", "contrast_region": "Tabl cyferbyniad", "contrast_cap": "Cymhareb cyferbyniad pob pâr y mae’r system yn ei ddefnyddio, wedi’i chyfrifo o werthoedd y lliwiau", "on": "ar", "pair": "Pâr", "ratio": "Cymhareb", "use": "Yn pasio",
   "aa": "AA", "aaa": "AAA", "labels": "labeli yn unig",
   "buttons_h": "Botymau", "buttons_p": "56 picsel o uchder. Un prif weithred ar sgrin.",

@@ -4726,3 +4726,24 @@ No copy changed. Fast guards clean (`test_design` 97, `test_showcase` 17, `test_
 
 ### WELSH FOR REVIEW
 None new.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"the heros are not full width. this makes it look a little odd.. i feel the heather could do with being even darker please.. these photos are permitted use so take off the for illustration only, it looks unprofessional.. spacing is good.. the boxes which state draft. make those dark forest green the same shading as the new heather colour with white working to stand out please"
+
+### REPORT — 29 Nov 2026 — FULL-WIDTH HEROES; DARKER HEATHER; NO "FOR ILLUSTRATION"; DRAFT NOTICES IN FOREST GREEN
+(The full `academy_browser.mjs` run on the previous commit finished at 924 of 924.)
+- **Heroes run the full width.** The photograph fills the hero edge to edge and is not covered; the words sit in a solid panel on its lower left (below the picture on a phone). The same on the salon home, the academy home, the courses page, the CPD calendar and every inner page with a photograph. The hero heading is smaller so the panel is (clamp 2.75rem to 4.75rem).
+- **Only landscape photographs head a page** now: a portrait one, stretched across a wide hero, was cropped to a forehead and blurred. `PHOTO` in `design_academy.py` was reassigned from the eight landscape photographs.
+- **The dark heather is darker**: `--navy` `#1D1324` → `#120A17`. The accent, Deep heather `#3C2848`, is unchanged.
+- **"For illustration" is gone** from every page (hero labels, the lines under the tiles, cards and photo strips). `test_showcase.py` restated: it now fails if the label comes back.
+- **Draft notices** are a dark forest green, `--forest` `#0E2A1C`, with white words — the prices pages' "Draft" boxes and the terms pages' "Draft." line. It is an eleventh colour; `test_design.py` and the specimen page list it (98 checks).
+- The share image was redrawn in the darker heather.
+
+**On `feat/salon` only.** Fast guards clean; the browser runs were started after this commit and are reported next.
+
+### NEEDS A HUMAN
+- "Even darker heather" was read as the near-black ground (headers, footers, panels). If Mark meant the accent on buttons and links (Deep heather), say so.
+- Removing the label rests on Mark's statement that the photographs are licensed for this use.
+
+### WELSH FOR REVIEW
+- "Hysbysiadau drafft, gyda geiriau gwyn" (specimen page only).
