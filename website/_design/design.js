@@ -99,9 +99,10 @@
   }
 
   // ---- 8. before / after: the range moves the divide; the two buttons jump to either picture ----
-  for (const ba of all('.ba')) {
+  // (the learner-work gallery has its own before/after, marked data-ba and run by showcase.js: not ours)
+  for (const ba of all('.ba:not([data-ba])')) {
     const range = one('input[type=range]', ba);
-    if (!range) continue;
+    if (!range || !range.dataset.valuetext) continue;
     const set = (v) => { range.value = v; ba.style.setProperty('--pos', range.value + '%'); range.setAttribute('aria-valuetext', range.dataset.valuetext.replace('{n}', range.value)); };
     range.addEventListener('input', () => set(range.value));
     for (const button of all('button[data-ba]', ba)) button.addEventListener('click', () => set(button.dataset.ba));

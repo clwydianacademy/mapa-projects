@@ -168,7 +168,23 @@ try {
   await off.page.goto(B + '/salon/prices/'); await off.page.setViewportSize({ width: 390, height: 844 }); await off.page.locator('label[for="lvl-l3"]').click();
   check(await off.page.evaluate(() => [...document.querySelectorAll('td[data-level="l2"]')].filter((td) => td.offsetParent).length) === 0, 'services: with JavaScript off the level switch still works on a phone');
   await off.ctx.close();
-  check(errors.length === 0, 'no script error, no failed request and no 404 on any of the fourteen pages', [...new Set(errors)].slice(0, 5).join('\n        '));
+  // ---- learner work: the gallery and a portfolio, in the new chrome, still doing what they did ----
+  for (const [id, url] of [['work (en)', '/work/'], ['work (cy)', '/cy/gwaith/'], ['portfolio (en)', '/work/sample-learner-a1/'], ['portfolio (cy)', '/cy/gwaith/sample-learner-a1/']]) {
+    await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(B + url, { waitUntil: 'networkidle' }); await page.evaluate(() => document.fonts.ready);
+    const d = await page.evaluate(() => { const cs = (n) => getComputedStyle(n); const h1 = document.querySelector('h1'); return { h1: `${cs(h1).fontFamily.split(',')[0].replace(/"/g, '')} ${cs(h1).textTransform}`, fonts: [...new Set([...document.querySelectorAll('h1,h2,h3,p,a,li,span,label,figcaption,button,summary')].filter((n) => n.offsetParent).map((n) => cs(n).fontFamily.split(',')[0].replace(/"/g, '')))], old: [...document.styleSheets].map((x) => x.href || '').filter((h) => /main\.css|showcase\.css/.test(h)).length, book: Boolean(document.querySelector('.site-header .btn--book')), legal: Boolean(document.querySelector('.site-footer .sc-legal')), sliders: document.querySelectorAll('.ba.ba-on, .ba-on .ba').length, ba: document.querySelectorAll('[data-ba]').length, imgs: [...document.images].filter((i) => !i.closest('dialog') && (!i.getAttribute('width') || !i.getAttribute('height'))).length }; });   // the lightbox's <img> is empty until it is opened
+    check(d.h1 === 'Archivo uppercase' && d.fonts.every((f) => ['Archivo', 'Inter'].includes(f)) && d.old === 0 && d.book && d.legal && d.imgs === 0, `${id}: the new header (with Book), footer and type; none of the old stylesheets; every image sized`, JSON.stringify(d));
+    if (d.ba) {
+      const moved = await page.evaluate(() => { const ba = document.querySelector('[data-ba]'); const range = ba.querySelector('.ba-range'); const stage = ba.querySelector('.ba-stage'); const before = getComputedStyle(stage).getPropertyValue('--pos') || getComputedStyle(ba).getPropertyValue('--pos'); range.value = 80; range.dispatchEvent(new Event('input', { bubbles: true })); const after = stage.style.getPropertyValue('--pos') || ba.style.getPropertyValue('--pos'); return { visible: range.offsetParent !== null, before: before.trim(), after: after.trim(), clip: getComputedStyle(ba.querySelector('.ba-clip')).clipPath }; });
+      check(moved.visible && moved.after === '80%' && /inset/.test(moved.clip), `${id}: the before/after slider still slides (${moved.before} to ${moved.after})`, JSON.stringify(moved));
+    }
+    const zoom = page.locator('[data-lightbox]').first();
+    if (await zoom.count()) { await zoom.click(); const openNow = await page.evaluate(() => document.querySelector('dialog.sc-lightbox').open); await page.keyboard.press('Escape'); check(openNow && !(await page.evaluate(() => document.querySelector('dialog.sc-lightbox').open)), `${id}: “view larger” opens the lightbox and Esc closes it`); }
+    for (const w of [320, 768, 1440, 1920]) { await page.setViewportSize({ width: w, height: 900 }); await page.waitForTimeout(80); const o = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); check(o <= 0, `${id}: no overflow at ${w}px`, String(o)); }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    if (axePath) { await page.evaluate(readFileSync(axePath, 'utf8')); const v = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`)); check(v.length === 0, `${id}: axe finds nothing`, v.join('\n        ')); }
+    if (shots && id === 'work (en)') { await settle(page); await page.waitForLoadState('networkidle'); await page.screenshot({ path: `${shots}/work-en-1440.jpg`, type: 'jpeg', quality: 60, fullPage: true }); }
+  }
+  check(errors.length === 0, 'no script error, no failed request and no 404 on any of the eighteen pages', [...new Set(errors)].slice(0, 5).join('\n        '));
   await ctx.close(); await phone.ctx.close();
 } finally { await browser.close(); server.close(); await fs.rm(out, { recursive: true, force: true }); }
 console.log(`\n  salon_browser: ${passed} passed, ${failed} failed`);

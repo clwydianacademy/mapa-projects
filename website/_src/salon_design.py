@@ -167,15 +167,17 @@ class Ctx:
         return salon.soon(self.loc, self.site).replace('class="salon-notice"', 'class="notice"').replace("<h2>", '<p class="notice-h">').replace("</h2>", "</p>")
 
 
-def header(c, key, over_hero):
+def header(c, key, over_hero, twin=None, work_here=False):
+    """`key` is one of the seven salon pages, or None for a page that only wears the header (learner
+    work), in which case `twin` is its other-language address."""
     w = c.w; loc = c.loc; other = "cy" if loc == "en" else "en"
     def nav():
         tiles = "".join('<li class="mega-tile"><a href="%s"%s>%s<span class="label">%s</span><span class="tagline">%s</span></a></li>' % (c.path(k), ' aria-current="page"' if k == key else "", c.pic(stem, "(max-width: 1000px) 1px, 25vw"), e(lab), e(tag)) for k, lab, tag, stem in w["tiles_nav"])
         items = ['<li><details class="mega"><summary>%s</summary><div class="mega-panel"><div class="wrap"><ul class="mega-tiles">%s</ul></div></div></details></li>' % (e(w["nav_salon"]), tiles),
                  '<li><a class="nav-link" href="%s"%s>%s</a></li>' % (c.path("visit"), ' aria-current="page"' if key == "visit" else "", e(w["nav_visit"]))]
-        if c.work: items.append('<li><a class="nav-link" href="%s">%s</a></li>' % (WORK[loc], e(w["nav_work"])))
+        if c.work: items.append('<li><a class="nav-link" href="%s"%s>%s</a></li>' % (WORK[loc], ' aria-current="page"' if work_here else "", e(w["nav_work"])))
         items.append('<li><a class="nav-link" href="%s">%s</a></li>' % (ACADEMY[loc], e(w["nav_academy"])))
-        items.append('<li><a class="lang-switch" href="%s" lang="%s" hreflang="%s">%s</a></li>' % (PATHS[key][other], other, "cy" if other == "cy" else "en-GB", e(w["other"])))
+        items.append('<li><a class="lang-switch" href="%s" lang="%s" hreflang="%s">%s</a></li>' % (twin or PATHS[key][other], other, "cy" if other == "cy" else "en-GB", e(w["other"])))
         return '<nav class="site-nav" aria-label="%s"><ul>%s</ul></nav>' % (w["main"], "".join(items))
     return ('<header class="site-header%s"><div class="wrap"><div class="bar"><a class="brand" href="%s"><img src="/assets/img/seal.svg" width="40" height="40" alt=""><span>Clwydian<small>%s</small></span></a>%s'
             '<details class="nav-toggle"><summary>%s</summary>%s</details><a class="btn btn--book" href="%s">%s</a></div></div></header>') % (
@@ -336,4 +338,24 @@ def restyle(old, page, loc, site, preview, work, legal):
     over = key == "home"
     body = ('<body class="ds ds--salon salon-%s">\n<a class="skip" href="#main">%s</a>\n%s\n%s\n<main id="main">\n%s\n</main>\n%s\n<div class="book-bar"><a class="btn" href="%s">%s</a></div>\n</body>\n</html>\n'
             % (key, e(c.w["skip"]), ribbon.group(0) if ribbon else "", header(c, key, over), PAGES[key](c), footer(c, legal, key), c.book_home, e(c.w["book_long"])))
+    return head + "</head>\n" + body
+
+
+def restyle_work(old, loc, site, preview, legal, twin, gallery):
+    """The learner-work gallery and its portfolios: the old page's head and its OWN body — the
+    before/after sliders, the lightbox, the filters, every word — inside the new header and footer,
+    on the design system's stylesheet. Its script (showcase.js) is kept: it is what makes the
+    sliders slide. Nothing about what the page says or does changes; only what it wears."""
+    c = Ctx(loc, site, preview, True)
+    head = old[:old.index("</head>")]
+    head = re.sub(r'\s*<link rel="(?:stylesheet|preload)"[^>]*(?:/assets/css/|/assets/fonts/)[^>]*>', "", head)
+    head = re.sub(r'\s*<noscript><link rel="stylesheet"[^>]*></noscript>', "", head)
+    head = re.sub(r'\s*<script(?![^>]*application/ld\+json)[^>]*>.*?</script>', "", head, flags=re.S)
+    head += ('\n<link rel="preload" href="/assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/css/design.css">\n'
+             '<script src="/assets/js/design.js" defer></script>\n<script src="/assets/js/showcase.js" defer></script>\n')
+    ribbon = re.search(r'<aside class="sc-preview".*?</aside>', old, re.S)
+    main = old[old.index(">", old.index("<main")) + 1:old.index("</main>")]
+    tail = old[old.index("</main>") + len("</main>"):old.index("<footer")]            # the lightbox <dialog> sits after </main>
+    body = ('<body class="ds ds--salon work-page">\n<a class="skip" href="#main">%s</a>\n%s\n%s\n<main id="main" class="work">\n%s\n</main>\n%s\n%s\n<div class="book-bar"><a class="btn" href="%s">%s</a></div>\n</body>\n</html>\n'
+            % (e(c.w["skip"]), ribbon.group(0) if ribbon else "", header(c, None, False, twin=twin, work_here=gallery), main, tail if "<dialog" in tail else "", footer(c, legal), c.book_home, e(c.w["book_long"])))
     return head + "</head>\n" + body

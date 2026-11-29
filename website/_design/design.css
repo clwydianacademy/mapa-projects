@@ -474,3 +474,83 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 /* "not offered at this level": a dash on a desk (the words are there for a screen reader); the words themselves on a phone */
 .ds .salon-na .na-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 700px) { .ds .salon-na .na-words { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; color: var(--grey-700); } .ds .salon-na [aria-hidden="true"] { display: none; } .ds .on-dark .salon-na .na-words { color: var(--white); } }
+
+/* ==========================================================================
+   LEARNER WORK (round D3): the gallery and the portfolios keep their own markup
+   and their own script (showcase.js); this is what they wear now. Everything is
+   scoped to main.work, because the gallery's before/after has the same class
+   names as the component above and is built differently.
+   ========================================================================== */
+.ds .work .page-hero { padding-block: clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 3.5rem); }
+.ds .work .page-hero h1 { margin-top: 0.5rem; }
+.ds .work .page-hero .lede { margin-top: 1.25rem; }
+.ds .work .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0 0 1.5rem; padding: 0; font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
+.ds .work .crumbs li + li::before { content: "/"; margin-right: 0.5rem; color: var(--grey-700); }
+.ds .work .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.ds .work .crumbs li { display: inline-flex; align-items: center; min-height: 44px; }
+.ds .work .section--tight { padding-block: calc(var(--section) * 0.75); }
+.ds .work .center { text-align: center; }
+.ds .work .center .lede, .ds .work .center p { margin-inline: auto; }
+.ds .work .mt-2 { margin-top: 1rem; } .ds .work .mt-3 { margin-top: 2rem; }
+.ds .work .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); }
+@media (max-width: 800px) { .ds .work .grid-2 { grid-template-columns: 1fr; } }
+.ds .work .feature-list { margin: 1rem 0 0; padding-left: 1.2rem; }
+.ds .work .feature-list li { margin-bottom: 0.6rem; max-width: 52ch; }
+.ds .work .sc-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+.ds .work .chip { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.1rem; border: 2px solid var(--ink); color: var(--ink); font-weight: 700; text-decoration: none; }
+.ds .work .chip:hover { background: var(--ink); color: var(--white); }
+.ds .work .sc-course, .ds .work .sc-folios { padding-block: 2rem 3rem; border-top: 1px solid var(--ink); scroll-margin-top: 6rem; }
+.ds .work .sc-course header, .ds .work .sc-folios header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.ds .work .sc-badge { display: inline-flex; align-items: center; padding: 0.2rem 0.6rem; font-size: 0.9375rem; font-weight: 700; background: var(--heather-tint); color: var(--ink); }
+.ds .work .sc-badge--course { background: var(--ink); color: var(--white); }
+.ds .work .sc-badge--sample { background: var(--gold); color: var(--ink); }
+.ds .work .sc-badges { display: grid; gap: 1rem; margin-top: 1rem; }
+.ds .work .sc-badges dd { margin: 0.4rem 0 0; }
+.ds .work .sc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; max-width: none; }
+.ds .work .sc-actions.center, .ds .work .center .sc-actions { justify-content: center; }
+.ds .work .btn-outline, .ds .work .btn-ghost-light { background: transparent; color: var(--ink); }
+.ds .work .btn-outline:hover { background: var(--ink); color: var(--white); }
+.ds .work .on-heather .btn, .ds .work .cta-banner .btn { background: var(--white); color: var(--ink); border-color: var(--white); }
+.ds .work .on-heather .btn:hover, .ds .work .cta-banner .btn:hover { background: transparent; color: var(--white); }
+.ds .work .cta-banner .btn-ghost-light { background: transparent; color: var(--white); border-color: var(--white); }
+.ds .work .cta-banner .btn-ghost-light:hover { background: var(--white); color: var(--ink); }
+.ds .work .cta-banner { background: var(--ink); color: var(--white); }
+.ds .work .on-heather :focus-visible, .ds .work .cta-banner :focus-visible { outline-color: var(--gold); }
+.ds .work .on-heather a:not(.btn) { color: var(--white); }
+.ds .work .sc-soon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.ds .work .sc-soon { display: grid; align-content: center; justify-items: start; gap: 0.5rem; min-height: 12rem; padding: 1.5rem; background: var(--heather-tint); border: 1px solid var(--ink); }
+.ds .work .sc-soon-mark { width: 2.25rem; height: 2.25rem; border: 2px solid var(--heather); position: relative; }
+.ds .work .sc-soon-mark::after { content: ""; position: absolute; inset: 28%; background: var(--heather); }
+.ds .work .sc-soon-h { margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: 87.5%; font-size: 1.375rem; text-transform: uppercase; }
+.ds .work .sc-soon p { margin: 0; }
+.ds .work .sc-folio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.ds .work .sc-folio { display: grid; gap: 0.6rem; justify-items: start; padding: 1.5rem; border: 1px solid var(--ink); background: var(--white); color: var(--ink); text-decoration: none; }
+.ds .work .sc-folio:hover { background: var(--heather-tint); }
+.ds .work .sc-folio-h { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; }
+.ds .work .sc-folio-go { font-weight: 700; color: var(--heather); }
+.ds .work .sc-sample-note, .ds .work .sc-tbc { padding: 1rem 1.25rem; background: var(--heather-tint); border: 2px solid var(--heather); max-width: 62rem; }
+.ds .work .sc-achievements { margin-top: 1.5rem; }
+.ds .work .sc-illus { display: block; }
+/* the gallery's own before/after — two pictures side by side until its script runs, then a slider */
+.ds .work .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.ds .work .ba { display: block; max-width: none; margin: 0; --pos: 50%; }
+.ds .work .ba-stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; overflow: hidden; background: var(--heather-tint); }
+.ds .work .ba-stage::after { content: none; }
+.ds .work .ba-stage .ba-img, .ds .work .ba-stage img { position: static; display: block; width: 100%; height: 100%; object-fit: cover; clip-path: none; }
+.ds .work .ba-clip { order: -1; }
+.ds .work .ba-tag { position: absolute; top: 0.6rem; padding: 0.2rem 0.6rem; font-size: 0.9375rem; font-weight: 700; background: var(--ink); color: var(--white); }
+.ds .work .ba-tag--before { left: 0.6rem; } .ds .work .ba-tag--after { right: 0.6rem; }
+.ds .work .ba-handle, .ds .work .ba-label, .ds .work .ba-range { display: none; }
+.ds .work .ba figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
+.ds .work .ba-zoom { margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; }
+.ds .work .ba-on .ba-stage { display: block; }
+.ds .work .ba-on .ba-clip { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ds .work .ba-on .ba-handle { display: block; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--white); pointer-events: none; }
+.ds .work .ba-on .ba-label { display: block; position: static; margin-top: 0.75rem; padding: 0; background: none; color: var(--ink); font-size: 1rem; font-weight: 700; }
+.ds .work .ba-on .ba-range { display: block; width: 100%; min-height: 48px; margin: 0; accent-color: var(--heather); }
+.ds .sc-lightbox { border: 0; padding: 0; max-width: min(94vw, 70rem); background: var(--ink); color: var(--white); }
+.ds .sc-lightbox::backdrop { background: rgba(11, 11, 12, 0.88); }
+.ds .sc-lightbox img { display: block; max-width: 100%; max-height: 82vh; margin: 0 auto; }
+.ds .sc-lightbox p { padding: 0.8rem 1.2rem 1rem; margin: 0; max-width: none; }
+.ds .sc-lightbox-close { position: absolute; top: 0.5rem; right: 0.5rem; width: 48px; height: 48px; border: 0; background: var(--white); color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.ds .sc-lightbox :focus-visible { outline-color: var(--gold); }

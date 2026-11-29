@@ -523,6 +523,10 @@ def build():
                 # above is kept (title, canonical, hreflang, robots, structured data); the body is new.
                 html = salon_design.restyle(html, page, loc, SITE, PREVIEW, SHOWCASE_ON,
                                             '<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=PREVIEW) + "</span>")
+            elif SHOWCASE_ON and (is_showcase(page) or page.get("generated") == "showcase-portfolio"):
+                # …and so do the learner-work gallery and its portfolios: their own body, the new chrome.
+                html = salon_design.restyle_work(html, loc, SITE, PREVIEW, '<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=PREVIEW) + "</span>",
+                                                 page[other(loc)]["path"], is_showcase(page) and page.get("generated") != "showcase-portfolio")
             if SHOWCASE_ON:
                 built[page[loc]["path"]] = html
             rel = out_path(page[loc]["path"])

@@ -4377,3 +4377,16 @@ Also: axe clean on all fourteen on a desk and on a phone; with JavaScript off th
 - Policies: "Blaendal, canslo, oedolion yn unig, profion rhybudd alergedd."
 - Page titles and descriptions for the three new pages (`pages.json`): "Barbwr | Salon Hyfforddi Clwydian Academy", "Sut Mae'r Salon Hyfforddi'n Gweithio | Clwydian Academy", "Ymweld â'r Salon Hyfforddi, Llanelwy | Clwydian Academy", and their descriptions.
 - Specimen: "Tabl cyferbyniad", "Iaith".
+
+### REPORT — 29 Nov 2026 — round D3, completed: the learner-work pages
+
+The report above said `/work/` was not restyled. It now is, with its portfolios: `/work/`, `/cy/gwaith/`, and `/work/<portfolio>/` in both languages (in a preview: `/work/sample-learner-a1/`).
+- They keep **their own body and their own script**: the before/after sliders, the lightbox, the course filter, every sentence. They take the new header (with Book), the new footer and the design system's stylesheet in place of the old two. `salon_design.restyle_work()`.
+- In a browser (`scripts/salon_browser.mjs`, now **316 checks over eighteen pages**): heavy uppercase Archivo and Inter and nothing else; none of the old stylesheets loaded; the slider still slides (50% to 80%); "view larger" opens the lightbox and Esc closes it; no overflow at 320, 768, 1440, 1920px; axe clean. `test_showcase.py` (17) passes unchanged.
+- ⛔ **A real bug, found only by running it**: the gallery's before/after and the D2 component share the class name `.ba` and are built differently, and my component script threw an error on every gallery page ("Cannot read properties of undefined"). The page still worked, because the error was in my script and not the gallery's — which is exactly the kind of fault nobody would have reported. The component now leaves the gallery's sliders alone, and the browser suite fails on any script error on any page.
+- Not done: the sample panels on the gallery (the "Sample · not a photograph" placeholders) are drawn in the old serif and navy. They are stand-ins that go when real work is photographed.
+
+D3 is complete as far as the plan lists pages. What is still open is in the report above: the models enquiry form (needs a ruling), per-level times against one "Time to allow" column, the regrade of the photographs, and the arrival facts.
+
+### WELSH FOR REVIEW
+None new: the learner-work pages' words did not change.
