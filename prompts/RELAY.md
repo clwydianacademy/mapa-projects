@@ -4896,3 +4896,8 @@ None new.
 ### WELSH FOR REVIEW
 
 - None: no new words.
+
+### REPORT — 29 Nov 2026 — PUSHED TO MAIN ON MARK'S WORD ("Push")
+
+- `main` fast-forwarded to `feat/salon`: the Courses menu with picture cards and round-picture rows, the menu and buttons in light wide capitals, and a round picture on every point of the academy's and the salon's menus.
+- Guards before the push: academy_browser 935/935, salon_browser 320/320, test_design 98/98, test_showcase 17/17, test_salon_pages 15/15; claims, links, locale and forms clean.
