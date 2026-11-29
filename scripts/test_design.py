@@ -21,7 +21,7 @@ css = open(os.path.join(DESIGN, "design.css"), encoding="utf-8").read()
 plain = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
 
 # 1. the ten colours, exactly, and no others
-TOKENS = {"ink": "#0B0B0C", "paper": "#F5F2EC", "white": "#FFFFFF", "grey-700": "#4A4A4A", "heather": "#3C2848", "heather-tint": "#EDE8F1", "gold": "#C9A96E", "bronze": "#7A5C2E", "navy": "#14213D", "error": "#B3261E"}
+TOKENS = {"ink": "#0B0B0C", "paper": "#F5F2EC", "white": "#FFFFFF", "grey-700": "#4A4A4A", "heather": "#3C2848", "heather-tint": "#EDE8F1", "gold": "#D1A23F", "bronze": "#7A5C2E", "navy": "#1D1324", "error": "#B3261E"}
 for name, value in TOKENS.items():
     check(re.search(r"--%s:\s*%s\s*;" % (re.escape(name), value), plain, re.I), "--%s is %s" % (name, value))
 used = set(h.upper() for h in re.findall(r"#[0-9a-fA-F]{6}\b", plain))

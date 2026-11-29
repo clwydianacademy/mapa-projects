@@ -17,13 +17,13 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: Archivo; src: url(data:font/woff2;base64,${b64('website/_design/fonts/archivo-display.woff2')}); font-weight: 100 900; font-stretch: 62% 125%; }
 @font-face { font-family: Inter; src: url(data:font/woff2;base64,${b64('website/_design/fonts/inter-text.woff2')}); font-weight: 100 900; }
 * { margin: 0; box-sizing: border-box; }
-body { width: 1200px; height: 630px; background: #14213D; color: #fff; font-family: Inter, sans-serif; padding: 64px 72px; display: flex; flex-direction: column; border-top: 10px solid #C9A96E; }
+body { width: 1200px; height: 630px; background: #1D1324; color: #fff; font-family: Inter, sans-serif; padding: 64px 72px; display: flex; flex-direction: column; border-top: 10px solid #D1A23F; }
 .brand { display: flex; align-items: center; gap: 20px; font-family: Archivo; font-weight: 800; font-size: 34px; letter-spacing: 0.08em; text-transform: uppercase; }
 .brand img { width: 72px; height: 72px; }
-.brand small { display: block; font-size: 17px; letter-spacing: 0.24em; font-weight: 600; color: #C9A96E; }
+.brand small { display: block; font-size: 17px; letter-spacing: 0.24em; font-weight: 600; color: #D1A23F; }
 h1 { margin-top: auto; font-family: Archivo; font-weight: 900; font-stretch: 72%; font-size: 118px; line-height: 0.92; text-transform: uppercase; }
 p { margin-top: 26px; font-size: 30px; line-height: 1.3; max-width: 880px; }
-.url { margin-top: 30px; font-size: 22px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C9A96E; }
+.url { margin-top: 30px; font-size: 22px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #D1A23F; }
 </style></head><body>
 <div class="brand"><img src="data:image/svg+xml;base64,${b64('site/assets/img/seal.svg')}" alt=""><span>Clwydian<small>Academy · CBC</small></span></div>
 <h1>Train for the salon floor.</h1>

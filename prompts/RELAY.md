@@ -4679,3 +4679,33 @@ A new enquiry type, "Being a model in the training salon", in the contact form (
 
 ### WELSH FOR REVIEW
 - "Ffotograff at ddibenion darlunio" · "Dysgwyr yn gweithio ar gleientiaid mewn salon hyfforddi, gydag addysgwr yn arwain toriad"
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim, two messages)
+"the dark blue on the site, i feel could do with being the the heather but a darker version almost black with the richer gold. . utilise more pictures to make the website space out more and feel less opressive."
+
+"i want the spacing and layout like the new salon front page.. if we can get every page as stunning as that i will consider that a huge success"
+
+### REPORT — 29 Nov 2026 — DARK HEATHER AND A RICHER GOLD; THE ACADEMY HOME LAID OUT LIKE THE SALON'S; MORE PICTURES AND MORE ROOM
+**Colour.** The navy (`#14213D`) is now a heather so dark it is nearly black, `#1D1324`; the gold (`#C9A96E`) is a richer `#D1A23F`. Both are the tokens' values, so every header, footer, hero panel and gold button followed. The token is still named `--navy` so no rule had to change. Measured: gold on the dark heather 7.6:1, gold on Deep heather 5.6:1 (`test_design.py` 97, which recomputes every pair). The share image was redrawn in the new colours.
+
+**The academy home, in the salon home's layout**, with its components: hero and two buttons; a strip of four facts; four photograph tiles for "Where would you like to start?" (they replace the outlined buttons); the next three CPD dates as photograph cards; "How it works" as three numbered steps; a full-width picture band for "Learn in a working salon"; "What we teach" as photograph cards; approval status on a pale tint (was a dark block); questions; a closing band.
+
+**Every other academy page**
+- Section spacing raised from 80px to 112px (56px to 68px on a phone); card gaps wider.
+- Course cards on the courses page carry their course's photograph.
+- The old pages' dark middle sections are now a pale heather tint, leaving one dark block a page (the closing banner). Their step lists are numbered 01, 02, 03 like the salon's.
+- A strip of three photographs before each page's closing banner.
+- Every photograph is stock; each page that shows them says so.
+
+**New on the home page, and their sources**: "Groups of up to 10" (`seats_per_cohort`), "Daytime and evening courses" (CPD 9 to 5; barbering Tuesday evenings), "Free parking" (Mark, 29 Nov), "We reply within two working days" (the enquiry confirmation email already says so).
+
+**Guards**: `academy_browser.mjs` gained "every picture on the page loads" (it scrolls the page first). On `feat/salon` only.
+
+### NEEDS A HUMAN
+- Mark: look at the home page and two or three inner pages on the preview, and say "push".
+- The inner pages still keep their old text blocks inside the new chrome. To be as laid-out as the home page, each needs rebuilding section by section (tiles, picture bands, splits). The course pages are the natural next ones.
+
+### WELSH FOR REVIEW
+- "Grwpiau o hyd at 10" · "Dysgu mewn salon sy’n gweithio" · "Cyrsiau dydd a min nos" · "Parcio am ddim"
+- "Sut mae’n gweithio" · "Dewiswch gwrs" · "Mae pob cwrs wedi’i restru gyda’i ddyddiadau, ei hyd a’i bris." · "Cofrestrwch eich diddordeb" · "Dywedwch wrthym pa gwrs a pha ddyddiad. Mae’n cymryd dau funud." · "Rydym yn ateb o fewn dau ddiwrnod gwaith" · "Mae person yn ateb, drwy e-bost, ac yn cadarnhau a yw’r lle’n rhydd."
+- "Y salon hyfforddi" · "Yn barod pan fyddwch chi" · "Dewiswch gwrs a chofrestrwch eich diddordeb." · "Mae’r ffotograffau ar y dudalen hon at ddibenion darlunio. Nid gwaith dysgwyr yr academi ydynt."

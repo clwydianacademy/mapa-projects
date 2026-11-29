@@ -22,6 +22,7 @@ import os
 import re
 
 import cpd
+import salon_design
 import showcase
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,7 +48,10 @@ T = {
   "audience_h": "Where would you like to start?", "audience": [("Start a career", "Level 2 and Level 3 diplomas", "courses", "?who=new"), ("Develop as a stylist", "CPD for qualified stylists", "courses", "?who=qualified"), ("Train my team", "CPD and apprentices for salon owners", "for_salons", ""), ("Apprenticeships", "Earn while you learn", "apprenticeships", "")],
   "next_h": "Next CPD dates", "all_dates": "See every date", "families_h": "What we teach",
   "families": [("Diplomas", "Level 2 and Level 3, for a career in hair or barbering.", "courses", "?type=diploma"), ("CPD units", "One to ten days, for qualified stylists.", "courses", "?type=cpd"), ("Apprenticeships", "Work in a salon and train with us.", "apprenticeships", "")],
-  "salon_h": "Learn in a working salon", "salon_p": "Our learners work on real clients in the academy’s own training salon, with a qualified educator checking every appointment.", "salon_a": "See the salon", "illus": "This photograph is for illustration. It is not the work of an academy learner.",
+  "salon_h": "Learn in a working salon", "salon_p": "Our learners work on real clients in the academy’s own training salon, with a qualified educator checking every appointment.", "salon_a": "See the salon", "illus": "This photograph is for illustration. It is not the work of an academy learner.", "illus_all": "The photographs on this page are for illustration. They are not the work of academy learners.",
+  "trust": ["Groups of up to {seats}", "Taught in a working salon", "Daytime and evening courses", "Free parking"],
+  "how_h": "How it works", "steps": [("Choose a course", "Every course is listed with its dates, its length and its price."), ("Register your interest", "Tell us which course and which date. It takes two minutes."), ("We reply within two working days", "A person answers, by email, and confirms whether the place is free.")],
+  "band_eyebrow": "The training salon", "close_h": "Ready when you are", "close_p": "Choose a course and register your interest.",
   "status_h": "Where we are with approval", "status_p": "VTCT centre approval is in progress. Until it is granted, our CPD masterclasses are mapped to VTCT unit standards and are not yet regulated qualifications. We will say so here the day that changes.",
   "faq_h": "Questions", "faq": [("Who are the courses for?", "Adults starting a career in hair or barbering, and qualified stylists adding a skill."), ("Where do you teach?", "In St Asaph, Denbighshire, in the academy’s own training salon. There is free parking."), ("How many learners are in a group?", "{seats} at most on each CPD course."), ("How do I pay?", "Fees and the ways to pay are on the fees and funding page.")],
   "fees": "Fees and funding",
@@ -69,7 +73,10 @@ T = {
   "audience_h": "Ble hoffech chi ddechrau?", "audience": [("Dechrau gyrfa", "Diplomâu Lefel 2 a Lefel 3", "courses", "?who=new"), ("Datblygu fel steilydd", "DPP i steilwyr cymwysedig", "courses", "?who=qualified"), ("Hyfforddi fy nhîm", "DPP a phrentisiaid i berchnogion salon", "for_salons", ""), ("Prentisiaethau", "Ennill wrth ddysgu", "apprenticeships", "")],
   "next_h": "Dyddiadau DPP nesaf", "all_dates": "Gweld pob dyddiad", "families_h": "Yr hyn rydym yn ei ddysgu",
   "families": [("Diplomâu", "Lefel 2 a Lefel 3, ar gyfer gyrfa mewn gwallt neu farbro.", "courses", "?type=diploma"), ("Unedau DPP", "Un i ddeg diwrnod, i steilwyr cymwysedig.", "courses", "?type=cpd"), ("Prentisiaethau", "Gweithio mewn salon a hyfforddi gyda ni.", "apprenticeships", "")],
-  "salon_h": "Dysgu mewn salon sy’n gweithio", "salon_p": "Mae ein dysgwyr yn gweithio ar gleientiaid go iawn yn salon hyfforddi’r academi ei hun, gydag addysgwr cymwysedig yn gwirio pob apwyntiad.", "salon_a": "Gweld y salon", "illus": "Mae’r ffotograff hwn at ddibenion darlunio. Nid gwaith dysgwr yr academi ydyw.",
+  "salon_h": "Dysgu mewn salon sy’n gweithio", "salon_p": "Mae ein dysgwyr yn gweithio ar gleientiaid go iawn yn salon hyfforddi’r academi ei hun, gydag addysgwr cymwysedig yn gwirio pob apwyntiad.", "salon_a": "Gweld y salon", "illus": "Mae’r ffotograff hwn at ddibenion darlunio. Nid gwaith dysgwr yr academi ydyw.", "illus_all": "Mae’r ffotograffau ar y dudalen hon at ddibenion darlunio. Nid gwaith dysgwyr yr academi ydynt.",
+  "trust": ["Grwpiau o hyd at {seats}", "Dysgu mewn salon sy’n gweithio", "Cyrsiau dydd a min nos", "Parcio am ddim"],
+  "how_h": "Sut mae’n gweithio", "steps": [("Dewiswch gwrs", "Mae pob cwrs wedi’i restru gyda’i ddyddiadau, ei hyd a’i bris."), ("Cofrestrwch eich diddordeb", "Dywedwch wrthym pa gwrs a pha ddyddiad. Mae’n cymryd dau funud."), ("Rydym yn ateb o fewn dau ddiwrnod gwaith", "Mae person yn ateb, drwy e-bost, ac yn cadarnhau a yw’r lle’n rhydd.")],
+  "band_eyebrow": "Y salon hyfforddi", "close_h": "Yn barod pan fyddwch chi", "close_p": "Dewiswch gwrs a chofrestrwch eich diddordeb.",
   "status_h": "Ble rydym ni gyda chymeradwyaeth", "status_p": "Mae cymeradwyaeth canolfan VTCT ar y gweill. Hyd nes y caiff ei rhoi, mae ein dosbarthiadau meistr DPP wedi’u mapio i safonau unedau VTCT ac nid ydynt eto’n gymwysterau rheoledig. Byddwn yn dweud hynny yma y diwrnod y bydd hynny’n newid.",
   "faq_h": "Cwestiynau", "faq": [("I bwy mae’r cyrsiau?", "Oedolion sy’n dechrau gyrfa mewn gwallt neu farbro, a steilwyr cymwysedig sy’n ychwanegu sgìl."), ("Ble rydych chi’n dysgu?", "Yn Llanelwy, Sir Ddinbych, yn salon hyfforddi’r academi ei hun. Mae parcio am ddim."), ("Faint o ddysgwyr sydd mewn grŵp?", "{seats} ar y mwyaf ar bob cwrs DPP."), ("Sut ydw i’n talu?", "Mae’r ffioedd a’r ffyrdd o dalu ar y dudalen ffioedd a chyllid.")],
   "fees": "Ffioedd a chyllid",
@@ -128,14 +135,14 @@ def records(loc):
     t = T[loc]; data = cpd.load(); strands = {s["id"]: s for s in data["strands"]}; out = []
     for d in diplomas():
         out.append({"id": d["id"], "type": "diploma", "who": d["who"], "level": d["level"], "title": d["title"][loc], "line": d["line"][loc], "href": d["path"][loc], "length": d["length"][loc], "band": "long",
-                    "day": "", "next": None, "price": None, "seats": None})
+                    "day": "", "next": None, "price": None, "seats": None, "photo": photo_for(d["path"]["en"])})
     seen = {}
     for c in sorted(data["cohorts"], key=lambda c: c["dates"][0]):
         if c["unit"] in seen: continue
         seen[c["unit"]] = True
         days = sorted({strands[x["strand"]]["weekday"] for x in data["cohorts"] if x["unit"] == c["unit"]})
         out.append({"id": c["unit"].lower(), "type": "cpd", "who": "qualified", "level": c["level"], "title": html.unescape(cpd.title(c, loc)), "line": (" · ".join(DAYS_CY[d] if loc == "cy" else d + "s" for d in days)), "href": cpd.page_for(c, loc),
-                    "length": t["days"](c["days"]), "band": "short" if c["days"] <= 1 else "mid", "day": " ".join(d.lower() for d in days), "next": c["dates"][0], "price": c["price"], "seats": data["seats_per_cohort"]})
+                    "length": t["days"](c["days"]), "band": "short" if c["days"] <= 1 else "mid", "day": " ".join(d.lower() for d in days), "next": c["dates"][0], "price": c["price"], "seats": data["seats_per_cohort"], "photo": photo_for(c["page_en"])})
     return out
 
 
@@ -146,8 +153,8 @@ def card(r, loc):
     if r["next"]: rows += '<dt>%s</dt><dd>%s</dd>' % (t["c_next"], e(cpd.long_date(r["next"], loc)))
     rows += '<dt>%s</dt><dd>%s</dd>' % (t["c_price"], ('<span class="price">£%s</span>' % r["price"]) if r["price"] is not None else e(t["p_ask"]))
     if r["seats"]: rows += '<dt>%s</dt><dd>%s</dd>' % (t["c_places"], e(t["up_to"].replace("{n}", str(r["seats"]))))
-    return ('<li class="card" data-course data-who="%s" data-type="%s" data-length="%s" data-day="%s" data-price="%s"><span class="tag">%s</span><h3><a href="%s">%s</a></h3><p>%s</p><dl>%s</dl>%s</li>'
-            % (r["who"], r["type"], r["band"], r["day"], band, e(tag), e(r["href"]), e(r["title"]), e(r["line"]), rows, interest(loc, r["title"], r["next"]) if r["type"] == "cpd" else ""))
+    return ('<li class="card card--photo" data-course data-who="%s" data-type="%s" data-length="%s" data-day="%s" data-price="%s">%s<span class="tag">%s</span><h3><a href="%s">%s</a></h3><p>%s</p><dl>%s</dl>%s</li>'
+            % (r["who"], r["type"], r["band"], r["day"], band, thumb(r["photo"] or "salon-cut-01", loc), e(tag), e(r["href"]), e(r["title"]), e(r["line"]), rows, interest(loc, r["title"], r["next"]) if r["type"] == "cpd" else ""))
 
 
 def filters(loc, recs):
@@ -185,32 +192,52 @@ def training_media(loc):
             '<span class="hero-note">%s</span></picture>') % (src("webp"), src("jpg"), e(TRAINING_ALT[loc]), e(NOTE[loc]))
 
 
+def thumb(stem, loc):
+    return showcase.picture(stem, loc, "(max-width: 700px) 100vw, 420px")
+
+
+STRIP = ("salon-cut-01", "salon-colour-02", "salon-waves-01", "salon-gents-01", "salon-blonde-01", "salon-colour-03", "salon-curl-01", "salon-cut-02", "salon-perm-01")
+
+
+def photo_strip(loc, skip, seed):
+    """Three photographs across the page, none of them the one already at its top. `seed` moves the choice from page to page."""
+    pool = [x for x in STRIP if x != skip]; start = seed % len(pool); pick = [pool[(start + i * 2) % len(pool)] for i in range(3)]
+    return '<div class="photo-strip">%s<p class="illus-line">%s</p></div>' % ("".join(showcase.picture(x, loc, "(max-width: 700px) 50vw, 33vw") for x in pick), e(T[loc]["illus_all"]))
+
+
 def page_top(loc, h1, line, stem):
     return '<section class="hero hero--short">%s<div class="wrap hero-body"><p class="eyebrow">%s</p><h1 class="display-l">%s</h1><p class="hero-line">%s</p></div></section>' % (media(stem, loc), e(T[loc]["eyebrow"]), e(h1), e(line))
 
 
 def home(loc):
     t = T[loc]; data = cpd.load(); strands = {s["id"]: s for s in data["strands"]}
-    aud = "".join('<li><a class="audience" href="%s"><span class="audience-h">%s</span><span class="audience-p">%s</span></a></li>' % (link(k, loc, q), e(a), e(b)) for a, b, k, q in t["audience"])
+    aud = "".join('<li class="tile"><a class="audience" href="%s">%s<span class="tile-body"><span class="tile-name">%s</span><span class="tile-from">%s</span>%s</span></a></li>'
+                  % (link(k, loc, q), showcase.picture(stem, loc, "(max-width: 1000px) 50vw, 25vw"), e(a), e(b), salon_design.ARROW) for (a, b, k, q), stem in zip(t["audience"], ("salon-cut-01", "salon-colour-03", "academy-styles-01", "salon-gents-01")))
+    trust = "".join("<li>%s<span>%s</span></li>" % (salon_design.icon(i), e(x).replace("{seats}", str(data["seats_per_cohort"]))) for i, x in zip(("person", "check", "clock", "car"), t["trust"]))
+    steps = "".join("<li><h3>%s</h3><p>%s</p></li>" % (e(a), e(b)) for a, b in t["steps"])
     upcoming = sorted(data["cohorts"], key=lambda c: c["dates"][0])[:3]
-    nxt = "".join('<li class="card"><span class="tag">%s</span><h3><a href="%s">%s</a></h3><dl><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd><span class="price">£%s</span></dd></dl>%s</li>'
-                  % (e(t["tag_cpd"].replace("{n}", str(c["level"]))), e(cpd.page_for(c, loc)), e(html.unescape(cpd.title(c, loc))), t["c_next"], e(cpd.long_date(c["dates"][0], loc)), t["c_length"], t["days"](c["days"]), t["c_price"], c["price"], interest(loc, html.unescape(cpd.title(c, loc)), c["dates"][0])) for c in upcoming)
-    fam = "".join('<li class="card"><h3><a href="%s">%s</a></h3><p>%s</p></li>' % (link(k, loc, q), e(a), e(b)) for a, b, k, q in t["families"])
+    nxt = "".join('<li class="card card--photo">%s<span class="tag">%s</span><h3><a href="%s">%s</a></h3><dl><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd><span class="price">£%s</span></dd></dl>%s</li>'
+                  % (thumb(photo_for(c["page_en"]) or "salon-cut-01", loc), e(t["tag_cpd"].replace("{n}", str(c["level"]))), e(cpd.page_for(c, loc)), e(html.unescape(cpd.title(c, loc))), t["c_next"], e(cpd.long_date(c["dates"][0], loc)), t["c_length"], t["days"](c["days"]), t["c_price"], c["price"], interest(loc, html.unescape(cpd.title(c, loc)), c["dates"][0])) for c in upcoming)
+    fam = "".join('<li class="card card--photo">%s<h3><a href="%s">%s</a></h3><p>%s</p></li>' % (thumb(stem, loc), link(k, loc, q), e(a), e(b)) for (a, b, k, q), stem in zip(t["families"], ("salon-cut-02", "salon-colour-02", "salon-gents-01")))
     faq = "".join('<details><summary>%s</summary><div class="answer"><p>%s</p></div></details>' % (e(q), e(a).replace("{seats}", str(data["seats_per_cohort"]))) for q, a in t["faq"])
     sec = lambda ident, h, body, cls="": '<section class="section %s" id="%s" aria-labelledby="%s-h"><div class="wrap"><h2 id="%s-h">%s</h2>%s</div></section>' % (cls, ident, ident, ident, e(h), body)
-    return ('<section class="hero" aria-labelledby="hero-h">%s<div class="wrap hero-body"><p class="eyebrow">%s</p><h1 class="display-xl" id="hero-h">%s</h1><p class="hero-line">%s</p><div class="btn-row"><a class="btn btn--gold" href="%s">%s</a></div></div></section>'
-            '<section class="on-navy audience-band" aria-labelledby="aud-h"><div class="wrap"><h2 class="visually-hidden" id="aud-h">%s</h2><ul class="audiences">%s</ul></div></section>'
-            % (training_media(loc), e(t["eyebrow"]), e(t["h1"]), e(t["line"]), PATHS["courses"][loc], e(t["find"]), e(t["audience_h"]), aud)
-            + sec("next", t["next_h"], '<ul class="cards block">%s</ul><p class="block-s"><a class="btn btn--secondary" href="%s">%s</a></p>' % (nxt, PATHS["calendar"][loc], e(t["all_dates"])))
-            + sec("families", t["families_h"], '<ul class="cards block">%s</ul>' % fam, "section--white")
-            + '<section class="section" id="salon" aria-labelledby="salon-h"><div class="wrap"><div class="split"><figure class="illus">%s<figcaption>%s</figcaption></figure><div><h2 id="salon-h">%s</h2><p>%s</p><p><a class="btn btn--secondary" href="%s">%s</a></p></div></div></div></section>' % (showcase.picture("salon-colour-01", loc, "(max-width: 800px) 100vw, 50vw"), e(t["illus"]), e(t["salon_h"]), e(t["salon_p"]), link("salon", loc), e(t["salon_a"]))
-            + sec("status", t["status_h"], '<p class="lede">%s</p>' % e(t["status_p"]), "on-heather")
-            + sec("faq", t["faq_h"], '<div class="faq block">%s</div><p class="block-s"><a href="%s">%s</a></p>' % (faq, link("funding", loc), e(t["fees"]))))
+    return ('<section class="hero" aria-labelledby="hero-h">%s<div class="wrap hero-body"><p class="eyebrow">%s</p><h1 class="display-xl" id="hero-h">%s</h1><p class="hero-line">%s</p><div class="btn-row"><a class="btn btn--gold" href="%s">%s</a><a class="btn btn--secondary btn--hero-2" href="%s">%s</a></div></div></section>'
+            % (training_media(loc), e(t["eyebrow"]), e(t["h1"]), e(t["line"]), PATHS["courses"][loc], e(t["find"]), PATHS["calendar"][loc], e(t["all_dates"]))
+            + '<div class="wrap"><ul class="trust">%s</ul></div>' % trust
+            + sec("start", t["audience_h"], '<ul class="tiles audiences block">%s</ul><p class="illus-line">%s</p>' % (aud, e(t["illus_all"])))
+            + sec("next", t["next_h"], '<ul class="cards block">%s</ul><p class="block-s"><a class="btn btn--secondary" href="%s">%s</a></p>' % (nxt, PATHS["calendar"][loc], e(t["all_dates"])), "section--white")
+            + sec("how", t["how_h"], '<ol class="steps block">%s</ol>' % steps)
+            + '<section class="image-band" id="salon" aria-labelledby="salon-h">%s<div class="wrap"><p class="eyebrow">%s</p><h2 id="salon-h">%s</h2><p class="lede">%s</p><p class="band-cta"><a class="btn btn--hero" href="%s">%s</a></p></div></section>'
+              % (showcase.picture("salon-blonde-01", loc, "100vw"), e(t["band_eyebrow"]), e(t["salon_h"]), e(t["salon_p"]), link("salon", loc), e(t["salon_a"]))
+            + sec("families", t["families_h"], '<ul class="cards block">%s</ul>' % fam)
+            + sec("status", t["status_h"], '<p class="lede">%s</p>' % e(t["status_p"]), "section--tint")
+            + sec("faq", t["faq_h"], '<div class="faq block">%s</div><p class="block-s"><a href="%s">%s</a></p>' % (faq, link("funding", loc), e(t["fees"])))
+            + '<section class="section on-navy close-band"><div class="wrap"><h2>%s</h2><p class="lede">%s</p><div class="btn-row"><a class="btn" href="%s">%s</a></div></div></section>' % (e(t["close_h"]), e(t["close_p"]), PATHS["courses"][loc], e(t["find"])))
 
 
 def courses(loc):
     t = T[loc]; recs = records(loc)
-    return page_top(loc, t["courses_h1"], t["courses_line"], "salon-cut-01") + '<section class="section"><div class="wrap">%s<ul class="cards" id="course-cards">%s</ul><p class="no-results" id="no-courses" hidden>%s</p></div></section>' % (filters(loc, recs), "".join(card(r, loc) for r in recs), e(t["none"]))
+    return page_top(loc, t["courses_h1"], t["courses_line"], "salon-cut-01") + '<section class="section"><div class="wrap">%s<ul class="cards" id="course-cards">%s</ul><p class="no-results" id="no-courses" hidden>%s</p><p class="illus-line">%s</p></div></section>' % (filters(loc, recs), "".join(card(r, loc) for r in recs), e(t["none"]), e(t["illus_all"]))
 
 
 def calendar(loc):
@@ -294,6 +321,9 @@ def restyle_body(old, page, loc, legal):
     stem = photo_for(page["en"]["path"])
     if stem and '<section class="page-hero">' in main:
         main = main.replace('<section class="page-hero">', '<section class="page-hero page-hero--photo">' + media(stem, loc), 1)
+    if stem and "cta-banner" in main:
+        cut = main.rindex("<section", 0, main.index("cta-banner"))
+        main = main[:cut] + photo_strip(loc, stem, sum(map(ord, page["en"]["path"]))) + main[cut:]
     key = next((k for prefix, k in SECTION if page["en"]["path"].startswith(prefix)), None)
     ribbon = re.search(r'<aside class="sc-preview".*?</aside>', old, re.S)
     return (head + "</head>\n" + '<body class="ds ds--academy academy-page">\n<a class="skip" href="#main">%s</a>\n%s\n%s\n<main id="main" class="legacy">\n%s\n</main>\n%s\n</body>\n</html>\n'

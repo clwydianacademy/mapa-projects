@@ -156,7 +156,7 @@ try {
   // ---- barbering is the inverted band ----
   await page.goto(B + '/salon/barbering/');
   const inv = await page.evaluate(() => ({ top: getComputedStyle(document.querySelector('.page-top')).backgroundColor, text: getComputedStyle(document.querySelector('h1')).color, rule: getComputedStyle(document.querySelector('.rule-gold')).borderTopColor, rows: document.querySelectorAll('tr[data-service]').length }));
-  check(inv.top === 'rgb(11, 11, 12)' && inv.text === 'rgb(255, 255, 255)' && inv.rule === 'rgb(201, 169, 110)' && inv.rows === 2, `barbering: an inverted page — ink ground, white type, a gold hairline — listing the ${inv.rows} gents services the booking system sells`, JSON.stringify(inv));
+  check(inv.top === 'rgb(11, 11, 12)' && inv.text === 'rgb(255, 255, 255)' && inv.rule === 'rgb(209, 162, 63)' && inv.rows === 2, `barbering: an inverted page — ink ground, white type, a gold hairline — listing the ${inv.rows} gents services the booking system sells`, JSON.stringify(inv));
   // ---- [11] reduced motion ----
   const calm = await open({ reducedMotion: 'reduce' }); await calm.page.goto(B + '/salon/');
   check(await calm.page.evaluate(() => [...document.querySelectorAll('*')].filter((n) => { const c = getComputedStyle(n); return (c.animationName !== 'none' && c.animationDuration !== '0s') || c.transitionDuration.split(',').some((x) => parseFloat(x) > 0); }).length) === 0, 'home: [11] with reduced motion asked for, nothing animates or transitions');

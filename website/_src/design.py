@@ -17,7 +17,7 @@ ASSETS = os.path.join(HERE, "..", "_design")
 GLYPHS = "Ŵŷ âêîôû ïë ẁẃẅ ỳý — Gwasanaethau Trin Gwallt a Barbwro"
 PATHS = {"en": "/design/specimen/", "cy": "/cy/design/specimen/"}
 TOKENS = [("ink", "#0B0B0C"), ("paper", "#F5F2EC"), ("white", "#FFFFFF"), ("grey-700", "#4A4A4A"), ("heather", "#3C2848"), ("heather-tint", "#EDE8F1"),
-          ("gold", "#C9A96E"), ("bronze", "#7A5C2E"), ("navy", "#14213D"), ("error", "#B3261E")]
+          ("gold", "#D1A23F"), ("bronze", "#7A5C2E"), ("navy", "#1D1324"), ("error", "#B3261E")]
 PAIRS = [("white", "heather"), ("heather", "paper"), ("gold", "heather"), ("ink", "heather-tint"), ("ink", "paper"), ("grey-700", "paper"),
          ("white", "navy"), ("gold", "navy"), ("gold", "ink"), ("bronze", "paper"), ("error", "white")]
 

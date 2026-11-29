@@ -89,10 +89,13 @@ try {
       const other = await page.getAttribute('a.lang-switch', 'href');
       check(other === (loc === 'en' ? cy : en), `${id}: the language switch goes to the same page in the other language`, other);
       const header = await page.evaluate(() => getComputedStyle(document.querySelector('.site-header')).backgroundColor);
-      check(header === 'rgb(20, 33, 61)', `${id}: the header is navy`, header);
+      check(header === 'rgb(29, 19, 36)', `${id}: the header is the dark heather`, header);
       check(await overflow(page) <= 0, `${id}: no sideways scroll on a desk`);
       for (const w of [1024, 1280]) { await page.setViewportSize({ width: w, height: 800 }); check(await overflow(page) <= 0, `${id}: no sideways scroll at ${w}px`); }
       await page.setViewportSize({ width: 1440, height: 900 });
+      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); await new Promise((r) => setTimeout(r, 250)); });
+      const blank = await page.evaluate(() => [...document.querySelectorAll('img')].filter((i) => i.offsetParent && !(i.complete && i.naturalWidth > 0)).map((i) => (i.currentSrc || i.src).split('/').pop()));
+      check(blank.length === 0, `${id}: every picture on the page loads`, blank.join(' '));
       const ghost = await page.evaluate(() => { const bg = (n) => { for (; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c !== 'rgba(0, 0, 0, 0)') return c; } return 'rgb(255, 255, 255)'; };
         return [...document.querySelectorAll('main h2, main h3, main p, main li, main dt, main dd, main a, main summary, main td, main th')].filter((n) => n.offsetParent && n.textContent.trim() && getComputedStyle(n).color === bg(n)).map((n) => n.textContent.trim().slice(0, 30)).slice(0, 4); });
       check(ghost.length === 0, `${id}: no text is the same colour as what it sits on`, ghost.join(' | '));
