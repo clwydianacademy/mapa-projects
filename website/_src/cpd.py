@@ -176,7 +176,7 @@ def calendar_body(loc, page):
     data = load(); t = T[loc]; strands = {s["id"]: s for s in data["strands"]}; tf = data["tariff"]
     out = [f'''<section class="page-hero">
   <svg class="hero-ridge" viewBox="0 0 900 300" aria-hidden="true" fill="none" stroke-linecap="round">
-    <path d="M-20,190 C210,60 460,250 920,90" stroke="#574463" stroke-width="2.5"/>
+    <path d="M-20,190 C210,60 460,250 920,90" stroke="#3C2848" stroke-width="2.5"/>
     <path d="M-20,235 C230,120 480,290 920,140" stroke="#c2a14d" stroke-width="2"/>
   </svg>
   <div class="wrap">

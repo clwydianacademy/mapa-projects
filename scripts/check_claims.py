@@ -38,6 +38,10 @@ BANNED = [
     # spelling, not a domain or address on it, not its brand colour. (PM decision, 17 Nov 2026.)
     (r"charlotte[\s._-]*eleanor",           "arm's length — the other business's name, in any spelling, domain, email address or path, must not appear in the deployed site"),
     (r"#4e1622\b|rgba?\(\s*78\s*,\s*22\s*,\s*34\b", "arm's length — #4e1622 is the other business's brand colour; the salon has its own accent (--salon in salon.css)"),
+    # The old heather is retired (Mark, 29 Nov 2026: the brand accent is Deep heather #3C2848, the
+    # same hue, darker). One stray copy of the old value — in a stylesheet, an inline SVG, a
+    # theme-color — and the two purples sit side by side on a page.
+    (r"(?:#|%23)574463\b|rgba?\(\s*87\s*,\s*68\s*,\s*99\b", "retired colour — the old heather #574463 was replaced by Deep heather #3C2848 (design rebuild, 29 Nov 2026); use var(--heather)"),
     # Industry statistics: the unsourced originals are banned; the sourced versions live only in
     # _data/statistics.json and reach pages as {{stat:...}} tokens (Brief 12, 13 Sep 2026).
     (r"60\.5\s*%",                         "unsourced statistic — the sourced figure is 62% (NHBF evidence to Parliament, Sep 2024) via {{stat:self_employed:...}}"),

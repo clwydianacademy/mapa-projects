@@ -87,7 +87,7 @@
 .sc-soon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.9rem, 2vw, 1.5rem); margin-top: 2rem; }
 .sc-soon { display: grid; align-content: center; justify-items: start; gap: .5rem; min-height: 15rem; padding: 1.6rem;
   border: 1.5px dashed var(--heather-tint-2); border-radius: var(--radius); background:
-    repeating-linear-gradient(135deg, transparent 0 14px, rgba(87,68,99,.035) 14px 28px), var(--card); }
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(60, 40, 72,.035) 14px 28px), var(--card); }
 .sc-soon-mark { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 2px solid var(--gold); position: relative; }
 .sc-soon-mark::after { content: ""; position: absolute; inset: 28%; border-radius: 50%; background: var(--heather); }
 .sc-soon-h { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; color: var(--heather-ink); }
