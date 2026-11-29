@@ -554,3 +554,29 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .sc-lightbox p { padding: 0.8rem 1.2rem 1rem; margin: 0; max-width: none; }
 .ds .sc-lightbox-close { position: absolute; top: 0.5rem; right: 0.5rem; width: 48px; height: 48px; border: 0; background: var(--white); color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
 .ds .sc-lightbox :focus-visible { outline-color: var(--gold); }
+
+/* ---- the academy pages (round D5, first slice): audience buttons, the month list ---- */
+.ds .proto-note { margin: 0; padding: 0.6rem 1rem; background: var(--heather-tint); color: var(--ink); font-size: 1rem; text-align: center; max-width: none; }
+.ds .page-top--home { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 7vw, 5rem); }
+.ds .page-top.on-navy h1 { color: var(--white); }
+.ds .audiences { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 2.5rem 0 0; padding: 0; }
+.ds .on-navy a.audience { display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; min-height: 112px; height: 100%; padding: 1.1rem 1.25rem; border: 2px solid var(--gold); border-radius: var(--radius-button); color: var(--white); text-decoration: none; }
+.ds .on-navy .audience-h { font-family: var(--font-display); font-weight: 800; font-stretch: 80%; font-size: 1.5rem; line-height: 1.05; text-transform: uppercase; color: var(--gold); }
+.ds .audience-p { font-size: 1rem; }
+.ds .on-navy a.audience:hover { background: var(--gold); color: var(--navy); }
+.ds .on-navy a.audience:hover .audience-h { color: var(--navy); }
+.ds .on-navy a.audience:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+@media (max-width: 1000px) { .ds .audiences { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ds .audiences { grid-template-columns: 1fr; } .ds .on-navy a.audience { min-height: 88px; } }
+.ds--academy .section--white { background: var(--white); }
+.ds--academy .card { box-shadow: none; transition: box-shadow 150ms ease, transform 150ms ease; }
+.ds--academy .card:hover { box-shadow: var(--shadow-card); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .ds--academy .card { transition: none; } .ds--academy .card:hover { transform: none; } }
+.ds--academy .tabs a { border-color: var(--heather); color: var(--heather); border-radius: var(--radius-button); }
+.ds--academy .tabs a:hover { background: var(--heather); color: var(--white); }
+.ds .month { margin-top: 3rem; scroll-margin-top: 6rem; }
+.ds .month h2 { margin-bottom: 1rem; }
+.ds .on-heather .lede { max-width: 60ch; }
+@media (max-width: 520px) { .ds--academy .site-header .btn--book { display: none; } }   /* the menu's first item is Courses; the Welsh label does not fit beside the brand */
+.ds--academy .section--white .card { background: var(--paper); }
+@media (min-width: 761px) { .ds .calendar { table-layout: fixed; } .ds .calendar th:nth-child(1) { width: 17%; } .ds .calendar th:nth-child(2) { width: 33%; } .ds .calendar th:nth-child(3) { width: 22%; } .ds .calendar th:nth-child(4) { width: 9%; } .ds .calendar th:nth-child(5) { width: 11%; } .ds .calendar th:nth-child(6) { width: 8%; } }
