@@ -422,8 +422,6 @@ def build():
             if " " in rel:
                 sys.exit(f"build: {rel!r} contains a space — Vercel will refuse to deploy this function")
     pages = json.loads(read("pages.json"))
-    if SALON_ON and not os.path.exists(os.path.join(OUT, "assets", "css", "salon.css")):
-        sys.exit("build: /assets/css/salon.css is missing — the salon pages load it")
     cpd.configure(DOMAIN, next(p for p in pages if p.get("generated") == "cpd-calendar"))
     urls = {"en": [], "cy": []}
     built = {}
@@ -442,7 +440,7 @@ def build():
         design.copy_assets(OUT)
         design.copy_photos(OUT)
         if not SHOWCASE_ON:
-            showcase.copy_assets(OUT)                      # the approved photographs live with the showcase
+            showcase.copy_photos(OUT)                      # the approved photographs live with the showcase; ONLY they are taken
     for page in pages:
         for loc in LOCALES:
             if not page.get(loc):
@@ -521,8 +519,10 @@ def build():
             if is_salon(page):
                 # ROUND D3: every salon page wears the design system of 29 Nov 2026. The head made
                 # above is kept (title, canonical, hreflang, robots, structured data); the body is new.
-                html = salon_design.restyle(html, page, loc, SITE, PREVIEW, SHOWCASE_ON,
-                                            '<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=PREVIEW) + "</span>")
+                # The footer line: with the showcase on, the full statutory line; otherwise the line every
+                # live page already carries (Mark's ruling of 11 Sep 2026: the footer stays as it is).
+                legal = ('<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=PREVIEW) + "</span>") if SHOWCASE_ON else CHROME[loc]["legal"][page.get("legal") or "plain"]
+                html = salon_design.restyle(html, page, loc, SITE, PREVIEW, SHOWCASE_ON, legal)
             elif SHOWCASE_ON and (is_showcase(page) or page.get("generated") == "showcase-portfolio"):
                 # …and so do the learner-work gallery and its portfolios: their own body, the new chrome.
                 html = salon_design.restyle_work(html, loc, SITE, PREVIEW, '<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=PREVIEW) + "</span>",

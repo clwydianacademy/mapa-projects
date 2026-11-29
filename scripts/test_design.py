@@ -132,11 +132,14 @@ man = json.load(open(os.path.join(DESIGN, "photos", "manifest.json"), encoding="
 check(all(abs(w / hh - 16 / 9) < 0.01 for w, hh in man["hero-16x9"]) and all(abs(w / hh - 4 / 5) < 0.01 for w, hh in man["hero-4x5"]), "the hero crops are 16:9 and 4:5 to the pixel")
 js = open(os.path.join(DESIGN, "design.js"), encoding="utf-8").read()
 check(not re.search(r"https?://|\beval\(|innerHTML|document\.write|setInterval", js), "design.js loads nothing, builds no markup from strings, and runs no timer (nothing can autoplay)")
-check(not os.path.exists(os.path.join(REPO, "site", "assets", "js", "design.js")) and not os.path.exists(os.path.join(REPO, "site", "assets", "img", "design")), "and none of D2 is in the deployed folder")
+# since 29 Nov 2026 the salon is ON, so the design system's stylesheet, script and fonts ARE deployed —
+# and must be the ones in the repository, byte for byte
+import filecmp
+check(all(filecmp.cmp(os.path.join(DESIGN, a), os.path.join(REPO, "site", "assets", b), shallow=False) for a, b in (("design.css", "css/design.css"), ("design.js", "js/design.js"), ("fonts/archivo-display.woff2", "fonts/archivo-display.woff2"), ("fonts/inter-text.woff2", "fonts/inter-text.woff2"))), "the deployed stylesheet, script and fonts are the repository's, byte for byte")
 shutil.rmtree(preview, ignore_errors=True)
 site = os.path.join(REPO, "site")
-check(not os.path.exists(os.path.join(site, "design")) and not os.path.exists(os.path.join(site, "assets", "css", "design.css")) and not os.path.exists(os.path.join(site, "assets", "fonts", "archivo-display.woff2")),
-      "none of it is in the deployed folder: production is untouched until Mark says push")
+check(not os.path.exists(os.path.join(site, "design")) and not os.path.exists(os.path.join(site, "cy", "design")) and not os.path.exists(os.path.join(site, "assets", "css", "design-specimen.css")),
+      "the specimen and components pages are preview-only: none of them is in the deployed folder")
 sitemap = open(os.path.join(site, "sitemap.xml"), encoding="utf-8").read()
 check("/design/" not in sitemap, "and the specimen is not in the sitemap")
 

@@ -161,6 +161,15 @@ def picture(stem, loc, sizes, cls="", eager=False):
             f'alt="{salon.esc(ph["alt"][loc])}" {load} decoding="async"></picture>')
 
 
+def copy_photos(out):
+    """The approved photographs alone — what the salon's pages need when the showcase is off."""
+    target = os.path.join(out, "assets", "img", "photos")
+    os.makedirs(target, exist_ok=True)
+    for name in sorted(os.listdir(os.path.join(ASSETS, "photos"))):
+        if name != "manifest.json":
+            shutil.copyfile(os.path.join(ASSETS, "photos", name), os.path.join(target, name))
+
+
 def copy_assets(out):
     """Put the showcase's stylesheet, script, fonts and photographs into the built folder."""
     for sub, dst in (("photos", "assets/img/photos"), ("fonts", "assets/fonts")):

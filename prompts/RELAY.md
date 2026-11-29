@@ -4424,3 +4424,32 @@ None new: the learner-work pages' words did not change.
 - The booking system is not deployed.
 
 **Recorded from Mark's message**: the registered office is currently his home address; the salon premises are not yet in hand (no keys), and Companies House will be updated when they are; he is satisfied there is no legal issue with the site as it stands. The footer therefore stays as the ruling of 11 Sep 2026 left it. The unit and postcode stay `TODO_PM` until the premises are taken.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"turn the salon on"
+
+### REPORT — 29 Nov 2026 — THE SALON IS ON, and on main
+`"public": true` in `_data/salon/policy.json`. The production build now writes the fourteen salon pages (seven, in English and Welsh) into `site/`, and every academy page's nav carries "Our Salon" / "Ein Salon".
+
+**What a visitor to the live site now gets**
+- `/salon/`, `/salon/prices/`, `/salon/barbering/`, `/salon/how-it-works/`, `/salon/models/`, `/salon/visit/`, `/salon/terms/`, and their Welsh twins under `/cy/salon/`, in the new design.
+- **They are not indexed.** Every one is `noindex` and out of the sitemap, because the salon's opening terms and sessions, VAT status and terms approval are still unconfirmed in the data. They are reachable from the nav; a search engine is told to leave them alone.
+- The footer on them is the line every live page already carries ("a community benefit company, constituted as a Community Interest Company"), as the ruling of 11 Sep 2026 has it — not the fuller statutory line, which is still for the showcase and still waits on the Companies House wording.
+- Prices show under the "Draft" notice. The home and visit pages say "Opening soon … online booking is not open yet".
+
+**⚠ What does not work yet, and is now visible to the public**
+- **Every Book button and Book link goes to `book.clwydianacademy.co.uk`, which does not exist.** A visitor who presses one gets a browser error. The pages say booking is not open, but the buttons are there, in the header of every salon page and beside every service. This is the first thing to fix: either stand the booking site up (in test mode, booking closed, it would answer "online booking isn't open yet"), or tell me to take the buttons off until it exists.
+- The learner-work page is not live (the showcase switch is off), so the salon pages do not link to it.
+
+**Still off**: the showcase (the new home page, learner work, portfolios) — its own switch, and the build refuses it until the Companies House wording is supplied. The specimen and components pages are preview-only and are not in `site/`.
+
+**The guards were restated, not removed.** Four tests held the switch OFF; they now hold what ON must still mean: the showcase stays off; `site/` has the fourteen pages and no staff page, no salon function, no engine script; no preview marker or [TBC] on a live page; nothing unconfirmed is indexed or in the sitemap; robots.txt is unchanged; a production deployment's build step changes nothing in the committed folder. Two others were restated the same way (the deployed fonts are exactly the design system's two; the deployed stylesheet and script are the repository's, byte for byte).
+- Tidied on the way: the build no longer insists on the old `salon.css`, which no page loads (deleted), and with the showcase off it copies only the photographs, not the showcase's stylesheet, script and fonts.
+- Before pushing: `test_salon_pages.js` 15, `test_showcase.py` 17, `test_design.py` 97, `test_salon_feed.py` 9, `test_feed_sync.py` 30; `check_claims`, `check_links` (3,557 references, 0 broken), `check_forms`, `check_locale` clean on `site/`; `salon_browser.mjs` 316; and the production folder itself opened in a browser at 390 and 1440px — nine salon pages and two academy pages, no script error, no 404, no broken image, no overflow, no preview strip.
+
+### NEEDS A HUMAN
+- The Book buttons (above).
+- The social-share image still advertises PLA.
+
+### WELSH FOR REVIEW
+None new. ⚠ But all of the D3 Welsh listed above is now on the live site, unreviewed.

@@ -43,70 +43,54 @@ function walk(dir, out) { for (const f of fs.readdirSync(dir, { withFileTypes: t
 // =================================================================================================
 // The switch is OFF: the committed site has no salon in it
 // =================================================================================================
-test("flag off: the policy says the salon is not public", () => {
-  assert.equal(POLICY.public, false, "_data/salon/policy.json 'public' must stay false until Mark says go");
+// THE SALON IS ON. Mark, 29 Nov 2026: "turn the salon on". These four tests used to hold the switch
+// OFF; they now say what "on" must still mean: the showcase stays off, there is no staff page and
+// no salon function on this site, nothing unconfirmed is indexed, and a production deployment's
+// build step leaves the committed folder alone.
+test("salon on: the policy says so, and the showcase switch is still off", () => {
+  assert.equal(POLICY.public, true, "_data/salon/policy.json 'public' is the switch Mark turned on, 29 Nov 2026");
+  assert.equal(JSON.parse(read(REPO, path.join("_data", "showcase.json"))).public, false, "the showcase is a separate switch and is still off");
 });
 
-test("flag off: no salon page, no staff page, no salon function, no salon script is in site/", () => {
-  for (const p of ["salon", "cy/salon", "staff", "api/salon", "api/_lib", "assets/js/salon-book.js", "assets/js/salon-staff.js", "assets/js/salon-models.js"]) {
-    assert.ok(!fs.existsSync(path.join(SITE, p)), "site/" + p + " must not exist while the salon is not public");
+test("salon on: site/ holds the fourteen salon pages and nothing else of a salon — no staff page, no salon function, no engine script", () => {
+  for (const p of PAGES) assert.ok(fs.existsSync(path.join(SITE, p, "index.html")), "site/" + p + "/ is missing");
+  for (const p of ["staff", "api/salon", "api/_lib", "assets/js/salon-book.js", "assets/js/salon-staff.js", "assets/js/salon-models.js", "work", "cy/gwaith", "design"]) {
+    assert.ok(!fs.existsSync(path.join(SITE, p)), "site/" + p + " must not exist");
   }
   assert.deepEqual(fs.readdirSync(path.join(SITE, "api")), ["enquiry.js"], "the only function is the enquiry form");
+  for (const p of PAGES) {
+    const html = read(SITE, path.join(p, "index.html"));
+    assert.ok(!/sc-preview|\[TBC\]|Preview build/.test(html), p + ": a preview marker is on the live page");
+    assert.match(html, /a community benefit company|cwmni budd cymunedol/i, p + ": the footer does not carry the line every live page carries");
+    assert.ok(!/href="\/(cy\/)?(work|gwaith)\//.test(html), p + " links to the learner-work page, which is not live");
+  }
 });
 
-test("flag off: no page links to the salon, the nav is as it was, and the sitemap and robots do not mention it", () => {
+test("salon on: every academy page links to the salon; nothing unconfirmed is indexed or in the sitemap; robots is as it was", () => {
   const html = walk(SITE, []).filter((f) => f.endsWith(".html"));
-  assert.ok(html.length >= 57);
-  for (const f of html) {
-    const text = fs.readFileSync(f, "utf8");
-    assert.ok(!/href="\/(cy\/)?salon\//.test(text), path.relative(SITE, f) + " links to the salon");
-    assert.ok(!/Our Salon|Ein Salon|book\.clwydianacademy/.test(text), path.relative(SITE, f) + " mentions the salon");
-    const nav = text.match(/<nav class="site-nav"[\s\S]*?<\/nav>/);
-    if (nav) assert.equal((nav[0].match(/<a /g) || []).length, f.endsWith("404.html") ? 8 : 9, path.relative(SITE, f) + ": the nav has gained or lost a link");
-  }
+  assert.ok(html.length >= 71);
+  assert.match(read(SITE, "index.html"), /<a href="\/salon\/">Our Salon<\/a>/);
+  assert.match(read(SITE, path.join("cy", "index.html")), /<a href="\/cy\/salon\/">Ein Salon<\/a>/);
+  for (const p of PAGES) assert.match(read(SITE, path.join(p, "index.html")), /<meta name="robots" content="noindex/, p + " is indexable while the salon's values are unconfirmed");
   assert.ok(!/clwydianacademy\.co\.uk\/(cy\/)?salon\//.test(read(SITE, "sitemap.xml")), "the sitemap lists a salon page");
   assert.equal(read(SITE, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: https://www.clwydianacademy.co.uk/sitemap.xml\n");
 });
 
-test("flag off: the deployed output is what main deploys — but for the retired heather, and nothing else", () => {
-  // Everything under site/ except the salon stylesheet (which no page loads while the flag is off)
-  // …and vercel.json, which gains ONE key: the build step that rebuilds a PREVIEW deployment with
-  // the switches on. Its redirects must be main's, and the step must do nothing on production.
-  //
-  // SINCE 29 NOV 2026 THERE IS ONE MORE DIFFERENCE, AND IT IS VISIBLE: Mark retired the old heather
-  // #574463 for Deep heather #3C2848, so merging this branch changes that colour on every live
-  // page. This test used to say "byte-for-byte"; it now says exactly what may differ. A file may
-  // differ from main ONLY by that colour (and the two shades derived from it, and a sitemap date):
-  // main's file with the colour swapped must be OUR file, byte for byte. Anything else fails.
-  const all = execFileSync("git", ["--no-optional-locks", "diff", "--name-only", "origin/main", "--", "site"], { cwd: REPO, encoding: "utf8" }).trim().split("\n").filter(Boolean);
-  const RECOLOURED = ["site/assets/img/apple-touch-icon.png", "site/assets/img/og-image.png", "site/assets/img/seal-1024.png", "site/assets/img/seal-48.png", "site/assets/img/seal-512.png", "site/assets/img/seal-64.png", "site/favicon.ico"];
-  const swap = (t) => t.replace(/#574463/gi, "#3C2848").replace(/%23574463/gi, "%233C2848").replace(/rgba\(87, *68, *99/g, "rgba(60, 40, 72")
-    .replace("--heather-deep: #453550;", "--heather-deep: #2B1C34;").replace("--heather-ink: #33283b;", "--heather-ink: #21152A;").replace(/<lastmod>[^<]*<\/lastmod>/g, "<lastmod/>");
-  const out = []; let onlyColour = 0;
-  for (const f of all) {
-    if (["site/assets/css/salon.css", "site/vercel.json"].includes(f)) { out.push(f); continue; }
-    if (RECOLOURED.includes(f)) { onlyColour += 1; continue; }
-    let mains = null; try { mains = execFileSync("git", ["--no-optional-locks", "show", "origin/main:" + f], { cwd: REPO, encoding: "utf8", maxBuffer: 1 << 26 }); } catch { /* not on main: a new file */ }
-    const ours = fs.existsSync(path.join(REPO, f)) ? fs.readFileSync(path.join(REPO, f), "utf8") : null;
-    if (mains !== null && ours !== null && swap(mains) === ours.replace(/<lastmod>[^<]*<\/lastmod>/g, "<lastmod/>")) { onlyColour += 1; continue; }
-    out.push(f);
-  }
-  assert.deepEqual(out, ["site/assets/css/salon.css", "site/vercel.json"], "site/ differs from main, by more than the retired heather, in: " + out.join(", "));
-  assert.ok(onlyColour > 50, "the heather change should reach every page (" + onlyColour + " files differ by the colour alone)");
-  let still = ""; try { still = execFileSync("git", ["--no-optional-locks", "grep", "-il", "574463", "--", "site"], { cwd: REPO, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { /* git grep exits 1 when it finds nothing, which is the good case */ }
-  assert.equal(still, "", "the old heather is still in site/");
+test("salon on: the committed folder IS the build, and a production deployment's build step changes nothing in it", () => {
   const mine = JSON.parse(read(SITE, "vercel.json"));
-  const mains = JSON.parse(execFileSync("git", ["--no-optional-locks", "show", "origin/main:site/vercel.json"], { cwd: REPO, encoding: "utf8" }));
   assert.deepEqual(Object.keys(mine).sort(), ["buildCommand", "outputDirectory", "redirects"]);
   assert.equal(mine.outputDirectory, ".", "with a build command Vercel needs to be told the built site is this folder");
-  assert.deepEqual(mine.redirects, mains.redirects, "the redirects are not main's");
   assert.match(mine.buildCommand, /^cd \.\. && \(python3 website\/_src\/build\.py --vercel \|\| echo /, "the build step is not the guarded preview build");
+  const state = () => execFileSync("git", ["--no-optional-locks", "status", "--porcelain", "--", "site"], { cwd: REPO, encoding: "utf8" });
+  const before = state();
   for (const env of ["production", "", "development"]) {
     const r = execFileSync("python3", [path.join(REPO, "website", "_src", "build.py"), "--vercel"], { cwd: REPO, encoding: "utf8", env: { ...process.env, VERCEL_ENV: env } });
     assert.match(r, /nothing built/, "VERCEL_ENV=" + JSON.stringify(env) + " built something");
   }
-  const after = execFileSync("git", ["--no-optional-locks", "diff", "--name-only", "origin/main", "--", "site"], { cwd: REPO, encoding: "utf8" }).trim().split("\n").filter(Boolean);
-  assert.deepEqual(after, all, "a production deployment's build step changed the deployed folder");
+  assert.equal(state(), before, "a production deployment's build step changed the deployed folder");
+  // and the old heather is still gone
+  let still = ""; try { still = execFileSync("git", ["--no-optional-locks", "grep", "-il", "574463", "--", "site"], { cwd: REPO, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { /* git grep exits 1 when it finds nothing */ }
+  assert.equal(still, "", "the old heather is in site/");
 });
 
 // =================================================================================================
