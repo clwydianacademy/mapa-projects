@@ -4871,3 +4871,28 @@ None new.
 
 ### WELSH FOR REVIEW
 - "Diplomâu" · "Cyrsiau DPP" · "Pob cwrs" (menu headings and card labels)
+
+## BRIEF — 29 Nov 2026 — THE PICTURES FOR ALL OF THE MENU (Mark)
+
+> Can we do that for all the menu? Also the calendar, can we liven it up and make it useable in this way?
+
+(The second sentence is the staff calendar and is answered in the booking system's repository.)
+
+### REPORT — 29 Nov 2026 — THE PICTURES FOR ALL OF THE MENU
+
+- **Academy:** in the Menu drawer every point is now a row with a round picture and a chevron — CPD calendar, Apprenticeships, For salon owners, Our Salon, Learner work (preview only), Contact — matching the course rows already inside Courses. The language switch stays words.
+- **Salon:** on a phone the four points inside "The salon" were words alone; each now has its round picture, name and line. Visit, Learner work and The academy are picture rows too. On a wide screen the salon's four large picture tiles are unchanged.
+- **In the bar on a wide screen (1521px and over) the points stay words.** The picture is in the page but not shown there, and being lazy it is not fetched.
+- Pictures are the repository's own photographs. The pattern follows Mark's screenshots; no image, wording or code of the other site is used.
+- **Guards, written first and watched fail:** `academy_browser.mjs` — "every point, not only the courses, is a row with a round picture" FAILED on the old menu (4 of 6 shown without one); `salon_browser.mjs` — the same for `/salon/` and `/cy/salon/` FAILED (the four tile rows without one). Both pass now. `test_showcase.py`'s nav assertion restated: the six links now carry the class `nav-link nav-pic`.
+- **Run:** salon_browser 320/320; test_showcase 17/17; test_salon_pages 15/15; claims, links, locale, forms clean; academy_browser result in the commit that follows.
+- On `feat/salon` only. Not pushed to `main`.
+
+### NEEDS A HUMAN
+
+- Mark to say "push" for this and the earlier menu and button work to go live.
+- Still open from the last report: page headings to light wide capitals or not; hero words centred or not.
+
+### WELSH FOR REVIEW
+
+- None: no new words.

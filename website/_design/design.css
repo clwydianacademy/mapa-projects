@@ -816,3 +816,21 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
   .ds .site-nav a.menu-row { grid-template-columns: 48px minmax(0, 1fr) 0.6rem; min-height: 64px; }
   .ds .menu-row picture, .ds .menu-row img { width: 48px; height: 48px; }
 }
+
+/* ---------- ALL OF THE MENU (Mark, 29 Nov 2026): in the Menu drawer every point is a row with a round picture and a chevron.
+   In the bar on a wide screen the points stay words: the picture is not shown there, and being lazy it is not fetched. ---------- */
+.ds .site-nav a.nav-pic picture, .ds .site-nav a.nav-pic img { display: none; }
+.ds .nav-toggle .site-nav a.nav-pic { display: grid; grid-template-columns: 48px minmax(0, 1fr) 0.6rem; align-items: center; justify-content: normal; gap: 1rem; min-height: 64px; width: 100%; padding: 0.5rem 0.25rem 0.5rem 0; text-align: left; }
+.ds .nav-toggle .site-nav a.nav-pic picture, .ds .nav-toggle .site-nav a.nav-pic img { display: block; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
+.ds .nav-toggle .site-nav a.nav-pic::after { content: ""; width: 0.5rem; height: 0.5rem; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+.ds .nav-toggle .site-nav > ul > li { border-bottom: 1px solid #0B0B0C; border-bottom-color: color-mix(in srgb, var(--ink) 14%, transparent); }
+.ds .nav-toggle .site-nav a.nav-pic, .ds .nav-toggle .site-nav a.lang-switch { border-bottom: 0; }
+@media (max-width: 1000px) {
+  /* the salon's own points: the four that were words alone on a phone get their round pictures back */
+  .ds .nav-toggle .mega-tile picture { display: block; grid-row: 1 / span 2; }
+  .ds .nav-toggle .mega-tile picture, .ds .nav-toggle .mega-tile img { width: 48px; height: 48px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
+  .ds .nav-toggle .mega-tile a { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 1rem; align-items: center; min-height: 64px; padding: 0.5rem 0; }
+  .ds .nav-toggle .mega-tile .label { align-self: end; font-weight: 500; font-stretch: 100%; font-size: 0.9375rem; letter-spacing: 0.14em; }
+  .ds .nav-toggle .mega-tile .tagline { align-self: start; font-size: 0.875rem; }
+  .ds .nav-toggle .mega-tile + .mega-tile { border-top: 1px solid #0B0B0C; border-top-color: color-mix(in srgb, var(--ink) 14%, transparent); }
+}

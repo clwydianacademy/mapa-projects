@@ -199,7 +199,8 @@ def t_vercel():
     # RESTATED 29 Nov 2026: every academy page now wears the design system's header. Its nav, with the showcase
     # on, is still seven items and still carries the salon and the learner work.
     home = open(os.path.join(copy, "site", "about", "index.html"), encoding="utf-8").read()
-    nav = re.findall(r'<a class="nav-link" href="([^"]+)"', home[home.index('<nav class="site-nav"'):home.index("</nav>")])
+    # RESTATED again the same day (Mark: "can we do that for all the menu?"): each of the six now carries its picture, so its class is "nav-link nav-pic".
+    nav = re.findall(r'<a class="nav-link nav-pic" href="([^"]+)"', home[home.index('<nav class="site-nav"'):home.index("</nav>")])
     # RESTATED 29 Nov 2026 (Mark: a menu "with little images next to the points"): Courses is now a panel that opens, and the other six are links.
     assert nav == ["/courses/cpd-calendar/", "/apprenticeships/", "/for-salons/", "/salon/", "/work/", "/contact/"], f"the six links beside the Courses panel are not as built: {nav}"
     top = home[home.index('<nav class="site-nav"'):home.index("</nav>")]

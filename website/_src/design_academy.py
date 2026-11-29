@@ -128,7 +128,9 @@ def header(loc, key, twin=None, here=False):
                  '<div><p class="menu-h">%s</p><ul class="menu-list">%s</ul></div><div class="menu-wide"><p class="menu-h">%s</p><ul class="menu-list menu-list--two">%s</ul></div>'
                  '</div></div></div></details></li>') % (cur("courses"), e(t["nav"][0][1]), cards, e(t["menu_dip"]), dips, e(t["menu_cpd"]), cpds)
         rest = t["nav"][1:-1] + ([("work", "Learner work" if loc == "en" else "Gwaith dysgwyr")] if WORK_ON else []) + t["nav"][-1:]
-        items = [panel] + ['<li><a class="nav-link" href="%s"%s>%s</a></li>' % (link(k, loc), cur(k), e(lab)) for k, lab in rest]
+        # EVERY OTHER POINT HAS ITS PICTURE TOO (Mark, 29 Nov 2026): a round one beside the words in the Menu drawer; in the bar on a wide screen the picture is not shown
+        NAV_PIC = {"calendar": "salon-curl-01", "apprenticeships": "salon-gents-01", "for_salons": "academy-styles-01", "salon": "salon-blonde-01", "contact": "salon-colour-01", "work": "salon-waves-01"}
+        items = [panel] + ['<li><a class="nav-link nav-pic" href="%s"%s>%s<span>%s</span></a></li>' % (link(k, loc), cur(k), showcase.picture(NAV_PIC.get(k, "salon-cut-01"), loc, "64px"), e(lab)) for k, lab in rest]
         items.append('<li><a class="lang-switch" href="%s" lang="%s" hreflang="%s">%s</a></li>' % (twin or PATHS[key][other], other, "cy" if other == "cy" else "en-GB", e(t["other"])))
         return '<nav class="site-nav" aria-label="%s"><ul>%s</ul></nav>' % (t["main"], "".join(items))
     return ('<header class="site-header site-header--navy"><div class="wrap"><div class="bar"><a class="brand" href="%s"><img src="/assets/img/seal.svg" width="40" height="40" alt=""><span>Clwydian<small>%s</small></span></a>%s'

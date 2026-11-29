@@ -140,7 +140,7 @@ def page(loc, ribbon, legal):
         items = []
         for key, label in t["nav"]:
             if key in t["mega"]:
-                tiles = "".join('<li class="mega-tile"><a href="%s">%s<span class="label">%s</span><span class="tagline">%s</span></a></li>' % (href, pic(stem, "(max-width: 1000px) 1px, 25vw"), e(lab), e(tag)) for lab, tag, stem, href in t["mega"][key])
+                tiles = "".join('<li class="mega-tile"><a href="%s">%s<span class="label">%s</span><span class="tagline">%s</span></a></li>' % (href, pic(stem, "(max-width: 1000px) 64px, 25vw"), e(lab), e(tag)) for lab, tag, stem, href in t["mega"][key])
                 items.append('<li><details class="mega"><summary>%s</summary><div class="mega-panel"><div class="wrap"><ul class="mega-tiles">%s</ul></div></div></details></li>' % (e(label), tiles))
             else:
                 items.append('<li><a class="nav-link" href="#%s">%s</a></li>' % ({"academy": "courses", "work": "strip", "visit": "arrival"}[key], e(label)))

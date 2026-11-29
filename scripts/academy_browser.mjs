@@ -234,7 +234,14 @@ try {
   await ph.page.goto(B + '/'); await ph.page.locator('.nav-toggle > summary').click(); await ph.page.locator('.nav-toggle .mega > summary').click(); await ph.page.waitForTimeout(400);
   const drawer = await ph.page.evaluate(() => ({ rows: document.querySelectorAll('.nav-toggle .menu-row').length, round: getComputedStyle(document.querySelector('.nav-toggle .menu-row img')).borderRadius, over: document.documentElement.scrollWidth - innerWidth, tall: [...document.querySelectorAll('.nav-toggle .menu-row')].every((a) => a.getBoundingClientRect().height >= 48) }));
   check(drawer.rows === TOTAL && drawer.round === '50%' && drawer.over <= 0 && drawer.tall, 'menu on a phone: every course a row with a round picture, 48px or taller, and no sideways scroll', JSON.stringify(drawer));
+  // ALL OF THE MENU (Mark, 29 Nov 2026): every other point in the drawer is a row with a round picture too
+  await ph.page.locator('.nav-toggle .mega > summary').click(); await ph.page.waitForTimeout(600);
+  const points = await ph.page.evaluate(() => [...document.querySelectorAll('.nav-toggle .site-nav > ul > li > a.nav-link')].map((a) => { const i = a.querySelector('img'); const r = a.getBoundingClientRect();
+    return { name: a.textContent.trim().slice(0, 18), pic: Boolean(i && i.checkVisibility() && i.complete && i.naturalWidth > 0 && getComputedStyle(i).borderRadius === '50%' && Math.round(i.getBoundingClientRect().width) >= 44), tall: r.height >= 48 }; }));
+  check(points.length >= 5 && points.every((x) => x.pic && x.tall), 'menu on a phone: every point, not only the courses, is a row with a round picture', JSON.stringify(points.filter((x) => !x.pic || !x.tall).slice(0, 4)) + ' of ' + points.length);
+  check(await ph.page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'menu on a phone: with every point a picture row, still nothing sideways');
   await page.setViewportSize({ width: 1521, height: 900 }); await page.goto(B + '/cy/'); await page.waitForTimeout(300);
+  check(await page.evaluate(() => [...document.querySelectorAll('.bar > .site-nav a.nav-link img')].every((i) => !i.checkVisibility())), 'menu: in the bar on a wide screen the points stay words, with no picture squeezed in');
   check(await overflow(page) <= 0 && await page.evaluate(() => { const b = document.querySelector('.brand').getBoundingClientRect(); const n = document.querySelector('.bar > .site-nav').getBoundingClientRect(); return n.left >= b.right; }), 'menu: at the narrowest width the bar shows it (1521px, Welsh), it neither overlaps the name nor pushes the page wide');
 
   check(errors.length === 0, 'no script error and no missing file on any page', errors.join(' | '));

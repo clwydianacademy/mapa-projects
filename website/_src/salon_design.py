@@ -172,11 +172,11 @@ def header(c, key, over_hero, twin=None, work_here=False):
     work), in which case `twin` is its other-language address."""
     w = c.w; loc = c.loc; other = "cy" if loc == "en" else "en"
     def nav():
-        tiles = "".join('<li class="mega-tile"><a href="%s"%s>%s<span class="label">%s</span><span class="tagline">%s</span></a></li>' % (c.path(k), ' aria-current="page"' if k == key else "", c.pic(stem, "(max-width: 1000px) 1px, 25vw"), e(lab), e(tag)) for k, lab, tag, stem in w["tiles_nav"])
+        tiles = "".join('<li class="mega-tile"><a href="%s"%s>%s<span class="label">%s</span><span class="tagline">%s</span></a></li>' % (c.path(k), ' aria-current="page"' if k == key else "", c.pic(stem, "(max-width: 1000px) 64px, 25vw"), e(lab), e(tag)) for k, lab, tag, stem in w["tiles_nav"])
         items = ['<li><details class="mega"><summary>%s</summary><div class="mega-panel"><div class="wrap"><ul class="mega-tiles">%s</ul></div></div></details></li>' % (e(w["nav_salon"]), tiles),
-                 '<li><a class="nav-link" href="%s"%s>%s</a></li>' % (c.path("visit"), ' aria-current="page"' if key == "visit" else "", e(w["nav_visit"]))]
-        if c.work: items.append('<li><a class="nav-link" href="%s"%s>%s</a></li>' % (WORK[loc], ' aria-current="page"' if work_here else "", e(w["nav_work"])))
-        items.append('<li><a class="nav-link" href="%s">%s</a></li>' % (ACADEMY[loc], e(w["nav_academy"])))
+                 '<li><a class="nav-link nav-pic" href="%s"%s>%s<span>%s</span></a></li>' % (c.path("visit"), ' aria-current="page"' if key == "visit" else "", c.pic("salon-blonde-01", "64px"), e(w["nav_visit"]))]
+        if c.work: items.append('<li><a class="nav-link nav-pic" href="%s"%s>%s<span>%s</span></a></li>' % (WORK[loc], ' aria-current="page"' if work_here else "", c.pic("salon-waves-01", "64px"), e(w["nav_work"])))
+        items.append('<li><a class="nav-link nav-pic" href="%s">%s<span>%s</span></a></li>' % (ACADEMY[loc], c.pic("academy-styles-01", "64px"), e(w["nav_academy"])))
         items.append('<li><a class="lang-switch" href="%s" lang="%s" hreflang="%s">%s</a></li>' % (twin or PATHS[key][other], other, "cy" if other == "cy" else "en-GB", e(w["other"])))
         return '<nav class="site-nav" aria-label="%s"><ul>%s</ul></nav>' % (w["main"], "".join(items))
     return ('<header class="site-header%s"><div class="wrap"><div class="bar"><a class="brand" href="%s"><img src="/assets/img/seal.svg" width="40" height="40" alt=""><span>Clwydian<small>%s</small></span></a>%s'

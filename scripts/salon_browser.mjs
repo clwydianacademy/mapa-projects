@@ -184,6 +184,14 @@ try {
     if (axePath) { await page.evaluate(readFileSync(axePath, 'utf8')); const v = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`)); check(v.length === 0, `${id}: axe finds nothing`, v.join('\n        ')); }
     if (shots && id === 'work (en)') { await settle(page); await page.waitForLoadState('networkidle'); await page.screenshot({ path: `${shots}/work-en-1440.jpg`, type: 'jpeg', quality: 60, fullPage: true }); }
   }
+  // ALL OF THE MENU (Mark, 29 Nov 2026): on a phone the salon's menu is rows with round pictures, like the academy's
+  for (const url of ['/salon/', '/cy/salon/']) {
+    await phone.page.goto(B + url); await phone.page.locator('.nav-toggle > summary').click(); await phone.page.locator('.nav-toggle .mega > summary').click(); await phone.page.waitForTimeout(700);
+    const rows = await phone.page.evaluate(() => [...document.querySelectorAll('.nav-toggle .mega-tile a, .nav-toggle .site-nav > ul > li > a.nav-link')].map((a) => { const i = a.querySelector('img'); const r = a.getBoundingClientRect();
+      return { name: a.textContent.trim().slice(0, 18), pic: Boolean(i && i.checkVisibility() && i.complete && i.naturalWidth > 0 && getComputedStyle(i).borderRadius === '50%' && Math.round(i.getBoundingClientRect().width) >= 44), tall: r.height >= 48 }; }));
+    check(rows.length >= 6 && rows.every((x) => x.pic && x.tall), `menu on a phone (${url}): every point is a row with a round picture, 48px or taller`, JSON.stringify(rows.filter((x) => !x.pic || !x.tall).slice(0, 4)) + ' of ' + rows.length);
+    check(await phone.page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `menu on a phone (${url}): nothing sideways`);
+  }
   check(errors.length === 0, 'no script error, no failed request and no 404 on any of the eighteen pages', [...new Set(errors)].slice(0, 5).join('\n        '));
   await ctx.close(); await phone.ctx.close();
 } finally { await browser.close(); server.close(); await fs.rm(out, { recursive: true, force: true }); }
