@@ -4593,3 +4593,36 @@ Seven pages, in English and Welsh, at `/design/academy/courses/<unit>/` (e.g. `/
 
 ### REPORT — 29 Nov 2026 — PUSHED TO MAIN
 `main` fast-forwarded to `1c1034c`: every academy page is the new design on the live site.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"has been written in the 2 files I've sent over from the director Charlotte, that information is correct currently. What's on the website is not up to date with what has been worked on over the last 6 months. So if we can stick to what dates and prices have been supplied through the 2 documents, they are correct. Level 2 hairdressing, the time schedule may have changed slightly, so go with that. The salon's book buttons pointing to a booking site that doesn't exist yet. That's okay, because as I say, it's not live yet and we're not actively advertising yet, so it's not an issue to worry about. Take out the PLA because that no longer is viable. New wording, we can work with the students essentially to find and help them through any government funding currently available. As it is, I don't feel there is actually any 100% like PLA. So PLA must come off and rewording."
+
+### REPORT — 29 Nov 2026 — PLA OFF THE SITE; CPD PAGES AGREE WITH THE DATA; LEVEL 2 DAYS; NEW SHARE IMAGE
+**PLA removed everywhere, in both languages.** This replaces the ruling of 13 Sep (which allowed PLA to be explained); `CLAUDE.md` "Funding language" is rewritten to say so.
+- Guard first: `PLA_ALLOWED` in `scripts/check_claims.py` emptied — it then failed on `/funding/`, the retraining guide and their Welsh twins. After the edits: clean, and no built file mentions it.
+- `/funding/`: the "straight answer on the Personal Learning Account" block is now "Help finding funding": "Government funding for adult training changes, and what you can get depends on your circumstances. We will work with you to find any government funding currently available to you, and help you through the application. We cannot promise funding: the scheme decides, not us." The FAQ answer and its structured data carry the short form.
+- Retraining guide: the PLA section (heading and four paragraphs, including the Medr sector list) is removed; "What pays for it" opens with the same help paragraph. Meta description and structured data no longer mention it.
+- **Social-share image redrawn** (`site/assets/img/og-image.png`, by the new `scripts/make_og_image.mjs`): navy, "Train for the salon floor.", no funding claim. The old one said "free for eligible Welsh adults through the PLA".
+
+**CPD course pages now agree with `_data/cpd-2027.json`.**
+- "Enquire for pricing" is now the data file's price on Consultation (£415), Salon Business (£480), Hair Extensions (£595), Perming (£560).
+- Consultation: "5 Mondays" is now "5 days, one a week, on Mondays or Wednesdays" (it has a cohort on each). Salon Business: "6 Mondays" is now "6 Wednesdays" (both cohorts are Wednesdays).
+- "Enquire for dates and current pricing" is now "The dates and the price are at the top of this page".
+
+**Level 2 Hairdressing**: Format is now "A Sunday and a Monday together, every other week" (floor guide: academy days Sunday and Monday; Level 3 scheme: Level 2 is in on alternate Mondays).
+
+**Book buttons**: left as they are, on Mark's word.
+
+**On `feat/salon` only.** The push to `main` was refused by the session's permission check; pull request opened for Mark to merge.
+
+### NEEDS A HUMAN
+- **Merge the pull request to put this live** — until then the live site and its share image still mention PLA.
+- **The two documents contain no CPD dates and no course prices.** They are the Level 3 scheme of learning and the Level 2 salon floor guide. Every CPD date and price on the site comes from `_data/cpd-2027.json` (built from the September schemes). If the Director has a newer price or date list, it has not reached this repository.
+- **Level 2 Hairdressing still says six months.** The floor guide numbers the weeks to at least 29 (about seven months) but never states the length. Not changed without a stated figure.
+- Four CPD pages list fewer weeks of content than the course has days (Hair Extensions and Perming: "The six Mondays", four weeks listed; Consultation: five days, four listed). The content needs the Director.
+- The retraining guide lost its opening section; a read-through is worth it.
+
+### WELSH FOR REVIEW
+- "Help i ddod o hyd i gyllid" · "Mae cyllid y llywodraeth ar gyfer hyfforddiant oedolion yn newid, ac mae’r hyn y gallwch ei gael yn dibynnu ar eich amgylchiadau. Byddwn yn gweithio gyda chi i ddod o hyd i unrhyw gyllid llywodraeth sydd ar gael i chi ar hyn o bryd, ac yn eich helpu drwy’r cais. Ni allwn addo cyllid: y cynllun sy’n penderfynu, nid ni."
+- "Mae cynlluniau cyllid yn newid, felly byddwn yn gweithio gyda chi i ddod o hyd i unrhyw gyllid llywodraeth sydd ar gael i chi ar hyn o bryd, ac yn eich helpu i wneud cais."
+- "Beth sy’n talu amdano" · "… y sedd" · "5 diwrnod" · "5 diwrnod, un yr wythnos, ar ddydd Llun neu ddydd Mercher" · "Diwrnodau academi yn Llanelwy" · "Y pum diwrnod" · "6 dydd Mercher" · "chwe diwrnod hwn" · "Mae’r dyddiadau a’r pris ar frig y dudalen hon" · "Dydd Sul a dydd Llun gyda’i gilydd, bob yn ail wythnos, yn Llanelwy"

@@ -34,13 +34,12 @@ under `### NEEDS A HUMAN` rather than following the brief.
 - Quality assurance is **independent external IQA**. Never "run in-house".
 
 ## Funding language
-- The **Personal Learning Account (PLA) is not a promise the academy can make.** **PLA may be
-  explained honestly anywhere on the site. It may never be offered, implied or advertised as a
-  funding route for our courses — no CTAs, no eligibility prompts, no PLA in a meta description
-  or in structured data.** The linter's allowed-page list (`PLA_ALLOWED` in
-  `scripts/check_claims.py`) implements this; adding a page to that list requires a line in
-  `prompts/RELAY.md` saying which passage explains PLA and why it does not promise it.
-  (Ruling, COWORK VERIFICATION 11, 13 Sep 2026.)
+- **The Personal Learning Account (PLA) is OFF THE SITE. Mark's ruling, 29 November 2026: "PLA must
+  come off" — it is no longer viable.** No page, meta description, structured data or image may
+  mention it, in English or Welsh (`scripts/check_claims.py` fails on any mention; `PLA_ALLOWED` is
+  empty). What the site says instead: the academy works with learners to find any government
+  funding currently available to them and helps them through the application — and it never
+  promises funding. (This replaces the ruling of 13 Sep 2026, which allowed PLA to be explained.)
 - Permitted funding language: fully funded apprenticeship route (Welsh framework), ReAct+
   support up to £1,500, instalments (£500 + £500 × 8), self-funded £4,500.
 

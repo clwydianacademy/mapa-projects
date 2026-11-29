@@ -17,16 +17,11 @@ and say why in prompts/RELAY.md.
 """
 import os, re, sys
 
-# Pages where PLA may honestly be discussed. Everywhere else it is a banned promise.
-# (The funders page was on this list until it was retired and redirected, 17 Nov 2026.)
-# Pages where PLA is EXPLAINED, never offered (CLAUDE.md "Funding language"). Each entry needs a
-# reason here and a line in prompts/RELAY.md.
-PLA_ALLOWED = (
-    "/funding/", "/cy/ffioedd-a-chyllid/",      # the honest explanation: PLA does not cover hairdressing
-    # the retraining guide: states that PLA does not cover hairdressing, with the six Medr priority
-    # sectors named; makes no offer (Brief 11 / VERIFICATION 11 ruling, 13 Sep 2026)
-    "/guides/retraining-as-a-hairdresser-in-wales/", "/cy/canllawiau/ailhyfforddi-fel-triniwr-gwallt-yng-nghymru/",
-)
+# PLA IS OFF THE SITE. Mark's ruling of 29 Nov 2026: "PLA must come off" — it is no longer viable, and
+# the site says instead that the academy helps learners find any government funding currently
+# available. No page may mention it, by either name, in either language. (Until that ruling two
+# pages were allowed to explain it: /funding/ and the retraining guide.)
+PLA_ALLOWED = ()
 
 # (regex, why it fails)
 BANNED = [
@@ -137,7 +132,7 @@ def check(root):
                 # CDP = Cyfrif Dysgu Personol, the Welsh form of PLA
                 for m in re.finditer(r"Personal\s+Learning\s+Account|\bPLA\b|Cyfrif\s+Dysgu\s+Personol|\bCDP\b", raw):
                     findings.append((url, "PLA", m.group(0),
-                                     "PLA may only appear on the funding and funders pages"))
+                                     "PLA is off the site (Mark, 29 Nov 2026)"))
 
             segs = list(segments(raw))
             for code, (level, weeks) in UNITS.items():
