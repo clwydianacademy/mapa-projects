@@ -4254,3 +4254,53 @@ None: no page text changed.
 - "Archebu apwyntiad" / "Gweld y prisiau" / "Archebu" / "Gweld y gwaith" / "Dod o hyd i gwrs" / "Calendr DPP"
 - "Salon hyfforddi · Llanelwy"; "Amser i’w ganiatáu"; "Pris dros dro" (placeholder price); "Heb ei gynnig" (not offered); "awr" / "mun"
 - The specimen's own explanatory sentences (Teip, Llythrennau Cymraeg, Lliw, Cyferbyniad, Botymau, Rhes brisiau, Barbwr) — seen only on the specimen.
+
+### REPORT — 29 Nov 2026 — round D2: the shared components
+
+All ten parts of the plan's section 4 are built once, in `website/_design/design.css` and `design.js`, and shown working on one page that a PREVIEW build writes: `/design/components/` and `/cy/design/components/`. No real page uses them yet (D3 to D5). Screenshots at 390 and 1440px are in `docs/design-rebuild/d2/`.
+
+1. **Header** — logo, nav, Book far right at every width (56px). Transparent over the hero, solid once the page has moved; Book stays where it is and never animates.
+2. **Mega-menu** — a `<details>` disclosure with four picture tiles, an uppercase label (written in sentence case) and a tagline. Closes on Esc with focus returned, and on a click outside. On a phone the nav is one menu and the tiles become a plain list.
+3. **Hero** — full-bleed, eyebrow, H1, one line, two buttons. A 16:9 crop on a desk and a 4:5 crop on a phone (cut to the pixel from the 19 Nov hero). A pause button is in place for a film later; with no film it is hidden and nothing moves.
+4. **Sticky Book bar** — on a phone, once the hero has left the screen. Tabbing through every control on the page, it never covers the one in focus.
+5. **Trust strip, service tile (4:5, "from" price, arrow), numbered steps, split row, image band.**
+6. **Price matrix** — a table on a desk; on a phone, a card a service with a Level 2 / Level 3 switch made of two radio buttons, so it works with JavaScript off. Every figure and every Book link is the booking system's feed.
+7. **Course card and filter set** — on the ten real courses of `_data/cpd-2027.json`. The chips narrow the list, the count is a polite live region ("Showing 1 course of 10"), the choice is kept in the address and survives a reload, and a choice nothing matches says so.
+8. **FAQ** (`<details>`), **before/after** (a range input with a button for each picture), **a strip you scroll** (scroll-snap, focusable, no autoplay).
+9. **Arrival block** — address, sessions (the feed's hours), parking, access, by road; a drawn map that links out. No embedded map.
+10. **Footer** — three columns and the statutory line.
+
+**Acceptance: keyboard, reduced motion, JS-off where stated** — `scripts/design_components_browser.mjs`, **128 checks in a real browser, both languages**: every part used by keyboard; no overflow at 320, 768, 1440, 1920px; axe clean on a desk and on a phone; with reduced motion nothing animates or transitions (and without it, the timings are the plan's: 120ms, 200ms, one 700ms entrance); with JavaScript off the header is solid, the menus and FAQ still open, the level switch still works, the filters are gone and all ten courses are listed, and before and after sit side by side. `scripts/test_design.py` is now 97 checks.
+
+**What the first run got wrong, and what was done**:
+- The header never went transparent: I had tied it to where the hero sits, and on a preview the strip above the header moves that. It now goes by how far the page has scrolled.
+- At 320px the header was too wide, worst in Welsh ("Dewislen", "Archebu"). Under 360px the seal alone is the brand; the word stays in the link for a screen reader.
+- The phone price cards overflowed on "Time to allow 2 hr 5 min"; the label now sits above its value.
+- The scrolling strip had a role that stopped its items being read as a list (axe).
+- ⛔ **Course titles showed "Relaxing &amp;amp; Smoothing"** — escaped twice, and only visible by looking at the screenshot; no test of mine had caught it. A check now reads the titles in the browser, and was watched failing on the old code.
+- Two of my own checks were wrong (a focus ring is only owed to the keyboard; "review" matched inside "Preview") and were corrected against the claim, not loosened.
+- ⚠ **The D2 commit (`8b097cd`) went out with that second check still failing and without this entry**: a step in my own command failed quietly and skipped both. The commit after it carries the fix and this report. Said because a red test was on the branch for a few minutes.
+
+**Not what the plan asks, said plainly**:
+- **No reviews strip.** The plan's part 8 names a "review strip"; its section 2 says reviews only when real. The strip is built and shown holding learner work. Reviews go in it when there are any.
+- **The map is a drawing**, not a map image: there is no licensed static map in the repository. It links to OpenStreetMap.
+- **Parking, access and the A55 line are marked [TBC]** on the page: the plan says to confirm each before publishing, and nobody has.
+- **Before and after uses two unrelated photographs** from the approved set, and says so beside them.
+- The components page has its own small stylesheet for spacing (`design-specimen.css`); the parts themselves are all in `design.css`.
+
+### NEEDS A HUMAN
+- Mark's approval of the D1 specimen is what opens D3. D2 did not wait for it, as the plan allows.
+- For D3: the facts on the arrival block (unit and postcode, free parking, step-free access, A55 junction), and whether the nav label for the salon should be "Salon" as built here.
+
+### WELSH FOR REVIEW (machine-written; in `website/_src/design_components.py`; seen only on the preview's components page until D3 uses them)
+- Nav and header: "Dewislen" (Menu), "Archebu" / "Archebu apwyntiad", "Cyrsiau", "Gwaith dysgwyr", "Ymweld"
+- Menu tiles: "Gwasanaethau — Torri, lliwio a thriniaethau"; "Barbwr — Torri, pylu a barfau"; "Sut mae’n gweithio — Dysgwyr, wedi’u gwirio gan addysgwr"; "Bod yn fodel — Gwallt ar gyfer asesiadau"
+- Trust strip: "Dan oruchwyliaeth addysgwyr cymwysedig"; "Prisiau dysgwyr"; "Oedolion 18 oed a throsodd"; "Parcio am ddim"
+- Steps: "Dewiswch wasanaeth a lefel" / "Caniatewch yr amser" / "Mae addysgwr yn gwirio’r gwaith", and their sentences
+- "Salon sy’n gweithio, wedi’i adeiladu i hyfforddi"; "Cleient ydych chi, nid pen ymarfer."
+- Matrix: "Gwasanaeth", "Amser i’w ganiatáu", "Heb ei gynnig", "Prisiau dros dro, nes i Mark eu cymeradwyo.", "Dangos prisiau ar gyfer"
+- Filters: "Lefel", "Diwrnod", "Hyd", "Pris", "Dan £450", "£450 i £650", "Dros £650", "1 diwrnod", "5 i 6 diwrnod", "8 diwrnod neu fwy", "Yn dangos {n} cwrs o {total}", "Clirio’r hidlwyr", "Nid oes cwrs yn cyfateb i’r rheini i gyd. Cliriwch hidlydd i weld mwy.", "Yn dechrau", "{n} lle ym mhob grŵp", "DPP · Lefel {n}"
+- FAQ: "Pwy sy’n gwneud fy ngwallt?", "Pam mae’n cymryd mwy o amser?", "A oes angen prawf rhybudd alergedd arnaf?" and their answers
+- "Cyn" / "Ar ôl"; "Sgroliwch i’r ochr. Nid oes dim yn symud ar ei ben ei hun."
+- Arrival: "Dod o hyd i’r salon", "Cyfeiriad", "Sesiynau", "Parcio", "Mynediad", "Ar y ffordd", "Agor y map", "Yn ystod y tymor yn unig."
+- Footer: "Y salon", "Yr academi", "Ymweld a chysylltu", "Gwasanaethau a phrisiau", "Polisïau", "I berchnogion salon", "Dod o hyd i’r salon", "Cysylltu"

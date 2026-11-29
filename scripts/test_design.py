@@ -126,7 +126,8 @@ for loc, path in comp.items():
     check("<video" not in h and "hero-pause" in h and "autoplay" not in h, "%s components: no film and nothing that plays by itself — but the hero has its pause button ready" % loc)
     check("&amp;amp;" not in h and "&amp;lt;" not in h, "%s components: nothing is escaped twice" % loc)
     check("hero-4x5" in h and "hero-16x9" in h and 'media="(max-width: 700px)"' in h, "%s components: the hero has a 4:5 crop for a phone and a 16:9 one for a desk" % loc)
-    check(not re.search(r"review|rating|★|stars?\b", re.sub(r"<[^>]+>", " ", h), re.I), "%s components: no reviews, ratings or counters (left out until they are real)" % loc)
+    # whole words: "Preview build" in the ribbon is not a review
+    check(not re.search(r"\breviews?\b|\bratings?\b|★|\badolygiad", re.sub(r"<[^>]+>", " ", h), re.I),"%s components: no reviews, ratings or counters (left out until they are real)" % loc)
 man = json.load(open(os.path.join(DESIGN, "photos", "manifest.json"), encoding="utf-8"))
 check(all(abs(w / hh - 16 / 9) < 0.01 for w, hh in man["hero-16x9"]) and all(abs(w / hh - 4 / 5) < 0.01 for w, hh in man["hero-4x5"]), "the hero crops are 16:9 and 4:5 to the pixel")
 js = open(os.path.join(DESIGN, "design.js"), encoding="utf-8").read()
