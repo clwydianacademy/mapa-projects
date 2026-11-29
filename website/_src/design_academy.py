@@ -201,7 +201,7 @@ STRIP = ("salon-cut-01", "salon-colour-02", "salon-waves-01", "salon-gents-01", 
 
 def photo_strip(loc, skip, seed):
     """Three photographs across the page, none of them the one already at its top. `seed` moves the choice from page to page."""
-    pool = [x for x in STRIP if x != skip]; start = seed % len(pool); pick = [pool[(start + i * 2) % len(pool)] for i in range(3)]
+    pool = [x for x in STRIP if x not in (skip if isinstance(skip, (list, tuple, set)) else [skip])]; start = seed % len(pool); pick = [pool[(start + i * 2) % len(pool)] for i in range(3)]
     return '<div class="photo-strip">%s<p class="illus-line">%s</p></div>' % ("".join(showcase.picture(x, loc, "(max-width: 700px) 50vw, 33vw") for x in pick), e(T[loc]["illus_all"]))
 
 
@@ -321,9 +321,23 @@ def restyle_body(old, page, loc, legal):
     stem = photo_for(page["en"]["path"])
     if stem and '<section class="page-hero">' in main:
         main = main.replace('<section class="page-hero">', '<section class="page-hero page-hero--photo">' + media(stem, loc), 1)
+    used = [stem]
+    if stem:
+        # THE FIRST TWO-COLUMN BLOCK, opened out like the salon's home page: what the course gives you beside a
+        # photograph, then the facts on their own white band in two columns. The words are the page's own.
+        m = re.search(r'<section class="section section--tight" style="padding-top:0">\s*<div class="wrap split" style="align-items:start">\s*(<div class="reveal">.*?)\n    (<div class="reveal" style="--d:\.12s">.*?)\n  </div>\s*</section>', main, re.S)
+        if m:
+            pool = [x for x in STRIP if x != stem]; second = pool[(sum(map(ord, page["en"]["path"])) + 4) % len(pool)]; used.append(second)
+            main = (main[:m.start()] + '<section class="section"><div class="wrap"><div class="split">%s%s</div></div></section>' % (m.group(2), showcase.picture(second, loc, "(max-width: 800px) 100vw, 50vw"))
+                    + '<section class="section section--white glance-wide"><div class="wrap">%s</div></section>' % m.group(1) + main[m.end():])
+    if unit:
+        data = cpd.load(); c0 = sorted([c for c in data["cohorts"] if c["unit"] == unit], key=lambda c: c["dates"][0])[0]
+        facts = [("check", (t["level_award"] if c0.get("award") else t["level_n"]).replace("{n}", str(c0["level"]))), ("clock", t["days"](c0["days"])), ("tag", "£%s" % c0["price"]), ("person", t["trust"][0].replace("{seats}", str(data["seats_per_cohort"])))]
+        cut = main.index("</section>") + len("</section>")
+        main = main[:cut] + '<div class="wrap"><ul class="trust">%s</ul></div>' % "".join("<li>%s<span>%s</span></li>" % (salon_design.icon(i), e(x)) for i, x in facts) + main[cut:]
     if stem and "cta-banner" in main:
         cut = main.rindex("<section", 0, main.index("cta-banner"))
-        main = main[:cut] + photo_strip(loc, stem, sum(map(ord, page["en"]["path"]))) + main[cut:]
+        main = main[:cut] + photo_strip(loc, used, sum(map(ord, page["en"]["path"]))) + main[cut:]
     key = next((k for prefix, k in SECTION if page["en"]["path"].startswith(prefix)), None)
     ribbon = re.search(r'<aside class="sc-preview".*?</aside>', old, re.S)
     return (head + "</head>\n" + '<body class="ds ds--academy academy-page">\n<a class="skip" href="#main">%s</a>\n%s\n%s\n<main id="main" class="legacy">\n%s\n</main>\n%s\n</body>\n</html>\n'

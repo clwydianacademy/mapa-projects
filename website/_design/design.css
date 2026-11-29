@@ -761,3 +761,12 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .legacy .steps { counter-reset: step; gap: 2rem; }
 .ds .legacy .step { counter-increment: step; padding: 1.25rem 0 0; background: none; border: 0; border-top: 1px solid currentColor; border-radius: 0; }
 .ds .legacy .step::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-display); font-weight: 900; font-stretch: 70%; font-size: 4rem; line-height: 1; margin-bottom: 0.75rem; }
+/* ---- the inner pages opened out (29 Nov 2026): a photograph beside the first block, the facts on their own band ---- */
+.ds .legacy .split { align-items: center; }
+.ds .legacy .glance-wide .meta-panel dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 6rem); }
+.ds .legacy .glance-wide .meta-row:last-child, .ds .legacy .glance-wide .meta-row:nth-last-child(2) { border-bottom: 1px solid var(--ink); }
+@media (max-width: 800px) { .ds .legacy .glance-wide .meta-panel dl { grid-template-columns: 1fr; } .ds .legacy .glance-wide .meta-row:nth-last-child(2) { border-bottom: 0; } }
+.ds .legacy .course-dates-section + .section, .ds .legacy .trust + .section { padding-top: var(--section) !important; }
+/* the closing banner runs the full width, like the salon's closing band */
+.ds .legacy section:has(> .cta-banner) { background: var(--navy); color: var(--white); padding-block: var(--section); }
+.ds .legacy section:has(> .cta-banner) > .cta-banner { padding-block: 0; border-radius: 0; background: none; }

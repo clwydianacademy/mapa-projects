@@ -4709,3 +4709,20 @@ A new enquiry type, "Being a model in the training salon", in the contact form (
 - "Grwpiau o hyd at 10" · "Dysgu mewn salon sy’n gweithio" · "Cyrsiau dydd a min nos" · "Parcio am ddim"
 - "Sut mae’n gweithio" · "Dewiswch gwrs" · "Mae pob cwrs wedi’i restru gyda’i ddyddiadau, ei hyd a’i bris." · "Cofrestrwch eich diddordeb" · "Dywedwch wrthym pa gwrs a pha ddyddiad. Mae’n cymryd dau funud." · "Rydym yn ateb o fewn dau ddiwrnod gwaith" · "Mae person yn ateb, drwy e-bost, ac yn cadarnhau a yw’r lle’n rhydd."
 - "Y salon hyfforddi" · "Yn barod pan fyddwch chi" · "Dewiswch gwrs a chofrestrwch eich diddordeb." · "Mae’r ffotograffau ar y dudalen hon at ddibenion darlunio. Nid gwaith dysgwyr yr academi ydynt."
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"push.. usage resets at 3.10, set a timer to continue at 3.15 if the usage stops play with your checks and take the full 20 minutes to make perfect"
+
+### REPORT — 29 Nov 2026 — PUSHED TO MAIN; TIMER SET
+`main` fast-forwarded to `f0db4e5`: the heroes, the dark heather and richer gold, and the academy home in the salon home's layout are live. `academy_browser.mjs` had finished at 924 of 924 before the push. A one-off reminder is set for 15:15 to carry on with the inner pages if the session was cut short.
+
+### REPORT — 29 Nov 2026 — THE INNER ACADEMY PAGES OPENED OUT
+Every academy page that keeps its own words (courses, apprenticeships, for salon owners, funding, about, guides) now, in `restyle_body()`:
+- its first two-column block is opened out: the second column beside a photograph, then the facts ("Course at a glance" and its like) on their own white band in two columns;
+- a CPD course page has a strip of four facts under its hero, from `_data/cpd-2027.json`: level, days, price, group size;
+- the closing banner runs the full width, like the salon's closing band;
+- the strip of three photographs never repeats a photograph already on the page.
+No copy changed. Fast guards clean (`test_design` 97, `test_showcase` 17, `test_salon_pages` 15, claims, links, locale, forms); the full `academy_browser.mjs` run (about 20 minutes) was started after this commit and its result is reported in the next entry. On `feat/salon` only.
+
+### WELSH FOR REVIEW
+None new.
