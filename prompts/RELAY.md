@@ -4747,3 +4747,6 @@ None new.
 
 ### WELSH FOR REVIEW
 - "Hysbysiadau drafft, gyda geiriau gwyn" (specimen page only).
+
+### REPORT — 29 Nov 2026 — THE FULL BROWSER RUNS ON THE FULL-WIDTH HEROES
+`academy_browser.mjs` 924 of 924; `salon_browser.mjs` 316 of 316. The two specimen runs failed six checks that pinned the old hero heading (110px or more on a desk, 48px on a phone): the phone size was a real slip (44px) and is put back to 3rem; the desk figure is restated to 64px or more, because the heading is now sized for its panel. After that: `design_browser.mjs` 64 of 64, `design_components_browser.mjs` 128 of 128, `test_design.py` 98. On `feat/salon` only.
