@@ -4937,3 +4937,8 @@ None new.
 - Both are restated to what the menu now is, and pass: test_salon_pages 15/15 (read this time: `# pass 15`, `# fail 0`), design_components_browser 128/128.
 - From today's heading change, restated in the same commit: the components check that expected a 48px hero heading on a phone (now 30px); the showcase check that the deployed fonts are "exactly two" (now four); and that script's "click outside the menu" at (700, 700), which now lands on the centred hero button and followed its link — moved to the page's edge.
 - **The whole set, each result read:** test_design 102/102 · test_showcase 17/17 · test_salon_pages 15/15 · test_enquiry 23/23 · design_browser 64/64 · design_components_browser 128/128 · salon_browser 320/320 · academy_browser 935/935 · check_claims, check_links, check_locale, check_forms, check_dates clean.
+
+### REPORT — 29 Nov 2026 — PUSHED TO MAIN ON MARK'S WORD ("Push")
+
+- `main` fast-forwarded to `feat/salon`: headings in light wide capitals, the hero's words and section titles centred, Archivo's lighter weights (so the menu and buttons are now truly light), and the tests restated to the picture menu.
+- Every suite was read green before the push (the list is in the correction above).
