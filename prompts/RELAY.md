@@ -4408,3 +4408,19 @@ None new: the learner-work pages' words did not change.
 ### WELSH FOR REVIEW
 - "Mae parcio am ddim wrth y salon." (There is free parking at the salon.)
 - "Parcio am ddim" (Free parking) — home trust strip
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"the reasoning is not useful, just push you have my say so (mark) the office is currently our home, the actual site we dont have the keys for yet, thus we need to build the site ready for when we open. when i get the keys i will update companies house.. there is no legal issues with how this is working as it is"
+
+### REPORT — 29 Nov 2026 — PUSHED TO MAIN on Mark's say-so
+`feat/salon` is merged into `main` as a fast-forward (no merge commit; `main` had not moved since 17 Nov). Before pushing: the production build left the deployed folder unchanged, and `check_claims`, `check_links`, `check_forms`, `check_locale` and `test_salon_pages.js` (15) were clean on it.
+
+**What this puts on the live site**
+- **Deep heather `#3C2848`** in place of the old heather, on every page, the seal, the icons and the social image. That is the only thing a visitor sees change.
+- The nightly price-sync job is now on the default branch. It will find no booking site and do nothing each night until there is one.
+
+**What it does NOT put live — the salon switch is still off**
+- No salon page, no learner-work page, no new home page. They are built and tested and sit behind `"public": false` in `_data/salon/policy.json` and `_data/showcase.json`, exactly as before. "Push" was read as "merge the branch", not as "switch the salon on": the standing rule is that only Mark turns a switch on, and switching it on also puts a Book button on every salon page that leads to a booking site which does not exist yet.
+- The booking system is not deployed.
+
+**Recorded from Mark's message**: the registered office is currently his home address; the salon premises are not yet in hand (no keys), and Companies House will be updated when they are; he is satisfied there is no legal issue with the site as it stands. The footer therefore stays as the ruling of 11 Sep 2026 left it. The unit and postcode stay `TODO_PM` until the premises are taken.
