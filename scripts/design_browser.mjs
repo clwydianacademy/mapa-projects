@@ -70,8 +70,8 @@ try {
     check(heights.length >= 6 && Math.min(...heights) >= 56, `${name}: all ${heights.length} buttons are at least 56px high (smallest ${Math.min(...heights)}px)`);
     // ---- no overflow, four widths; images sized ----
     for (const w of [320, 768, 1440, 1920]) {
-      await page.setViewportSize({ width: w, height: 900 }); await page.waitForTimeout(120);
-      const o = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - window.innerWidth, wide: [...document.querySelectorAll('main *')].filter((n) => n.getBoundingClientRect().right > window.innerWidth + 1 && !n.closest('.scroll')).slice(0, 3).map((n) => `${n.tagName}.${n.className}`), small: [...document.querySelectorAll('.btn')].filter((b) => b.getBoundingClientRect().height < 56).length, hero: Math.round(document.querySelector('.hero').getBoundingClientRect().width) }));
+      await page.setViewportSize({ width: w, height: 900 }); await page.waitForTimeout(400);
+      const o = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - window.innerWidth, wide: [...document.querySelectorAll('main *')].filter((n) => n.getBoundingClientRect().right > window.innerWidth + 1 && !n.closest('.scroll')).slice(0, 3).map((n) => `${n.tagName}.${n.className}`), small: [...document.querySelectorAll('.btn')].filter((b) => b.offsetParent && b.getBoundingClientRect().height < 56).length, hero: Math.round(document.querySelector('.hero').getBoundingClientRect().width) }));
       check(o.over <= 0 && o.wide.length === 0 && o.small === 0, `${name}: no overflow at ${w}px, and no button under 56px`, JSON.stringify(o));
       if (w <= 1920) check(o.hero >= Math.min(w, 1920) - 1, `${name}: the hero is full-bleed at ${w}px (${o.hero}px)`);
       if (shots && [390, 320, 1440].includes(w)) await page.screenshot({ path: `${shots}/${name}-${w}.jpg`, type: 'jpeg', quality: 70, fullPage: true });

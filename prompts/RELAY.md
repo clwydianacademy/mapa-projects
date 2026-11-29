@@ -4766,3 +4766,6 @@ None new.
 
 ### WELSH FOR REVIEW
 None new.
+
+### REPORT — 29 Nov 2026 — THE FULL BROWSER RUNS ON THE SALON HEROES AND THE DARKER ACCENT
+`academy_browser.mjs` 924 of 924; `design_components_browser.mjs` 128 of 128. Two checks needed restating, neither a fault on a page: `salon_browser.mjs` read the barbering page's old `.page-top` (it now reads the hero's panel: ink ground, white type, gold hairline) — 316 of 316; `design_browser.mjs` counted hidden buttons as "under 56px" and measured 120ms after a resize, which failed on one language or the other from run to run — it now counts visible buttons and waits 400ms — 64 of 64. On `feat/salon` only.
