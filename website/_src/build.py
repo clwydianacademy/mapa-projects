@@ -443,6 +443,7 @@ def build():
         design.copy_photos(OUT)
         if not SHOWCASE_ON:
             showcase.copy_photos(OUT)                      # the approved photographs live with the showcase; ONLY they are taken
+    design_academy.WORK_ON = SHOWCASE_ON
     for page in pages:
         for loc in LOCALES:
             if not page.get(loc):
@@ -531,6 +532,10 @@ def build():
                 # one every live page carries, or the full statutory line when the showcase is on.
                 legal = ('<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=PREVIEW) + "</span>") if SHOWCASE_ON else CHROME[loc]["legal"][page.get("legal") or "plain"]
                 html = design_academy.restyle(html, page["key"], loc, legal)
+            elif not is_showcase(page) and page.get("generated") != "showcase-portfolio":
+                # …and every other academy page keeps its own words inside the new header and footer.
+                legal = ('<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=PREVIEW) + "</span>") if SHOWCASE_ON else CHROME[loc]["legal"][page.get("legal") or "plain"]
+                html = design_academy.restyle_body(html, page, loc, legal)
             elif SHOWCASE_ON and (is_showcase(page) or page.get("generated") == "showcase-portfolio"):
                 # …and so do the learner-work gallery and its portfolios: their own body, the new chrome.
                 html = salon_design.restyle_work(html, loc, SITE, PREVIEW, '<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=PREVIEW) + "</span>",
@@ -554,9 +559,6 @@ def build():
                   + (" &middot; " + VERCEL_REF if VERCEL_REF else "") + "</aside>")
         design.build(OUT, write, showcase.manifest(), {loc: showcase.photos()["showcase-hero"]["alt"][loc] for loc in LOCALES},
                      ribbon, {loc: showcase.legal_line(loc, SITE, tbc=True) for loc in LOCALES})
-        # THE ACADEMY IN THE NEW DESIGN, a first slice for approval (round D5): preview only, at
-        # /design/academy/. No live academy page is replaced.
-        design_academy.build(OUT, write, ribbon, {loc: '<span class="sc-legal">' + showcase.legal_line(loc, SITE, tbc=True) + "</span>" for loc in LOCALES})
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']

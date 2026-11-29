@@ -44,7 +44,7 @@ check(ratio("gold", "paper") < 3 and ratio("gold", "white") < 3, "gold on a ligh
 # TEXT colour only: `color:` at the start of a declaration, not border-color or outline-color.
 # The dark surfaces are the ones the stylesheet paints ink, navy or heather.
 gold_text = [r for r in re.findall(r"[^{}]*\{[^{}]*\}", plain) if re.search(r"(?:\{|;)\s*color:\s*var\(--gold\)", r)]
-DARK = r"on-dark|on-navy|on-heather|\.hero|\.site-footer|\.image-band|\.btn--gold:hover"
+DARK = r"on-dark|on-navy|on-heather|\.hero|\.page-hero|\.site-footer|\.image-band|\.btn--gold:hover"
 check(gold_text and all(all(re.search(DARK, sel) for sel in rule.split("{")[0].split(",")) for rule in gold_text), "every rule that sets gold TEXT is for a dark surface (%d rules)" % len(gold_text), [r.split("{")[0].strip() for r in gold_text])
 
 # 3. type: two families, the scale as the plan gives it

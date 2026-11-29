@@ -196,13 +196,13 @@ def t_vercel():
             assert "Bod Hyfryd" not in h
     assert n >= 60
     assert "<loc>" not in open(os.path.join(copy, "site", "sitemap.xml")).read(), "a preview deployment has a sitemap with pages in it"
-    # read from a page that still wears the old chrome: since 29 Nov 2026 the home page, the courses page
-    # and the CPD calendar wear the design system and carry its own nav (scripts/academy_browser.mjs)
+    # RESTATED 29 Nov 2026: every academy page now wears the design system's header. Its nav, with the showcase
+    # on, is still seven items and still carries the salon and the learner work.
     home = open(os.path.join(copy, "site", "about", "index.html"), encoding="utf-8").read()
-    nav = re.findall(r'<a href="([^"]+)"(?: aria-current="page")?>', home[home.index('<nav class="site-nav"'):home.index("</nav>")])
-    assert nav == ["/courses/", "/apprenticeships/", "/funding/", "/salon/", "/work/", "/about/", "/contact/"], f"the trimmed nav is not the seven proposed: {nav}"
-    foot = home[home.index('<footer class="site-footer">'):]
-    assert 'href="/for-salons/"' in foot and 'href="/guides/"' in foot, "a page trimmed from the header is not in the footer"
+    nav = re.findall(r'<a class="nav-link" href="([^"]+)"', home[home.index('<nav class="site-nav"'):home.index("</nav>")])
+    assert nav == ["/courses/", "/courses/cpd-calendar/", "/apprenticeships/", "/for-salons/", "/salon/", "/work/", "/contact/"], f"the trimmed nav is not the seven proposed: {nav}"
+    foot = home[home.index('<footer class="site-footer'):]
+    assert 'href="/funding/"' in foot and 'href="/about/"' in foot and 'href="/guides/"' in foot, "a page that is not in the header is not in the footer"
     # [TBC] is for previews ONLY: a public line never carries it, and a public build still refuses.
     assert "TBC" not in showcase.legal_line("en", SITE) and "TBC" not in showcase.legal_line("cy", SITE)
 

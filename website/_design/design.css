@@ -593,3 +593,116 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .course-dates tbody th { font-family: var(--font-text); font-size: 1.0625rem; }
 .ds figure.illus { margin: 0; }
 .ds figure.illus figcaption { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--grey-700); }
+
+/* ---- .legacy: the academy pages that keep their own words (round D5). The old markup, dressed in the system. ---- */
+.ds--academy .site-nav [aria-current="true"] { box-shadow: inset 0 -3px 0 var(--gold); }
+.ds .legacy .page-hero { position: relative; background: var(--navy); color: var(--white); padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.5rem, 6vw, 4rem); }
+.ds .legacy .hero-ridge, .ds .legacy .watermark { display: none; }
+.ds .legacy .page-hero h1 { color: var(--white); font-size: clamp(2.125rem, 3.2vw + 1rem, 3.75rem); line-height: 1; max-width: 22ch; }
+.ds .legacy .page-hero .eyebrow { color: var(--gold); }
+.ds .legacy .page-hero .lede { max-width: 60ch; margin-top: 1.25rem; }
+.ds .legacy .page-hero a:not(.btn) { color: var(--white); }
+.ds .legacy .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; list-style: none; margin: 0 0 1.5rem; padding: 0; font-size: 1rem; }
+.ds .legacy .crumbs li + li::before { content: "/"; margin-right: 0.5rem; opacity: 0.7; }
+.ds .legacy .crumbs a { display: inline-block; padding-block: 0.6rem; }
+.ds .legacy .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.ds .legacy .section--tight { padding-block: calc(var(--section) * 0.6); }
+.ds .legacy h2 { font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem) !important; }
+.ds .legacy h3 { font-size: 1.375rem; }
+.ds .legacy p, .ds .legacy li, .ds .legacy dd { max-width: 68ch; }
+.ds .legacy .lede { max-width: 60ch; }
+.ds .legacy .section-head { margin-bottom: 2rem; }
+.ds .legacy .section-head .eyebrow { color: var(--heather); margin-bottom: 0.5rem; }
+.ds .legacy .section .eyebrow { color: var(--heather); }
+.ds .legacy .on-navy .eyebrow, .ds .legacy .on-dark .eyebrow { color: var(--gold); }
+.ds .legacy .mt-1 { margin-top: 1rem; } .ds .legacy .mt-2 { margin-top: 2rem; } .ds .legacy .mt-3 { margin-top: 3rem; }
+.ds .legacy .center { text-align: center; } .ds .legacy .center > * { margin-inline: auto; }
+.ds .legacy .measure { max-width: 68ch; }
+.ds .legacy .arr { display: none; }
+.ds .legacy .split { align-items: start; }
+.ds .legacy .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; }
+.ds .legacy .btn-primary { background: var(--heather); border-color: var(--heather); color: var(--white); }
+.ds .legacy .btn-outline { background: transparent; border-color: var(--heather); color: var(--heather); }
+.ds .legacy .btn-outline:hover { background: var(--heather); color: var(--white); }
+.ds .legacy .page-hero .btn, .ds .legacy .on-navy .btn, .ds .legacy .on-dark .btn { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.ds .legacy .page-hero .btn:hover, .ds .legacy .on-navy .btn:hover, .ds .legacy .on-dark .btn:hover { background: transparent; color: var(--gold); }
+.ds .legacy .page-hero .btn-ghost-light, .ds .legacy .on-navy .btn-ghost-light, .ds .legacy .on-dark .btn-ghost-light, .ds .legacy .page-hero .btn-outline { background: transparent; border-color: var(--white); color: var(--white); }
+.ds .legacy .page-hero .btn-ghost-light:hover, .ds .legacy .on-navy .btn-ghost-light:hover, .ds .legacy .on-dark .btn-ghost-light:hover, .ds .legacy .page-hero .btn-outline:hover { background: var(--white); color: var(--navy); }
+.ds .legacy .btn-sm { min-height: 48px; padding: 0 1rem; font-size: 0.875rem; }
+.ds .legacy .meta-panel dl { margin: 0; }
+.ds .legacy .meta-row { display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr; gap: 0.25rem 1rem; padding: 0.9rem 0; border-top: 1px solid var(--ink); }
+.ds .legacy .meta-row:last-child { border-bottom: 1px solid var(--ink); }
+.ds .legacy .meta-row dt { font-weight: 700; }
+.ds .legacy .meta-row dd { margin: 0; }
+.ds .legacy .meta-row small, .ds .legacy dd small { display: block; font-size: 1rem; color: var(--grey-700); }
+@media (max-width: 520px) { .ds .legacy .meta-row { grid-template-columns: 1fr; } }
+.ds .legacy .feature-list { list-style: none; margin-left: 0; padding: 0; }
+.ds .legacy .feature-list li { padding: 0.9rem 0; border-top: 1px solid var(--ink); }
+.ds .legacy .feature-list li:last-child { border-bottom: 1px solid var(--ink); }
+.ds .legacy .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem; counter-reset: step; }
+.ds .legacy .step { padding: 1.5rem; background: var(--white); border: 1px solid var(--ink); border-radius: var(--radius-card); }
+.ds .legacy .step h3 { margin-bottom: 0.5rem; }
+.ds .legacy .step p { margin: 0; }
+.ds .legacy .card { height: auto; }
+.ds .legacy .card h3 a::after { content: none; }
+.ds .legacy .card h3 a { text-decoration: underline; }
+.ds .legacy .card:hover { transform: none; box-shadow: none; }
+.ds .legacy .card-kicker { align-self: flex-start; padding: 0.2rem 0.6rem; background: var(--heather-tint); font-size: 0.9375rem; font-weight: 700; margin: 0; }
+.ds .legacy .card-cta { margin-top: auto; font-weight: 700; display: inline-flex; align-items: center; min-height: 48px; }
+.ds .legacy .card-icon { display: none; }
+.ds .legacy .cta-banner { position: relative; padding: clamp(2rem, 6vw, 4rem); border-radius: var(--radius-card); }
+.ds .legacy .cta-banner h2 { color: var(--white); max-width: 26ch; }
+.ds .legacy .cta-banner .lede { margin-top: 1rem; }
+.ds .legacy .faq-body { padding: 0 0 1.5rem; max-width: 68ch; }
+.ds .legacy .faq summary { font-size: 1.1875rem; }
+.ds .legacy .pull-quote { padding: 1.5rem 0 1.5rem 1.5rem; border-left: 4px solid var(--heather); }
+.ds .legacy .pull-quote p { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.25; margin: 0 0 0.5rem; }
+.ds .legacy .pull-quote cite { font-style: normal; color: var(--grey-700); }
+.ds .legacy .trust-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ds .legacy span.chip { display: inline-flex; align-items: center; padding: 0.3rem 0.75rem; background: var(--heather-tint); color: var(--ink); font-size: 0.9375rem; font-weight: 700; }
+.ds .legacy .price-flag { padding: 1.25rem 1.5rem; background: var(--white); border: 1px solid var(--ink); border-radius: var(--radius-card); }
+.ds .legacy .price-flag b { display: block; font-size: 2rem; font-variant-numeric: tabular-nums; }
+.ds .legacy .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.5rem; }
+.ds .legacy .stat b, .ds .legacy .stat strong { display: block; font-family: var(--font-display); font-weight: 800; font-size: 2.5rem; line-height: 1; }
+.ds .legacy .gold-rule { display: none; }
+.ds .legacy .frame, .ds .legacy .frame-pad { padding: 1.5rem; background: var(--white); border: 1px solid var(--ink); border-radius: var(--radius-card); }
+.ds .legacy table { width: 100%; border-collapse: collapse; }
+.ds .legacy table:not(.matrix) th, .ds .legacy table:not(.matrix) td { padding: 0.8rem 1rem 0.8rem 0; border-top: 1px solid var(--ink); text-align: left; vertical-align: top; }
+.ds .legacy .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.ds .legacy .form-grid .full { grid-column: 1 / -1; }
+@media (max-width: 700px) { .ds .legacy .form-grid { grid-template-columns: 1fr; } }
+.ds .legacy .field label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+.ds .legacy .field label small { font-weight: 400; font-size: 1rem; }
+.ds .legacy .field input, .ds .legacy .field select, .ds .legacy .field textarea { width: 100%; min-height: 56px; padding: 0.75rem 0.9rem; font: inherit; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius-button); }
+.ds .legacy .field textarea { min-height: 9rem; }
+.ds .legacy .field input:focus-visible, .ds .legacy .field select:focus-visible, .ds .legacy .field textarea:focus-visible { outline: 3px solid var(--heather); outline-offset: 2px; }
+.ds .legacy .field [aria-invalid="true"] { border-color: var(--error); }
+.ds .legacy .form-note { font-size: 1rem; color: var(--grey-700); }
+.ds .legacy #form-error:not([hidden]) { color: var(--error); font-weight: 700; }
+.ds .legacy button.btn { cursor: pointer; font-family: var(--font-text); }
+.ds .legacy .course-dates-section p, .ds .legacy .course-dates-section td { max-width: none; }
+.ds .legacy .page-hero .lede { color: var(--white) !important; }
+.ds .legacy .on-navy small, .ds .legacy .on-dark small, .ds .legacy .on-navy dd small, .ds .legacy .on-dark dd small { color: var(--white); }
+.ds .legacy .on-navy .meta-row, .ds .legacy .on-dark .meta-row { border-color: var(--white); }
+.ds .legacy .section.on-navy h2, .ds .legacy .section.on-dark h2 { color: var(--white); }
+.ds .legacy .section.on-dark { background: var(--navy); color: var(--white); }
+.ds .legacy .page-hero + .section, .ds .legacy .course-dates-section + .section { padding-top: calc(var(--section) * 0.6) !important; }
+.ds--academy .site-nav a.nav-link { white-space: nowrap; }
+/* the academy's nav is six or seven items: it becomes the Menu at 1320px, not 1000px */
+@media (min-width: 1321px) { .ds--academy .site-nav ul { gap: 0; } .ds--academy .site-nav a.nav-link, .ds--academy .site-nav a.lang-switch { padding-inline: 0.6rem; font-size: 0.9375rem; } }
+@media (max-width: 1320px) {
+  .ds--academy .site-header .bar { min-height: 64px; gap: 0.75rem; }
+  .ds--academy .nav-toggle { display: block; margin-left: auto; }
+  .ds--academy .nav-toggle > summary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 0.75rem; font-weight: 700; cursor: pointer; list-style: none; border: 2px solid currentColor; }
+  .ds--academy .nav-toggle > summary::-webkit-details-marker { display: none; }
+  .ds--academy .nav-toggle > .site-nav { position: absolute; left: 0; right: 0; top: 100%; margin: 0; background: var(--white); color: var(--ink); border-bottom: 1px solid var(--ink); padding: 0.5rem var(--gutter) 1.5rem; max-height: calc(100svh - 64px); overflow-y: auto; }
+  .ds--academy .site-nav > ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .ds--academy .site-nav a.nav-link, .ds--academy .site-nav a.lang-switch { min-height: 56px; width: 100%; justify-content: space-between; padding: 0; border-bottom: 1px solid var(--heather-tint); }
+  .ds--academy .site-header > .wrap > .bar > .site-nav { display: none; }
+}
+.ds .calendar .btn--small { white-space: normal; text-align: center; max-width: 100%; }
+.ds .calendar td, .ds .calendar th { overflow-wrap: anywhere; }
+.ds .legacy .on-navy .card, .ds .legacy .on-dark .card, .ds .legacy .on-navy .step, .ds .legacy .on-dark .step, .ds .legacy .on-navy .frame, .ds .legacy .on-dark .frame, .ds .legacy .on-navy .price-flag, .ds .legacy .on-dark .price-flag { color: var(--ink); }
+.ds .legacy .on-navy .card a:not(.btn), .ds .legacy .on-dark .card a:not(.btn), .ds .legacy .on-navy .step a:not(.btn), .ds .legacy .on-dark .step a:not(.btn) { color: var(--heather); }
+.ds .legacy .on-navy .card small, .ds .legacy .on-dark .card small { color: var(--grey-700); }
+.ds .legacy .on-navy .card .eyebrow, .ds .legacy .on-dark .card .eyebrow { color: var(--heather); }

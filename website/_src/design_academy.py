@@ -31,10 +31,13 @@ KEYS = {"home": "home", "courses": "courses", "cpd-calendar": "calendar"}       
 UNIT_BASE = {"en": "/design/academy/courses/", "cy": "/cy/design/academy/courses/"}   # the CPD course pages: still preview only
 REAL = {"apprenticeships": {"en": "/apprenticeships/", "cy": "/cy/prentisiaethau/"}, "for_salons": {"en": "/for-salons/", "cy": "/cy/i-salonau/"}, "funding": {"en": "/funding/", "cy": "/cy/ffioedd-a-chyllid/"},
         "about": {"en": "/about/", "cy": "/cy/amdanom/"}, "contact": {"en": "/contact/", "cy": "/cy/cysylltu/"}, "salon": {"en": "/salon/", "cy": "/cy/salon/"}, "privacy": {"en": "/privacy/", "cy": "/cy/preifatrwydd/"}}
+REAL["guides"] = {"en": "/guides/", "cy": "/cy/canllawiau/"}
 MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
           "cy": ["Ionawr", "Chwefror", "Mawrth", "Ebrill", "Mai", "Mehefin", "Gorffennaf", "Awst", "Medi", "Hydref", "Tachwedd", "Rhagfyr"]}
 DAYS_CY = {"Monday": "Dydd Llun", "Tuesday": "Dydd Mawrth", "Wednesday": "Dydd Mercher", "Thursday": "Dydd Iau", "Friday": "Dydd Gwener"}
 e = html.escape
+WORK_ON = False     # set by the build: with the showcase on, the nav gains the learner-work page
+REAL["work"] = {"en": "/work/", "cy": "/cy/gwaith/"}
 
 T = {
  "en": {
@@ -100,10 +103,10 @@ def link(key, loc, query=""):
     return (PATHS[key][loc] if key in PATHS else REAL[key][loc]) + query
 
 
-def header(loc, key, twin=None):
+def header(loc, key, twin=None, here=False):
     t = T[loc]; other = "cy" if loc == "en" else "en"
     def nav():
-        items = ['<li><a class="nav-link" href="%s"%s>%s</a></li>' % (link(k, loc), ' aria-current="page"' if k == key and not twin else "", e(lab)) for k, lab in t["nav"]]
+        items = ['<li><a class="nav-link" href="%s"%s>%s</a></li>' % (link(k, loc), (' aria-current="page"' if not twin or here else ' aria-current="true"') if k == key else "", e(lab)) for k, lab in (t["nav"][:-1] + ([("work", "Learner work" if loc == "en" else "Gwaith dysgwyr")] if WORK_ON else []) + t["nav"][-1:])]
         items.append('<li><a class="lang-switch" href="%s" lang="%s" hreflang="%s">%s</a></li>' % (twin or PATHS[key][other], other, "cy" if other == "cy" else "en-GB", e(t["other"])))
         return '<nav class="site-nav" aria-label="%s"><ul>%s</ul></nav>' % (t["main"], "".join(items))
     return ('<header class="site-header site-header--navy"><div class="wrap"><div class="bar"><a class="brand" href="%s"><img src="/assets/img/seal.svg" width="40" height="40" alt=""><span>Clwydian<small>%s</small></span></a>%s'
@@ -115,7 +118,7 @@ def footer(loc, legal):
     col = lambda h, links: "<div><h2>%s</h2><ul>%s</ul></div>" % (e(h), links)
     return ('<footer class="site-footer site-footer--navy"><div class="wrap"><div class="cols"><div><a class="brand" href="%s"><img src="/assets/img/seal.svg" width="40" height="40" alt=""><span>Clwydian<small>%s</small></span></a></div>%s%s%s</div>'
             '<div class="legal"><p>%s</p></div></div></footer>') % (PATHS["home"][loc], e(t["brand_small"]),
-            col(t["f_academy"], "".join(li(link(k, loc), lab) for k, lab in t["nav"][:4]) + li(link("funding", loc), t["fees"]) + li(link("about", loc), t["about"])),
+            col(t["f_academy"], "".join(li(link(k, loc), lab) for k, lab in t["nav"][:4]) + li(link("funding", loc), t["fees"]) + li(link("about", loc), t["about"]) + li(link("guides", loc), "Guides" if loc == "en" else "Canllawiau")),
             col(t["f_salon"], li(link("salon", loc), t["salon_home"]) + li(link("salon", loc) + ("prices/" if loc == "en" else "prisiau/"), t["salon_prices"])),
             col(t["f_contact"], li(link("contact", loc), t["nav"][-1][1]) + li(link("privacy", loc), t["privacy"])), legal)
 
@@ -198,74 +201,21 @@ def calendar(loc):
     return page_top(loc, t["calendar_h1"], t["calendar_line"]) + '<section class="section"><div class="wrap">%s%s<p class="block-s"><a href="%s">%s</a></p></div></section>' % (chips, "".join(blocks), link("funding", loc), e(t["fees"]))
 
 
-def unit_path(unit, loc):
-    return UNIT_BASE[loc] + unit.lower() + "/"
-
-
-def unit_page(unit, loc):
-    """One CPD course: the facts, every date with its own Register interest button, and the way on to the full description."""
+def dates_section(unit, loc):
+    """Every 2027 date of one CPD course, each with its own Register interest button — put on the course's own page."""
     t = T[loc]; data = cpd.load(); strands = {s["id"]: s for s in data["strands"]}
-    group = sorted([c for c in data["cohorts"] if c["unit"] == unit], key=lambda c: c["dates"][0]); c = group[0]
-    name = html.unescape(cpd.title(c, loc)); tx = lambda v: html.unescape(cpd.text(v, loc))
-    level = (t["level_award"] if c.get("award") else t["level_n"]).replace("{n}", str(c["level"]))
-    facts = [(t["g_level"], level), (t["c_length"], t["days"](c["days"])), (t["g_hours"], t["hours"]), (t["g_glh"], str(c["glh"])), (t["c_places"], t["up_to"].replace("{n}", str(data["seats_per_cohort"]))),
-             (t["g_assess"], tx(c["assessment_en"])), (t["g_need"], tx(c["requirement_en"]))]
-    if c.get("price_note_en"): facts.append((t["g_includes"], tx(c["price_note_en"])))
-    glance = "".join("<dt>%s</dt><dd>%s</dd>" % (e(k), e(v)) for k, v in facts)
+    group = sorted([c for c in data["cohorts"] if c["unit"] == unit], key=lambda c: c["dates"][0])
+    name = html.unescape(cpd.title(group[0], loc))
     rows = "".join('<tr><th scope="row">%s</th><td data-label="%s">%s</td><td data-label="%s">%s</td><td class="num" data-label="%s"><span class="price">£%s</span></td><td class="book-cell">%s</td></tr>'
                    % (e(cpd.long_date(x["dates"][0], loc)), t["col_day"], e(DAYS_CY[strands[x["strand"]]["weekday"]] if loc == "cy" else strands[x["strand"]]["weekday"] + "s"), t["col_days"], html.unescape(cpd.date_run(x["dates"], loc)).replace("&middot;", "·"),
                       t["col_price"], x["price"], interest(loc, name, x["dates"][0], "btn btn--small")) for x in group)
     table = ('<table class="matrix calendar course-dates"><caption class="visually-hidden">%s</caption><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col" class="num">%s</th><th scope="col"><span class="visually-hidden">%s</span></th></tr></thead><tbody>%s</tbody></table>'
              % (e(t["dates_cap"].replace("{c}", name)), t["col_date"], t["col_day"], t["col_days"], t["col_price"], t["interest"], rows))
-    top = ('<section class="page-top on-navy"><div class="wrap"><p class="eyebrow">%s</p><h1 class="display-l">%s</h1><p class="hero-line">%s %s · <span class="price">£%s</span></p><p class="block-s">%s</p></div></section>'
-           % (e(t["tag_cpd"].replace("{n}", str(c["level"]))), e(name), e(t["who_open"] if c.get("award") else t["who_cpd"]), e(t["days"](c["days"])), c["price"], interest(loc, name, c["dates"][0])))
-    return (top + '<section class="section"><div class="wrap"><h2>%s</h2><dl class="glance block-s">%s</dl></div></section>' % (e(t["glance_h"]), glance)
-            + '<section class="section section--white"><div class="wrap"><h2>%s</h2><div class="block-s">%s</div></div></section>' % (e(t["dates_h"]), table)
-            + '<section class="section"><div class="wrap"><h2>%s</h2><p class="block-s"><a class="btn btn--secondary" href="%s">%s</a></p><p class="block-s"><a href="%s">%s</a> · <a href="%s">%s</a></p></div></section>'
-              % (e(t["more_h"]), e(cpd.page_for(c, loc)), e(t["more_a"]), PATHS["courses"][loc], e(t["back"]), link("funding", loc), e(t["fees"])))
-
-
-def units():
-    return sorted({c["unit"] for c in cpd.load()["cohorts"]})
+    return '<section class="section section--white course-dates-section" id="dates"><div class="wrap"><h2>%s</h2><div class="block-s">%s</div></div></section>' % (e(t["dates_h"]), table)
 
 
 BODIES = {"home": home, "courses": courses, "calendar": calendar}
 TITLES = {"home": "h1", "courses": "courses_h1", "calendar": "calendar_h1"}
-
-
-def page(key, loc, ribbon, legal, unit=None):
-    t = T[loc]; other = "cy" if loc == "en" else "en"; lang = "en-GB" if loc == "en" else "cy"
-    if unit:
-        c = [x for x in cpd.load()["cohorts"] if x["unit"] == unit][0]
-        title, twin, body = html.unescape(cpd.title(c, loc)), unit_path(unit, other), unit_page(unit, loc)
-    else:
-        title, twin, body = t[TITLES[key]], PATHS[key][other], BODIES[key](loc)
-    return f'''<!doctype html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} — Clwydian Academy</title>
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#14213D">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="{"cy" if loc == "en" else "en-GB"}" href="{twin}">
-<link rel="preload" href="/assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/design.css">
-<script src="/assets/js/design.js" defer></script>
-</head>
-<body class="ds ds--academy academy-{key}">
-<a class="skip" href="#main">{e(t["skip"])}</a>
-{ribbon}
-<p class="proto-note">{e(t["proto"])}</p>
-{header(loc, key, twin if unit else None)}
-<main id="main">
-{body}
-</main>
-{footer(loc, legal)}
-</body>
-</html>
-'''
 
 
 def restyle(old, key, loc, legal):
@@ -282,9 +232,39 @@ def restyle(old, key, loc, legal):
             % (k, e(t["skip"]), ribbon.group(0) if ribbon else "", header(loc, k), BODIES[k](loc), footer(loc, legal)))
 
 
-def build(out, write, ribbon, legal):
-    """Preview only: the CPD course pages, which are not yet on the live site."""
-    for unit in units():
-        for loc in ("en", "cy"):
-            write(unit_path(unit, loc).strip("/") + "/index.html", page("courses", loc, ribbon, legal[loc], unit=unit))
-    print("built", len(units()), "CPD course pages x2 (academy in the new design, preview only)")
+SECTION = (("/courses/cpd-calendar/", "calendar"), ("/courses/", "courses"), ("/apprenticeships/", "apprenticeships"), ("/for-salons/", "for_salons"), ("/contact/", "contact"))
+
+
+def course_title(page, loc):
+    """The name to write into the enquiry form from a course page: the CPD unit's or the diploma's, from the data files."""
+    for c in cpd.load()["cohorts"]:
+        if c.get("page_en") == page["en"]["path"]: return html.unescape(cpd.title(c, loc)), c["unit"]
+    for d in diplomas():
+        if d["path"]["en"] == page["en"]["path"]: return d["title"][loc], None
+    return None, None
+
+
+def restyle_body(old, page, loc, legal):
+    """Every other academy page: the old page's head and its OWN words, inside the new header and footer, on the
+    design system's stylesheet (the `.legacy` rules in design.css dress the old markup). Nothing the page says
+    changes. On a course page the enquiry buttons carry the course's name into the form, and a CPD course gains
+    its 2027 dates, each with its own Register interest button."""
+    t = T[loc]; other = "cy" if loc == "en" else "en"
+    head = old[:old.index("</head>")]
+    head = re.sub(r'\s*<link rel="(?:stylesheet|preload)"[^>]*(?:/assets/css/|/assets/fonts/)[^>]*>', "", head)
+    head = re.sub(r'\s*<noscript><link rel="stylesheet"[^>]*></noscript>', "", head)
+    head = re.sub(r'\s*<script(?![^>]*application/ld\+json)[^>]*>.*?</script>', "", head, flags=re.S)
+    main = old[old.index(">", old.index("<main")) + 1:old.index("</main>")]
+    head += ('\n<link rel="preload" href="/assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/css/design.css">\n<script src="/assets/js/design.js" defer></script>\n'
+             + ('<script src="/assets/js/main.js" defer></script>\n' if "<form" in main else ""))
+    name, unit = course_title(page, loc)
+    if name:
+        from urllib.parse import urlencode
+        main = main.replace('href="%s"' % cpd.CONTACT[loc], 'href="%s?%s#register"' % (REAL["contact"][loc], e(urlencode({"enquiry": "cpd" if unit else "course", "course": name}))))
+    if unit:
+        cut = main.index("</section>") + len("</section>")
+        main = main[:cut] + dates_section(unit, loc) + main[cut:]
+    key = next((k for prefix, k in SECTION if page["en"]["path"].startswith(prefix)), None)
+    ribbon = re.search(r'<aside class="sc-preview".*?</aside>', old, re.S)
+    return (head + "</head>\n" + '<body class="ds ds--academy academy-page">\n<a class="skip" href="#main">%s</a>\n%s\n%s\n<main id="main" class="legacy">\n%s\n</main>\n%s\n</body>\n</html>\n'
+            % (e(t["skip"]), ribbon.group(0) if ribbon else "", header(loc, key, (page.get(other) or {}).get("path") or PATHS["home"][other], here=page["en"]["path"] in dict(SECTION)), main, footer(loc, legal)))

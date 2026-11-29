@@ -4561,3 +4561,29 @@ Seven pages, in English and Welsh, at `/design/academy/courses/<unit>/` (e.g. `/
 ### WELSH FOR REVIEW
 - Now LIVE and unreviewed: every string listed under the two D5 reports above.
 - New: "Mae’r ffotograff hwn at ddibenion darlunio. Nid gwaith dysgwr yr academi ydyw." · nav label "Ein Salon" (was "Y salon" on the preview).
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"Yes, carry on with the rest of the pages, please."
+
+### REPORT — 29 Nov 2026 — EVERY ACADEMY PAGE IN THE NEW DESIGN (on `feat/salon`; NOT pushed to main)
+`design_academy.restyle_body()`: every academy page other than the three already rebuilt keeps its own head and **its own words**, inside the new navy header and footer, on the design stylesheet. The `.legacy` rules in `design.css` dress the old markup (hero, fact lists, steps, cards, questions, banners, the enquiry form). No copy was changed. `main.css` is no longer loaded by any page.
+- **CPD course pages (7)**: a "Dates in 2027" table straight after the top of the page, one row per cohort from `_data/cpd-2027.json`, each with its own "Register interest" button. Every existing enquiry button on the page now carries the course's name into the form.
+- **Diploma pages (3)**: every enquiry button carries the diploma's name into the form.
+- **Contact**: the enquiry form in the new design; its script (`main.js`) is loaded only on pages with a form.
+- The preview-only pages at `/design/academy/…` are gone; they are superseded.
+- Nav: Courses · CPD calendar · Apprenticeships · For salon owners · Our Salon · (Learner work, when the showcase is on) · Contact. Fees and funding, About and Guides are in the footer. The nav becomes the Menu button below 1320px.
+
+**Guards**
+- `academy_browser.mjs` now opens all 27 academy pages in both languages: **870 of 870**. New checks, each watched failing first: no sideways scroll at 1024 and 1280 (caught the nav and the Welsh dates tables); no text the same colour as its background (caught white text in white cards on navy sections of Funding, About and Level 2 Hairdressing — axe had not).
+- `test_design.py`: `.page-hero` added to the list of dark surfaces (the stylesheet paints it navy), for the gold-text rule.
+- `test_showcase.py` restated: the seven-item nav is the new one; pages not in the header must be in the footer (funding, about, guides).
+- Production build: `test_design` 97, `test_showcase` 17, `test_salon_pages` 15, `test_enquiry` 23, `test_salon_feed` 9, `salon_browser` 316; `check_claims`, `check_links`, `check_locale`, `check_forms`, `check_dates` clean.
+
+### NEEDS A HUMAN
+- **Say "push" to put these pages live.** They are on the preview branch only.
+- **The course pages' own copy disagrees with the Director's data in places, and the new dates table now sits beside it.** Seen on Consultation, Instruct & Advise: the page says "5 consecutive Mondays", "The five Mondays" then lists four weeks, and "Investment: Enquire for pricing", while the data gives a Wednesday cohort as well as a Monday one and a price of £415. The copy was not changed. Each CPD page needs a read against the schemes of learning.
+- Level 2 Hairdressing still says six months (scheme of learning not yet supplied).
+- The old home page's copy (statistics, founder section, funding summary) is in `website/_src/pages/*/home.html`, unused.
+
+### WELSH FOR REVIEW
+- Footer: "Canllawiau". Nav (showcase on): "Gwaith dysgwyr". Everything else on these pages is the Welsh already there.

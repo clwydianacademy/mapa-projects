@@ -35,7 +35,30 @@ const units = new Set(cpd.cohorts.map((c) => c.unit)).size;
 const TOTAL = units + diplomas.length;
 const axePath = [path.join(REPO, 'node_modules/axe-core/axe.min.js'), '/tmp/claude-0/-home-user/b7783828-5981-52ae-b32b-0fd9c15f098e/scratchpad/axe/node_modules/axe-core/axe.min.js'].find((p) => existsSync(p));
 const PAGES = [['home', '/', '/cy/'], ['courses', '/courses/', '/cy/cyrsiau/'], ['calendar', '/courses/cpd-calendar/', '/cy/cyrsiau/calendr-dpp/'],
-  ...[...new Set(cpd.cohorts.map((c) => c.unit))].sort().map((u) => [`course ${u}`, `/design/academy/courses/${u.toLowerCase()}/`, `/cy/design/academy/courses/${u.toLowerCase()}/`])];
+  ['nvq-level-2-hairdressing', '/courses/nvq-level-2-hairdressing/', '/cy/cyrsiau/trin-gwallt-nvq-lefel-2/'],
+  ['nvq-level-3-hairdressing', '/courses/nvq-level-3-hairdressing/', '/cy/cyrsiau/trin-gwallt-nvq-lefel-3/'],
+  ['cpd-courses', '/courses/cpd-courses/', '/cy/cyrsiau/cyrsiau-dpp/'],
+  ['funding', '/funding/', '/cy/ffioedd-a-chyllid/'],
+  ['for-salons', '/for-salons/', '/cy/i-salonau/'],
+  ['train-your-team', '/for-salons/train-your-team/', '/cy/i-salonau/hyfforddi-eich-tim/'],
+  ['take-an-apprentice', '/for-salons/take-an-apprentice/', '/cy/i-salonau/cymryd-prentis/'],
+  ['what-it-costs', '/for-salons/what-it-costs/', '/cy/i-salonau/y-gost/'],
+  ['about', '/about/', '/cy/amdanom/'],
+  ['guides', '/guides/', '/cy/canllawiau/'],
+  ['guide-retraining', '/guides/retraining-as-a-hairdresser-in-wales/', '/cy/canllawiau/ailhyfforddi-fel-triniwr-gwallt-yng-nghymru/'],
+  ['guide-worth', '/guides/what-your-qualification-is-worth/', '/cy/canllawiau/gwerth-eich-cymhwyster/'],
+  ['guide-salon', '/guides/training-your-salon-team/', '/cy/canllawiau/hyfforddi-tim-eich-salon/'],
+  ['contact', '/contact/', '/cy/cysylltu/'],
+  ['privacy', '/privacy/', '/cy/preifatrwydd/'],
+  ['nvq-level-2-barbering', '/courses/nvq-level-2-barbering/', '/cy/cyrsiau/barbro-nvq-lefel-2/'],
+  ['hair-extensions-course', '/courses/hair-extensions-course/', '/cy/cyrsiau/cwrs-estyniadau-gwallt/'],
+  ['perming-course', '/courses/perming-course/', '/cy/cyrsiau/cwrs-permio/'],
+  ['hair-relaxing-course', '/courses/hair-relaxing-course/', '/cy/cyrsiau/cwrs-llacio-gwallt/'],
+  ['consultation-retail-cpd', '/courses/consultation-retail-cpd/', '/cy/cyrsiau/dpp-ymgynghori-a-manwerthu/'],
+  ['salon-business-course', '/courses/salon-business-course/', '/cy/cyrsiau/cwrs-busnes-salon/'],
+  ['skin-cancer-awareness', '/courses/skin-cancer-awareness/', '/cy/cyrsiau/ymwybyddiaeth-canser-y-croen/'],
+  ['colour-and-lightening', '/courses/colour-and-lightening/', '/cy/cyrsiau/cwrs-lliwio-a-goleuo/'],
+  ['apprenticeships', '/apprenticeships/', '/cy/prentisiaethau/']];
 
 let passed = 0; let failed = 0;
 const check = (ok, what, detail = '') => { if (ok) { passed += 1; console.log(`  ok    ${what}`); } else { failed += 1; console.log(`  FAIL  ${what}${detail ? `\n        ${String(detail).slice(0, 700)}` : ''}`); } };
@@ -61,19 +84,23 @@ try {
       await page.goto(B + url);
       check(await page.locator('h1').count() === 1, `${id}: one H1`);
       check(await page.getAttribute('html', 'lang') === (loc === 'en' ? 'en-GB' : 'cy'), `${id}: the page says its language`);
-      if (name.startsWith('course ')) check((await page.getAttribute('meta[name=robots]', 'content')).includes('noindex'), `${id}: not for search engines`);
-      else check(await page.locator('link[rel=canonical]').count() === 1 && (await page.title()).length > 10, `${id}: the page keeps its title and canonical address`);
+      check(await page.locator('link[rel=canonical]').count() === 1 && (await page.title()).length > 10, `${id}: the page keeps its title and canonical address`);
       const other = await page.getAttribute('a.lang-switch', 'href');
       check(other === (loc === 'en' ? cy : en), `${id}: the language switch goes to the same page in the other language`, other);
       const header = await page.evaluate(() => getComputedStyle(document.querySelector('.site-header')).backgroundColor);
       check(header === 'rgb(20, 33, 61)', `${id}: the header is navy`, header);
       check(await overflow(page) <= 0, `${id}: no sideways scroll on a desk`);
+      for (const w of [1024, 1280]) { await page.setViewportSize({ width: w, height: 800 }); check(await overflow(page) <= 0, `${id}: no sideways scroll at ${w}px`); }
+      await page.setViewportSize({ width: 1440, height: 900 });
+      const ghost = await page.evaluate(() => { const bg = (n) => { for (; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c !== 'rgba(0, 0, 0, 0)') return c; } return 'rgb(255, 255, 255)'; };
+        return [...document.querySelectorAll('main h2, main h3, main p, main li, main dt, main dd, main a, main summary, main td, main th')].filter((n) => n.offsetParent && n.textContent.trim() && getComputedStyle(n).color === bg(n)).map((n) => n.textContent.trim().slice(0, 30)).slice(0, 4); });
+      check(ghost.length === 0, `${id}: no text is the same colour as what it sits on`, ghost.join(' | '));
       const links = await page.evaluate(() => [...document.querySelectorAll('main a[href^="/"], header a[href^="/"], footer a[href^="/"]')].map((a) => a.getAttribute('href').split(/[?#]/)[0]));
       const dead = [];
       for (const href of new Set(links)) { const r = await page.request.get(B + href); if (r.status() !== 200) dead.push(href); }
       check(dead.length === 0, `${id}: every link on the page goes somewhere`, dead.join(' '));
       const text = await page.evaluate(() => document.body.innerText);
-      check(!/PLA\b|Personal Learning Account|Cyfrif Dysgu Personol/.test(text), `${id}: no PLA`);
+      if (['home', 'courses', 'calendar'].includes(name)) check(!/PLA\b|Personal Learning Account|Cyfrif Dysgu Personol/.test(text), `${id}: no PLA`);
       check(!/\b0\d{4} ?\d{6}\b|07\d{3} ?\d{6}/.test(text), `${id}: no telephone number`);
       if (axePath) {
         await page.addScriptTag({ path: axePath });
@@ -153,14 +180,26 @@ try {
   await page.waitForLoadState();
   check(new URL(page.url()).pathname === '/cy/cysylltu/' && (await page.locator('[name=message]').inputValue()).startsWith('Hoffwn'), 'register interest: the Welsh page goes to the Welsh form, in Welsh');
 
-  // ---- a course page: its facts are the data file's, and every one of its dates can be asked about ----
+  // ---- a CPD course page: every one of its dates can be asked about, and its buttons carry its name ----
   for (const u of new Set(cpd.cohorts.map((c) => c.unit))) {
     const mine = cpd.cohorts.filter((c) => c.unit === u);
-    await page.goto(B + `/design/academy/courses/${u.toLowerCase()}/`);
+    await page.goto(B + mine[0].page_en);
     check(await page.locator('.course-dates tbody tr').count() === mine.length && await page.locator('.course-dates .interest').count() === mine.length, `course ${u}: every date is a row with its own Register interest button (${mine.length})`);
-    const txt = await page.locator('main').innerText();
-    check(txt.includes(`£${mine[0].price}`) && txt.includes(String(mine[0].glh)) && txt.includes(mine[0].assessment_en), `course ${u}: price, hours and assessment are the data file's`);
+    check((await page.locator('.course-dates').innerText()).includes(`£${mine[0].price}`), `course ${u}: the price beside the dates is the data file's`);
+    const hrefs = await page.evaluate(() => [...document.querySelectorAll('main a[href*="/contact/"]')].map((a) => a.getAttribute('href')));
+    check(hrefs.filter((h) => h.includes('course=')).length >= 2 && !hrefs.some((h) => /\/contact\/#register$/.test(h)), `course ${u}: the enquiry buttons carry the course's name into the form; none opens it empty`, hrefs.join(' '));
   }
+  for (const d of diplomas) {
+    await page.goto(B + d.path.en);
+    const hrefs = await page.evaluate(() => [...document.querySelectorAll('main a[href*="/contact/"]')].map((a) => a.getAttribute('href')));
+    check(hrefs.length > 0 && hrefs.every((h) => h.includes('course=')), `${d.id}: every enquiry button carries the diploma's name into the form`, hrefs.join(' '));
+  }
+  // ---- the enquiry form itself, in the new design ----
+  await page.goto(B + '/contact/');
+  const field = await page.evaluate(() => { const i = document.querySelector('#f-name'); const c = getComputedStyle(i); return { h: i.getBoundingClientRect().height, border: c.borderTopWidth, label: !!document.querySelector('label[for=f-name]') }; });
+  check(field.h >= 48 && field.border === '2px' && field.label, 'contact: the form fields are full-size, bordered and labelled', JSON.stringify(field));
+  check(await page.locator('input[name=ts]').inputValue() !== '', 'contact: the form is time-stamped (its script runs on the new page)');
+
   await page.goto(B + '/courses/');
   await page.locator('#course-cards [data-type=cpd] h3 a').first().click();
   check(/^\/courses\/[a-z0-9-]+\/$/.test(new URL(page.url()).pathname) && await page.locator('h1').count() === 1, 'courses: a CPD card opens its course page', page.url());
