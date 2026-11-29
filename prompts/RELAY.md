@@ -4801,3 +4801,9 @@ None new.
 
 ### WELSH FOR REVIEW
 - "{n} dydd Llun, un yr wythnos" (Duration rows).
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"Push"
+
+### REPORT — 29 Nov 2026 — PUSHED TO MAIN
+`main` fast-forwarded to `5ebb45f`: the redrawn logo, the CPD pages taking their days from the data file, and the faster page check are live.
