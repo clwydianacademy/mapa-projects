@@ -4517,3 +4517,7 @@ Attached: "Scheme of Learning – VTCT Skills Level 3 Diploma in Hairdressing (H
 - "Cofrestru diddordeb" · "Hoffwn gofrestru fy niddordeb yn: …, yn dechrau …."
 - Level 3 page: "un diwrnod yr wythnos dros 40 wythnos, o gwmpas y swydd sydd gennych eisoes." · "40 wythnos, carfannau o hyd at 10" · "Bob dydd Llun, 1pm i 9pm, yn Llanelwy" · "Dysgu o bell gartref yw’r theori, tua 11 i 12 awr yr wythnos" · "40 wythnos, nid dwy flynedd, am mai dysgu o bell gartref yw’r theori a bod pob dydd Llun yn yr academi yn ymarferol"
 - `_data/courses.json`: "O steilydd i uwch-steilydd. Bob dydd Llun, 1pm i 9pm."
+
+**Correction to the report above (D5 first slice):** the calendar has ten 2027 CPD starts, not eleven.
+
+**Not on the live site yet.** The Level 3 correction and the register-interest change are on `feat/salon` (the preview) only; they reach the live site when the branch is merged to `main`.
