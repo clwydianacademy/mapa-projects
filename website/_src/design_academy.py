@@ -51,7 +51,9 @@ T = {
   "who_new": "New to hair", "who_qualified": "Qualified stylist", "type_diploma": "Diploma", "type_cpd": "CPD unit", "len_short": "1 day", "len_mid": "5 to 10 days", "len_long": "Many weeks", "p_low": "Under £450", "p_mid": "£450 to £650", "p_high": "Over £650", "p_ask": "See fees",
   "count_one": "Showing {n} course of {total}", "count_many": "Showing {n} courses of {total}", "clear": "Clear filters", "none": "No course matches all of those. Clear a filter to see more.", "filters": "Filter the courses",
   "c_length": "Length", "c_next": "Next start", "c_price": "Price", "c_places": "Group size", "days": lambda n: "1 day" if n == 1 else "%d days" % n, "tag_cpd": "CPD · Level {n}", "tag_dip": "Diploma · Level {n}", "up_to": "up to {n}", "see_fees": "See fees and funding", "ask": "Ask us",
-  "col_date": "Starts", "col_course": "Course", "col_length": "Length", "col_price": "Price", "col_places": "Group size", "details": "Details", "interest": "Register interest", "month_cap": "CPD courses starting in {m}", "chips": "Show",
+  "col_date": "Starts", "col_course": "Course", "col_length": "Length", "col_price": "Price", "col_places": "Group size", "details": "Details", "interest": "Register interest",
+  "glance_h": "At a glance", "g_level": "Level", "g_hours": "Hours", "g_glh": "Guided learning hours", "g_assess": "Assessment", "g_need": "What you need", "g_includes": "Price note", "hours": "9am to 5pm, plus guided distance learning", "level_award": "Level {n} (Award)", "level_n": "Level {n}",
+  "dates_h": "Dates in 2027", "dates_cap": "Dates for {c}", "col_days": "Every date", "col_day": "Day", "back": "All courses", "more_h": "What the course covers", "more_a": "Read the full course page", "who_cpd": "For qualified stylists.", "who_open": "Open to everyone. No qualification needed.", "month_cap": "CPD courses starting in {m}", "chips": "Show",
   "f_academy": "The academy", "f_salon": "The salon", "f_contact": "Contact", "about": "About", "privacy": "Privacy", "salon_home": "The training salon", "salon_prices": "Services and prices",
   "proto": "A first slice of the academy in the new design, for approval. The live academy pages are unchanged.",
  },
@@ -71,7 +73,9 @@ T = {
   "who_new": "Newydd i wallt", "who_qualified": "Steilydd cymwysedig", "type_diploma": "Diploma", "type_cpd": "Uned DPP", "len_short": "1 diwrnod", "len_mid": "5 i 10 diwrnod", "len_long": "Wythnosau lawer", "p_low": "Dan £450", "p_mid": "£450 i £650", "p_high": "Dros £650", "p_ask": "Gweld y ffioedd",
   "count_one": "Yn dangos {n} cwrs o {total}", "count_many": "Yn dangos {n} cwrs o {total}", "clear": "Clirio’r hidlwyr", "none": "Nid oes cwrs yn cyfateb i’r rheini i gyd. Cliriwch hidlydd i weld mwy.", "filters": "Hidlo’r cyrsiau",
   "c_length": "Hyd", "c_next": "Dechrau nesaf", "c_price": "Pris", "c_places": "Maint y grŵp", "days": lambda n: "1 diwrnod" if n == 1 else "%d diwrnod" % n, "tag_cpd": "DPP · Lefel {n}", "tag_dip": "Diploma · Lefel {n}", "up_to": "hyd at {n}", "see_fees": "Gweld ffioedd a chyllid", "ask": "Gofynnwch i ni",
-  "col_date": "Yn dechrau", "col_course": "Cwrs", "col_length": "Hyd", "col_price": "Pris", "col_places": "Maint y grŵp", "details": "Manylion", "interest": "Cofrestru diddordeb", "month_cap": "Cyrsiau DPP sy’n dechrau ym mis {m}", "chips": "Dangos",
+  "col_date": "Yn dechrau", "col_course": "Cwrs", "col_length": "Hyd", "col_price": "Pris", "col_places": "Maint y grŵp", "details": "Manylion", "interest": "Cofrestru diddordeb",
+  "glance_h": "Cipolwg", "g_level": "Lefel", "g_hours": "Oriau", "g_glh": "Oriau dysgu dan arweiniad", "g_assess": "Asesu", "g_need": "Beth sydd ei angen arnoch", "g_includes": "Nodyn pris", "hours": "9am i 5pm, ynghyd â dysgu o bell dan arweiniad", "level_award": "Lefel {n} (Dyfarniad)", "level_n": "Lefel {n}",
+  "dates_h": "Dyddiadau yn 2027", "dates_cap": "Dyddiadau ar gyfer {c}", "col_days": "Pob dyddiad", "col_day": "Diwrnod", "back": "Pob cwrs", "more_h": "Beth mae’r cwrs yn ei gynnwys", "more_a": "Darllen tudalen lawn y cwrs", "who_cpd": "I steilwyr cymwysedig.", "who_open": "Ar agor i bawb. Nid oes angen cymhwyster.", "month_cap": "Cyrsiau DPP sy’n dechrau ym mis {m}", "chips": "Dangos",
   "f_academy": "Yr academi", "f_salon": "Y salon", "f_contact": "Cysylltu", "about": "Amdanom", "privacy": "Preifatrwydd", "salon_home": "Y salon hyfforddi", "salon_prices": "Gwasanaethau a phrisiau",
   "proto": "Rhan gyntaf yr academi yn y dyluniad newydd, i’w chymeradwyo. Nid yw tudalennau byw’r academi wedi newid.",
  },
@@ -94,11 +98,11 @@ def link(key, loc, query=""):
     return (PATHS[key][loc] if key in PATHS else REAL[key][loc]) + query
 
 
-def header(loc, key):
+def header(loc, key, twin=None):
     t = T[loc]; other = "cy" if loc == "en" else "en"
     def nav():
-        items = ['<li><a class="nav-link" href="%s"%s>%s</a></li>' % (link(k, loc), ' aria-current="page"' if k == key else "", e(lab)) for k, lab in t["nav"]]
-        items.append('<li><a class="lang-switch" href="%s" lang="%s" hreflang="%s">%s</a></li>' % (PATHS[key][other], other, "cy" if other == "cy" else "en-GB", e(t["other"])))
+        items = ['<li><a class="nav-link" href="%s"%s>%s</a></li>' % (link(k, loc), ' aria-current="page"' if k == key and not twin else "", e(lab)) for k, lab in t["nav"]]
+        items.append('<li><a class="lang-switch" href="%s" lang="%s" hreflang="%s">%s</a></li>' % (twin or PATHS[key][other], other, "cy" if other == "cy" else "en-GB", e(t["other"])))
         return '<nav class="site-nav" aria-label="%s"><ul>%s</ul></nav>' % (t["main"], "".join(items))
     return ('<header class="site-header site-header--navy"><div class="wrap"><div class="bar"><a class="brand" href="%s"><img src="/assets/img/seal.svg" width="40" height="40" alt=""><span>Clwydian<small>%s</small></span></a>%s'
             '<details class="nav-toggle"><summary>%s</summary>%s</details><a class="btn btn--book btn--gold" href="%s">%s</a></div></div></header>') % (PATHS["home"][loc], e(t["brand_small"]), nav(), e(t["menu"]), nav(), PATHS["courses"][loc], e(t["find"]))
@@ -125,7 +129,7 @@ def records(loc):
         if c["unit"] in seen: continue
         seen[c["unit"]] = True
         days = sorted({strands[x["strand"]]["weekday"] for x in data["cohorts"] if x["unit"] == c["unit"]})
-        out.append({"id": c["unit"].lower(), "type": "cpd", "who": "qualified", "level": c["level"], "title": html.unescape(cpd.title(c, loc)), "line": (" · ".join(DAYS_CY[d] if loc == "cy" else d + "s" for d in days)), "href": cpd.page_for(c, loc),
+        out.append({"id": c["unit"].lower(), "type": "cpd", "who": "qualified", "level": c["level"], "title": html.unescape(cpd.title(c, loc)), "line": (" · ".join(DAYS_CY[d] if loc == "cy" else d + "s" for d in days)), "href": unit_path(c["unit"], loc),
                     "length": t["days"](c["days"]), "band": "short" if c["days"] <= 1 else "mid", "day": " ".join(d.lower() for d in days), "next": c["dates"][0], "price": c["price"], "seats": data["seats_per_cohort"]})
     return out
 
@@ -192,22 +196,58 @@ def calendar(loc):
     return page_top(loc, t["calendar_h1"], t["calendar_line"]) + '<section class="section"><div class="wrap">%s%s<p class="block-s"><a href="%s">%s</a></p></div></section>' % (chips, "".join(blocks), link("funding", loc), e(t["fees"]))
 
 
+def unit_path(unit, loc):
+    return PATHS["courses"][loc] + unit.lower() + "/"
+
+
+def unit_page(unit, loc):
+    """One CPD course: the facts, every date with its own Register interest button, and the way on to the full description."""
+    t = T[loc]; data = cpd.load(); strands = {s["id"]: s for s in data["strands"]}
+    group = sorted([c for c in data["cohorts"] if c["unit"] == unit], key=lambda c: c["dates"][0]); c = group[0]
+    name = html.unescape(cpd.title(c, loc)); tx = lambda v: html.unescape(cpd.text(v, loc))
+    level = (t["level_award"] if c.get("award") else t["level_n"]).replace("{n}", str(c["level"]))
+    facts = [(t["g_level"], level), (t["c_length"], t["days"](c["days"])), (t["g_hours"], t["hours"]), (t["g_glh"], str(c["glh"])), (t["c_places"], t["up_to"].replace("{n}", str(data["seats_per_cohort"]))),
+             (t["g_assess"], tx(c["assessment_en"])), (t["g_need"], tx(c["requirement_en"]))]
+    if c.get("price_note_en"): facts.append((t["g_includes"], tx(c["price_note_en"])))
+    glance = "".join("<dt>%s</dt><dd>%s</dd>" % (e(k), e(v)) for k, v in facts)
+    rows = "".join('<tr><th scope="row">%s</th><td data-label="%s">%s</td><td data-label="%s">%s</td><td class="num" data-label="%s"><span class="price">£%s</span></td><td class="book-cell">%s</td></tr>'
+                   % (e(cpd.long_date(x["dates"][0], loc)), t["col_day"], e(DAYS_CY[strands[x["strand"]]["weekday"]] if loc == "cy" else strands[x["strand"]]["weekday"] + "s"), t["col_days"], html.unescape(cpd.date_run(x["dates"], loc)).replace("&middot;", "·"),
+                      t["col_price"], x["price"], interest(loc, name, x["dates"][0], "btn btn--small")) for x in group)
+    table = ('<table class="matrix calendar course-dates"><caption class="visually-hidden">%s</caption><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col" class="num">%s</th><th scope="col"><span class="visually-hidden">%s</span></th></tr></thead><tbody>%s</tbody></table>'
+             % (e(t["dates_cap"].replace("{c}", name)), t["col_date"], t["col_day"], t["col_days"], t["col_price"], t["interest"], rows))
+    top = ('<section class="page-top on-navy"><div class="wrap"><p class="eyebrow">%s</p><h1 class="display-l">%s</h1><p class="hero-line">%s %s · <span class="price">£%s</span></p><p class="block-s">%s</p></div></section>'
+           % (e(t["tag_cpd"].replace("{n}", str(c["level"]))), e(name), e(t["who_open"] if c.get("award") else t["who_cpd"]), e(t["days"](c["days"])), c["price"], interest(loc, name, c["dates"][0])))
+    return (top + '<section class="section"><div class="wrap"><h2>%s</h2><dl class="glance block-s">%s</dl></div></section>' % (e(t["glance_h"]), glance)
+            + '<section class="section section--white"><div class="wrap"><h2>%s</h2><div class="block-s">%s</div></div></section>' % (e(t["dates_h"]), table)
+            + '<section class="section"><div class="wrap"><h2>%s</h2><p class="block-s"><a class="btn btn--secondary" href="%s">%s</a></p><p class="block-s"><a href="%s">%s</a> · <a href="%s">%s</a></p></div></section>'
+              % (e(t["more_h"]), e(cpd.page_for(c, loc)), e(t["more_a"]), PATHS["courses"][loc], e(t["back"]), link("funding", loc), e(t["fees"])))
+
+
+def units():
+    return sorted({c["unit"] for c in cpd.load()["cohorts"]})
+
+
 BODIES = {"home": home, "courses": courses, "calendar": calendar}
 TITLES = {"home": "h1", "courses": "courses_h1", "calendar": "calendar_h1"}
 
 
-def page(key, loc, ribbon, legal):
+def page(key, loc, ribbon, legal, unit=None):
     t = T[loc]; other = "cy" if loc == "en" else "en"; lang = "en-GB" if loc == "en" else "cy"
+    if unit:
+        c = [x for x in cpd.load()["cohorts"] if x["unit"] == unit][0]
+        title, twin, body = html.unescape(cpd.title(c, loc)), unit_path(unit, other), unit_page(unit, loc)
+    else:
+        title, twin, body = t[TITLES[key]], PATHS[key][other], BODIES[key](loc)
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(t[TITLES[key]])} — Clwydian Academy</title>
+<title>{e(title)} — Clwydian Academy</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#14213D">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="{"cy" if loc == "en" else "en-GB"}" href="{PATHS[key][other]}">
+<link rel="alternate" hreflang="{"cy" if loc == "en" else "en-GB"}" href="{twin}">
 <link rel="preload" href="/assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/design.css">
 <script src="/assets/js/design.js" defer></script>
@@ -216,9 +256,9 @@ def page(key, loc, ribbon, legal):
 <a class="skip" href="#main">{e(t["skip"])}</a>
 {ribbon}
 <p class="proto-note">{e(t["proto"])}</p>
-{header(loc, key)}
+{header(loc, key, twin if unit else None)}
 <main id="main">
-{BODIES[key](loc)}
+{body}
 </main>
 {footer(loc, legal)}
 </body>
@@ -232,3 +272,7 @@ def build(out, write, ribbon, legal):
             rel = PATHS[key][loc].strip("/") + "/index.html"
             write(rel, page(key, loc, ribbon, legal[loc]))
             print("built", rel, "(academy in the new design, preview only)")
+    for unit in units():
+        for loc in ("en", "cy"):
+            write(unit_path(unit, loc).strip("/") + "/index.html", page("courses", loc, ribbon, legal[loc], unit=unit))
+    print("built", len(units()), "CPD course pages x2 (academy in the new design, preview only)")

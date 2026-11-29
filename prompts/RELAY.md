@@ -4527,3 +4527,11 @@ Attached: "Scheme of Learning – VTCT Skills Level 3 Diploma in Hairdressing (H
 
 ### REPORT — 29 Nov 2026 — PUSHED TO MAIN
 `main` fast-forwarded to `6a09de3`: the Level 3 page at 40 weeks and the enquiry form reading `?course=` and `?start=` are in the production build. The new academy pages remain preview-only.
+
+### REPORT — 29 Nov 2026 — A PAGE FOR EACH CPD COURSE IN THE NEW DESIGN (preview only)
+Seven pages, in English and Welsh, at `/design/academy/courses/<unit>/` (e.g. `/design/academy/courses/unhb385/`). Each has the course facts (level, length, hours, guided learning hours, group size, assessment, what you need), every 2027 date with its own "Register interest" button, and a link to the full live course page for the description. Every fact comes from `_data/cpd-2027.json`. The course cards now open these pages.
+- `academy_browser.mjs` 302 of 302: the same per-page checks as the other pages on all fourteen, plus each course's dates, price, hours and assessment against the data file.
+- Not yet: outcomes and "who it is for" in the new design (the old page still carries them); diploma pages; For salon owners, Apprenticeships, Contact.
+
+### WELSH FOR REVIEW
+"Cipolwg" · "Oriau" · "Oriau dysgu dan arweiniad" · "Asesu" · "Beth sydd ei angen arnoch" · "Nodyn pris" · "9am i 5pm, ynghyd â dysgu o bell dan arweiniad" · "Lefel {n} (Dyfarniad)" · "Dyddiadau yn 2027" · "Dyddiadau ar gyfer …" · "Pob dyddiad" · "Diwrnod" · "Pob cwrs" · "Beth mae’r cwrs yn ei gynnwys" · "Darllen tudalen lawn y cwrs" · "I steilwyr cymwysedig." · "Ar agor i bawb. Nid oes angen cymhwyster."

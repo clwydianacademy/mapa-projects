@@ -34,7 +34,8 @@ const diplomas = JSON.parse(readFileSync(path.join(REPO, '_data/courses.json'), 
 const units = new Set(cpd.cohorts.map((c) => c.unit)).size;
 const TOTAL = units + diplomas.length;
 const axePath = [path.join(REPO, 'node_modules/axe-core/axe.min.js'), '/tmp/claude-0/-home-user/b7783828-5981-52ae-b32b-0fd9c15f098e/scratchpad/axe/node_modules/axe-core/axe.min.js'].find((p) => existsSync(p));
-const PAGES = [['home', '/design/academy/', '/cy/design/academy/'], ['courses', '/design/academy/courses/', '/cy/design/academy/courses/'], ['calendar', '/design/academy/cpd-calendar/', '/cy/design/academy/cpd-calendar/']];
+const PAGES = [['home', '/design/academy/', '/cy/design/academy/'], ['courses', '/design/academy/courses/', '/cy/design/academy/courses/'], ['calendar', '/design/academy/cpd-calendar/', '/cy/design/academy/cpd-calendar/'],
+  ...[...new Set(cpd.cohorts.map((c) => c.unit))].sort().map((u) => [`course ${u}`, `/design/academy/courses/${u.toLowerCase()}/`, `/cy/design/academy/courses/${u.toLowerCase()}/`])];
 
 let passed = 0; let failed = 0;
 const check = (ok, what, detail = '') => { if (ok) { passed += 1; console.log(`  ok    ${what}`); } else { failed += 1; console.log(`  FAIL  ${what}${detail ? `\n        ${String(detail).slice(0, 700)}` : ''}`); } };
@@ -150,6 +151,18 @@ try {
   await page.locator('.calendar .interest').first().click();
   await page.waitForLoadState();
   check(new URL(page.url()).pathname === '/cy/cysylltu/' && (await page.locator('[name=message]').inputValue()).startsWith('Hoffwn'), 'register interest: the Welsh page goes to the Welsh form, in Welsh');
+
+  // ---- a course page: its facts are the data file's, and every one of its dates can be asked about ----
+  for (const u of new Set(cpd.cohorts.map((c) => c.unit))) {
+    const mine = cpd.cohorts.filter((c) => c.unit === u);
+    await page.goto(B + `/design/academy/courses/${u.toLowerCase()}/`);
+    check(await page.locator('.course-dates tbody tr').count() === mine.length && await page.locator('.course-dates .interest').count() === mine.length, `course ${u}: every date is a row with its own Register interest button (${mine.length})`);
+    const txt = await page.locator('main').innerText();
+    check(txt.includes(`£${mine[0].price}`) && txt.includes(String(mine[0].glh)) && txt.includes(mine[0].assessment_en), `course ${u}: price, hours and assessment are the data file's`);
+  }
+  await page.goto(B + '/design/academy/courses/');
+  await page.locator('#course-cards [data-type=cpd] h3 a').first().click();
+  check(/\/design\/academy\/courses\/[a-z0-9]+\/$/.test(new URL(page.url()).pathname), 'courses: a CPD card opens its course page in the new design', page.url());
 
   check(errors.length === 0, 'no script error and no missing file on any page', errors.join(' | '));
 } finally { await browser.close(); server.close(); }
