@@ -584,3 +584,10 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .btn--small { min-height: 48px; padding: 0 1rem; font-size: 0.875rem; white-space: nowrap; }
 @media (min-width: 761px) { .ds .calendar th:nth-child(1) { width: 15%; } .ds .calendar th:nth-child(2) { width: 29%; } .ds .calendar th:nth-child(3) { width: 19%; } .ds .calendar th:nth-child(6) { width: 18%; } }
 @media (max-width: 760px) { .ds .calendar .book-cell { grid-column: 1 / -1; grid-row: auto; text-align: left; margin-top: 0.5rem; } .ds .calendar .book-cell .btn { width: 100%; } }
+.ds .glance { display: grid; grid-template-columns: minmax(10rem, 16rem) 1fr; gap: 0; margin-bottom: 0; max-width: 56rem; }
+.ds .glance dt, .ds .glance dd { margin: 0; padding: 0.9rem 0; border-top: 1px solid var(--ink); }
+.ds .glance dt { font-weight: 700; }
+@media (max-width: 600px) { .ds .glance { grid-template-columns: 1fr; } .ds .glance dd { border-top: 0; padding-top: 0; } }
+.ds .page-top .hero-line .price { color: var(--white); }
+@media (min-width: 761px) { .ds .course-dates th:nth-child(1) { width: 18%; } .ds .course-dates th:nth-child(2) { width: 14%; } .ds .course-dates th:nth-child(3) { width: 40%; } .ds .course-dates th:nth-child(4) { width: 10%; } .ds .course-dates th:nth-child(5) { width: 18%; } }
+.ds .course-dates tbody th { font-family: var(--font-text); font-size: 1.0625rem; }
