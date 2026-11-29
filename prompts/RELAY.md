@@ -4788,3 +4788,16 @@ None new.
 
 ### WELSH FOR REVIEW
 None new.
+
+### REPORT — 29 Nov 2026 — ITEM 8 (PART): CPD PAGES TAKE THEIR DAYS FROM THE DATA; ITEM 11: A WELSH REVIEW COPY
+**Item 8, as far as it can go without the Director's content.** On Hair Extensions, Perming, Relaxing and Salon Business, the number of days and the weekday in the page's eyebrow and its "Duration" row are no longer typed: they are the `{{cpd:days:UNIT}}` token, read from `_data/cpd-2027.json`, in both languages. With the price (done earlier) and the dates table, the facts on those pages cannot now disagree with the calendar. Still typed by hand, and waiting on content: the week-by-week lists, "who it is for", the Level 2 Hairdressing length.
+
+**Item 11.** A Welsh speaker has to do the review; what could be done is make it one sitting's work. `scripts/welsh_review.py` writes `docs/welsh-review.html`: every page's English and Welsh side by side, block by block, from the built site — 35 pages, about 1,390 Welsh blocks, with a notes column when printed. Published for sharing at https://claude.ai/artifact/6tzu631XRmB5YtgkSRcqmG (private until Mark shares it). Nothing was "corrected" by machine.
+
+**Items 9 and 10** are the booking system's: see its RELAY. On `feat/salon` only.
+
+### NEEDS A HUMAN
+- Mark: share the review page with a Welsh speaker; send back the marked-up copy and the corrections will be made.
+
+### WELSH FOR REVIEW
+- "{n} dydd Llun, un yr wythnos" (Duration rows).
