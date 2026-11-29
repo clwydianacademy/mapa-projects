@@ -17,9 +17,9 @@
   --grey-700: #4A4A4A;
   --heather: #3C2848;
   --heather-tint: #EDE8F1;
-  --gold: #C9A96E;
+  --gold: #D1A23F;
   --bronze: #7A5C2E;
-  --navy: #14213D;
+  --navy: #1D1324;           /* since 29 Nov 2026 a heather so dark it is nearly black (Mark); the name is kept so no rule had to change */
   --error: #B3261E;
 
   --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -723,3 +723,41 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .legacy .on-navy .card a:not(.btn), .ds .legacy .on-dark .card a:not(.btn), .ds .legacy .on-navy .step a:not(.btn), .ds .legacy .on-dark .step a:not(.btn) { color: var(--heather); }
 .ds .legacy .on-navy .card small, .ds .legacy .on-dark .card small { color: var(--grey-700); }
 .ds .legacy .on-navy .card .eyebrow, .ds .legacy .on-dark .card .eyebrow { color: var(--heather); }
+
+/* ---- 29 Nov 2026 (Mark): more room, more pictures, fewer dark blocks ---- */
+.ds--academy { --section: 112px; }
+@media (max-width: 700px) { .ds--academy { --section: 68px; } }
+.ds .legacy .section--tight { padding-block: calc(var(--section) * 0.8); }
+.ds--academy .cards { gap: 2rem; }
+.ds .card--photo { padding-top: 0; overflow: hidden; }
+.ds .card--photo > picture { display: block; margin: 0 -1.5rem 0.5rem; }
+.ds .card--photo > picture img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 25%; }
+.ds .section--tint { background: var(--heather-tint); }
+.ds .illus-line { margin-top: 1rem; font-size: 0.9375rem; color: var(--grey-700); }
+.ds .photo-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; max-width: 1920px; margin: 0 auto; padding: 0 0 var(--section); }
+.ds .photo-strip picture, .ds .photo-strip img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 25%; }
+.ds .photo-strip .illus-line { grid-column: 1 / -1; margin: 0; padding-inline: var(--gutter); }
+@media (max-width: 700px) { .ds .photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds .photo-strip picture:nth-of-type(3) { display: none; } }
+/* the old pages' dark middle sections become light: one dark block a page (the closing banner), not three */
+.ds .legacy section.section.on-dark, .ds .legacy section.section.on-navy { background: var(--heather-tint); color: var(--ink); }
+.ds .legacy section.section.on-dark h2, .ds .legacy section.section.on-navy h2, .ds .legacy section.section.on-dark h3, .ds .legacy section.section.on-navy h3 { color: var(--ink); }
+.ds .legacy section.section.on-dark .eyebrow, .ds .legacy section.section.on-navy .eyebrow { color: var(--heather); }
+.ds .legacy section.section.on-dark a:not(.btn), .ds .legacy section.section.on-navy a:not(.btn) { color: var(--heather); }
+.ds .legacy section.section.on-dark small, .ds .legacy section.section.on-navy small, .ds .legacy section.section.on-dark dd small, .ds .legacy section.section.on-navy dd small { color: var(--grey-700); }
+.ds .legacy section.section.on-dark .meta-row, .ds .legacy section.section.on-navy .meta-row { border-color: var(--ink); }
+.ds .legacy section.section.on-dark .btn, .ds .legacy section.section.on-navy .btn { background: var(--heather); border-color: var(--heather); color: var(--white); }
+.ds .legacy section.section.on-dark .btn:hover, .ds .legacy section.section.on-navy .btn:hover { background: var(--white); color: var(--heather); }
+.ds .legacy section.section.on-dark .btn-ghost-light, .ds .legacy section.section.on-navy .btn-ghost-light, .ds .legacy section.section.on-dark .btn-outline, .ds .legacy section.section.on-navy .btn-outline { background: transparent; border-color: var(--heather); color: var(--heather); }
+.ds .legacy section.section.on-dark .btn-ghost-light:hover, .ds .legacy section.section.on-navy .btn-ghost-light:hover, .ds .legacy section.section.on-dark .btn-outline:hover, .ds .legacy section.section.on-navy .btn-outline:hover { background: var(--heather); color: var(--white); }
+.ds .legacy section.section.on-dark :focus-visible, .ds .legacy section.section.on-navy :focus-visible { outline-color: var(--heather); }
+.ds .tiles.audiences { margin-top: 3rem; }
+.ds .tiles.audiences .tile-from { font-weight: 400; }
+@media (max-width: 1000px) { .ds .tiles.audiences { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ds .tiles.audiences { grid-template-columns: 1fr; } .ds .tiles.audiences .tile picture, .ds .tiles.audiences .tile img { aspect-ratio: 3 / 2; } }
+.ds--academy .trust { border-color: var(--ink); }
+.ds .image-band .lede { margin-top: 1rem; }
+.ds .close-band.on-navy h2 { color: var(--white); }
+/* the old pages' numbered steps, like the salon's */
+.ds .legacy .steps { counter-reset: step; gap: 2rem; }
+.ds .legacy .step { counter-increment: step; padding: 1.25rem 0 0; background: none; border: 0; border-top: 1px solid currentColor; border-radius: 0; }
+.ds .legacy .step::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-display); font-weight: 900; font-stretch: 70%; font-size: 4rem; line-height: 1; margin-bottom: 0.75rem; }
