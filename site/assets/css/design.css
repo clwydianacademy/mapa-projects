@@ -15,7 +15,7 @@
   --paper: #F5F2EC;
   --white: #FFFFFF;
   --grey-700: #4A4A4A;
-  --heather: #3C2848;
+  --heather: #2B1A35;
   --heather-tint: #EDE8F1;
   --gold: #D1A23F;
   --bronze: #7A5C2E;
@@ -770,3 +770,6 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 /* the closing banner runs the full width, like the salon's closing band */
 .ds .legacy section:has(> .cta-banner) { background: var(--navy); color: var(--white); padding-block: var(--section); }
 .ds .legacy section:has(> .cta-banner) > .cta-banner { padding-block: 0; border-radius: 0; background: none; }
+.ds .hero--short .hero-media::after { content: none; }   /* an inner page's header is solid: nothing needs laying over its picture */
+.ds .hero--short + .section--flush { padding-top: calc(var(--section) * 0.6); }
+.ds .card--photo > picture { width: calc(100% + 3rem); max-width: none; }
