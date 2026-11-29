@@ -4775,3 +4775,16 @@ None new.
 
 ### REPORT — 29 Nov 2026 — PUSHED TO MAIN
 `main` fast-forwarded to `b6e2fab`: full-width heroes on every page, the darker heather and accent, forest-green Draft notices, no "for illustration" labels, and the opened-out inner pages are live.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"Go ahead with 4, 5, 6, 7. I think you can move on to 8, 9, 10, 11. Leave 1, 2, and 3 for the time being. We'll sort it out soon."
+
+### REPORT — 29 Nov 2026 — ITEM 5, THE LOGO REDRAWN; ITEM 7, THE PAGE CHECK IN TWO MINUTES
+**Logo.** `seal.svg` and `favicon.svg` now carry the darker heather `#2B1A35`, the richer gold `#D1A23F` and the paper cream `#F5F2EC`; the four seal PNGs, the touch icon and `favicon.ico` are redrawn FROM those two SVGs by the new `scripts/make_brand_assets.mjs` and `.py` (the old generator was never in the repository; `recolour_assets.py` could only shift one colour). The shapes are unchanged.
+
+**The page check.** `academy_browser.mjs` asked for every link on every page again, although the pages share a header and footer: about 5,000 requests, twenty minutes. Each address is now asked for once in the run. Timed: 1 minute 54 seconds, 924 of 924.
+
+(Item 4, the booking system's colours, is reported in the salon-booking repository's RELAY.) On `feat/salon` only.
+
+### WELSH FOR REVIEW
+None new.

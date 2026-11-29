@@ -71,6 +71,7 @@ const open = async (opts = {}) => {
   page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()}: ${r.url()}`); });
   return { ctx, page };
 };
+const seen = new Map();   // address -> status, for the link check
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
 try {
@@ -101,7 +102,9 @@ try {
       check(ghost.length === 0, `${id}: no text is the same colour as what it sits on`, ghost.join(' | '));
       const links = await page.evaluate(() => [...document.querySelectorAll('main a[href^="/"], header a[href^="/"], footer a[href^="/"]')].map((a) => a.getAttribute('href').split(/[?#]/)[0]));
       const dead = [];
-      for (const href of new Set(links)) { const r = await page.request.get(B + href); if (r.status() !== 200) dead.push(href); }
+      // each address is asked for ONCE in the whole run: the pages share a header and a footer, and asking again for
+      // every page made this run twenty minutes long
+      for (const href of new Set(links)) { if (!seen.has(href)) seen.set(href, (await page.request.get(B + href)).status()); if (seen.get(href) !== 200) dead.push(href); }
       check(dead.length === 0, `${id}: every link on the page goes somewhere`, dead.join(' '));
       const text = await page.evaluate(() => document.body.innerText);
       if (['home', 'courses', 'calendar'].includes(name)) check(!/PLA\b|Personal Learning Account|Cyfrif Dysgu Personol/.test(text), `${id}: no PLA`);
