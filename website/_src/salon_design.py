@@ -290,7 +290,7 @@ def models(c):
     what = (salon.t("models_what", c.loc).replace("{lo}", salon.money(salon.val(m["colour_product_cost"])[0])).replace("{hi}", salon.money(salon.val(m["colour_product_cost"])[1])).replace("{deposit}", salon.money(salon.val(m["refundable_deposit"])))
             if salon.printable(m) else salon.t("models_tbc", c.loc))
     # an enquiry goes through the site's own contact form (check_forms: no email link dressed as a button)
-    mail = '<p><a class="btn btn--secondary" href="%s">%s</a></p>' % (CONTACT[c.loc], e(w["m_ask"]))
+    mail = '<p><a class="btn btn--secondary" href="%s">%s</a></p>' % (CONTACT[c.loc] + "?enquiry=model#register", e(w["m_ask"]))
     cards = ('<li class="level-card"><h2 class="h3">%s</h2><p>%s</p><p><a class="btn" href="%s">%s</a></p></li>' % (e(w["m_client"]), e(w["m_client_p"]), c.book_home, e(w["book_long"]))
              + '<li class="level-card"><h2 class="h3">%s</h2><p>%s</p>%s</li>' % (e(w["m_assess"]), what, mail)
              + '<li class="level-card"><h2 class="h3">%s</h2><p>%s</p>%s</li>' % (e(w["m_creative"]), e(w["m_creative_p"]), mail))

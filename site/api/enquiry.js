@@ -53,6 +53,7 @@ const ENQUIRY = {
   apprentice: { en: "Taking on an apprentice",            cy: "Cymryd prentis" },
   funding:    { en: "Funding",                            cy: "Cyllid" },
   funder:     { en: "Funder or partner enquiry",          cy: "Ymholiad cyllidwr neu bartner" },
+  model:      { en: "Being a model in the training salon", cy: "Bod yn fodel yn y salon hyfforddi" },
   other:      { en: "Something else",                     cy: "Rhywbeth arall" },
 };
 const isEnquiry = (k) => Object.prototype.hasOwnProperty.call(ENQUIRY, k);

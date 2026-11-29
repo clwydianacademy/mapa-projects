@@ -4649,3 +4649,9 @@ Seven pages, in English and Welsh, at `/design/academy/courses/<unit>/` (e.g. `/
 
 ### WELSH FOR REVIEW
 None new.
+
+### REPORT — 29 Nov 2026 — MODELS: THE SALON'S "ASK ABOUT BEING A MODEL" BUTTONS OPEN THE ENQUIRY FORM ALREADY SET
+A new enquiry type, "Being a model in the training salon", in the contact form (both languages), in `site/api/enquiry.js` (so the email to the academy and the confirmation name it), and the two buttons on `/salon/models/` and its Welsh twin now go to `/contact/?enquiry=model#register`. No new form and no form on a salon page: the guard that forbids that is untouched. `test_enquiry.js` 23, `salon_browser.mjs` 316, links, forms, locale and claims clean. On `feat/salon` only.
+
+### WELSH FOR REVIEW
+- "Bod yn fodel yn y salon hyfforddi"
