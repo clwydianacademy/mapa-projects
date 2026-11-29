@@ -4655,3 +4655,27 @@ A new enquiry type, "Being a model in the training salon", in the contact form (
 
 ### WELSH FOR REVIEW
 - "Bod yn fodel yn y salon hyfforddi"
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"push then build 3.. the other issue is the hero's there are no heros on the pages which we need. we did have a salon one then the hero on our salon has an issue with the overlay, its too dark and covers the actual hero"
+
+### REPORT — 29 Nov 2026 — PUSHED; THE HERO NO LONGER COVERS ITS PHOTOGRAPH; EVERY ACADEMY PAGE HAS A PHOTOGRAPH AT THE TOP
+**Pushed**: `main` fast-forwarded to `86a6bcd` (the tidy-up and the models enquiry type).
+
+**The salon's hero.** The near-solid scrim behind the words is gone. The words now have their own solid panel beside the photograph (46% / 54% on a desk) and below it on a phone, so nothing is laid over the picture except a short fade directly under the transparent header, where the menu's white words would otherwise sit on a pale wall. `salon_browser.mjs` 316 of 316, including the measured contrast of the eyebrow, heading and line.
+
+**Academy heroes.**
+- Home: the training-salon photograph the old home page carried (`hero-training`), beside the heading; the four audience buttons in a navy band under it.
+- Courses and CPD calendar: a shorter version with a photograph.
+- Every other academy page with a top section (courses, apprenticeships, for salon owners, funding, about, contact, guides): a photograph from the approved set set into its own top, chosen by page (`PHOTO` in `design_academy.py`).
+- Every one of these photographs is stock and carries the label "Photograph for illustration" on the picture.
+- `academy_browser.mjs` 870 of 870 (it now waits out the hero's 700ms entrance before measuring contrast).
+
+**On `feat/salon` only** until Mark says push.
+
+### NEEDS A HUMAN
+- The photographs are stock, chosen by me to fit each page. Mark or the Director may want different ones per page, and real photographs when the salon opens.
+- The privacy page and the 404 page have no top photograph.
+
+### WELSH FOR REVIEW
+- "Ffotograff at ddibenion darlunio" · "Dysgwyr yn gweithio ar gleientiaid mewn salon hyfforddi, gydag addysgwr yn arwain toriad"

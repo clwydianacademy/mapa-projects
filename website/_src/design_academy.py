@@ -159,8 +159,34 @@ def filters(loc, recs):
             chips("length", [("short", t["len_short"]), ("mid", t["len_mid"]), ("long", t["len_long"])]), chips("day", days), chips("price", [("low", t["p_low"]), ("mid", t["p_mid"]), ("high", t["p_high"]), ("ask", t["p_ask"])]), e(t["count_one"]), e(t["count_many"]), e(t["clear"]))
 
 
-def page_top(loc, h1, line):
-    return '<section class="page-top on-navy"><div class="wrap"><p class="eyebrow">%s</p><h1 class="display-l">%s</h1><p class="hero-line">%s</p></div></section>' % (e(T[loc]["eyebrow"]), e(h1), e(line))
+NOTE = {"en": "Photograph for illustration", "cy": "Ffotograff at ddibenion darlunio"}
+TRAINING_ALT = {"en": "Learners working on clients in a training salon, with an educator guiding a cut", "cy": "Dysgwyr yn gweithio ar gleientiaid mewn salon hyfforddi, gydag addysgwr yn arwain toriad"}
+# which approved photograph heads which page (all stock, each labelled as illustration)
+PHOTO = (("/courses/cpd-calendar/", "salon-curl-01"), ("/courses/nvq-level-2-barbering/", "salon-gents-01"), ("/courses/hair-extensions-course/", "salon-waves-01"), ("/courses/perming-course/", "salon-perm-01"),
+         ("/courses/hair-relaxing-course/", "salon-colour-03"), ("/courses/colour-and-lightening/", "salon-colour-01"), ("/courses/consultation-retail-cpd/", "salon-blonde-01"), ("/courses/salon-business-course/", "salon-colour-02"),
+         ("/courses/skin-cancer-awareness/", "salon-gents-02"), ("/courses/nvq-level-3-hairdressing/", "salon-cut-02"), ("/courses/", "salon-cut-01"), ("/apprenticeships/", "salon-gents-01"), ("/for-salons/", "academy-styles-01"),
+         ("/funding/", "salon-waves-02"), ("/about/", "academy-styles-01"), ("/contact/", "salon-blonde-01"), ("/guides/", "salon-cut-01"))
+
+
+def photo_for(path):
+    return next((stem for prefix, stem in PHOTO if path.startswith(prefix)), None)
+
+
+def media(stem, loc, sizes="(max-width: 800px) 100vw, 44vw"):
+    """The picture at the top of a page, with its 'for illustration' label on it."""
+    pic = showcase.picture(stem, loc, sizes, cls="hero-media", eager=True)
+    return pic.replace("</picture>", '<span class="hero-note">%s</span></picture>' % e(NOTE[loc]))
+
+
+def training_media(loc):
+    """The academy home's own photograph: the training-salon scene the old home page carried."""
+    ws = ((960, 640), (1440, 960), (1920, 1280), (2560, 1707)); src = lambda ext: ", ".join("/assets/img/hero-training-%d.%s %dw" % (w, ext, w) for w, _h in ws)
+    return ('<picture class="hero-media"><source type="image/webp" srcset="%s" sizes="(max-width: 800px) 100vw, 54vw"><img src="/assets/img/hero-training-960.jpg" srcset="%s" sizes="(max-width: 800px) 100vw, 54vw" width="960" height="640" alt="%s" loading="eager" fetchpriority="high" decoding="async">'
+            '<span class="hero-note">%s</span></picture>') % (src("webp"), src("jpg"), e(TRAINING_ALT[loc]), e(NOTE[loc]))
+
+
+def page_top(loc, h1, line, stem):
+    return '<section class="hero hero--short">%s<div class="wrap hero-body"><p class="eyebrow">%s</p><h1 class="display-l">%s</h1><p class="hero-line">%s</p></div></section>' % (media(stem, loc), e(T[loc]["eyebrow"]), e(h1), e(line))
 
 
 def home(loc):
@@ -172,8 +198,9 @@ def home(loc):
     fam = "".join('<li class="card"><h3><a href="%s">%s</a></h3><p>%s</p></li>' % (link(k, loc, q), e(a), e(b)) for a, b, k, q in t["families"])
     faq = "".join('<details><summary>%s</summary><div class="answer"><p>%s</p></div></details>' % (e(q), e(a).replace("{seats}", str(data["seats_per_cohort"]))) for q, a in t["faq"])
     sec = lambda ident, h, body, cls="": '<section class="section %s" id="%s" aria-labelledby="%s-h"><div class="wrap"><h2 id="%s-h">%s</h2>%s</div></section>' % (cls, ident, ident, ident, e(h), body)
-    return ('<section class="page-top page-top--home on-navy"><div class="wrap"><p class="eyebrow">%s</p><h1 class="display-xl">%s</h1><p class="hero-line">%s</p><h2 class="visually-hidden">%s</h2><ul class="audiences">%s</ul></div></section>'
-            % (e(t["eyebrow"]), e(t["h1"]), e(t["line"]), e(t["audience_h"]), aud)
+    return ('<section class="hero" aria-labelledby="hero-h">%s<div class="wrap hero-body"><p class="eyebrow">%s</p><h1 class="display-xl" id="hero-h">%s</h1><p class="hero-line">%s</p><div class="btn-row"><a class="btn btn--gold" href="%s">%s</a></div></div></section>'
+            '<section class="on-navy audience-band" aria-labelledby="aud-h"><div class="wrap"><h2 class="visually-hidden" id="aud-h">%s</h2><ul class="audiences">%s</ul></div></section>'
+            % (training_media(loc), e(t["eyebrow"]), e(t["h1"]), e(t["line"]), PATHS["courses"][loc], e(t["find"]), e(t["audience_h"]), aud)
             + sec("next", t["next_h"], '<ul class="cards block">%s</ul><p class="block-s"><a class="btn btn--secondary" href="%s">%s</a></p>' % (nxt, PATHS["calendar"][loc], e(t["all_dates"])))
             + sec("families", t["families_h"], '<ul class="cards block">%s</ul>' % fam, "section--white")
             + '<section class="section" id="salon" aria-labelledby="salon-h"><div class="wrap"><div class="split"><figure class="illus">%s<figcaption>%s</figcaption></figure><div><h2 id="salon-h">%s</h2><p>%s</p><p><a class="btn btn--secondary" href="%s">%s</a></p></div></div></div></section>' % (showcase.picture("salon-colour-01", loc, "(max-width: 800px) 100vw, 50vw"), e(t["illus"]), e(t["salon_h"]), e(t["salon_p"]), link("salon", loc), e(t["salon_a"]))
@@ -183,7 +210,7 @@ def home(loc):
 
 def courses(loc):
     t = T[loc]; recs = records(loc)
-    return page_top(loc, t["courses_h1"], t["courses_line"]) + '<section class="section"><div class="wrap">%s<ul class="cards" id="course-cards">%s</ul><p class="no-results" id="no-courses" hidden>%s</p></div></section>' % (filters(loc, recs), "".join(card(r, loc) for r in recs), e(t["none"]))
+    return page_top(loc, t["courses_h1"], t["courses_line"], "salon-cut-01") + '<section class="section"><div class="wrap">%s<ul class="cards" id="course-cards">%s</ul><p class="no-results" id="no-courses" hidden>%s</p></div></section>' % (filters(loc, recs), "".join(card(r, loc) for r in recs), e(t["none"]))
 
 
 def calendar(loc):
@@ -198,7 +225,7 @@ def calendar(loc):
         blocks.append('<div class="month" id="m-%s"><h2>%s</h2><table class="matrix calendar"><caption class="visually-hidden">%s</caption><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col" class="num">%s</th><th scope="col" class="num">%s</th><th scope="col"><span class="visually-hidden">%s</span></th></tr></thead><tbody>%s</tbody></table></div>'
                       % (ym, e(month), e(t["month_cap"].replace("{m}", month)), t["col_date"], t["col_course"], t["col_length"], t["col_price"], t["col_places"], t["interest"], rows))
     chips = '<nav class="tabs" aria-label="%s"><ul>%s</ul></nav>' % (e(t["chips"]), "".join('<li><a href="#m-%s">%s</a></li>' % (ym, MONTHS[loc][int(ym[5:]) - 1]) for ym in by))
-    return page_top(loc, t["calendar_h1"], t["calendar_line"]) + '<section class="section"><div class="wrap">%s%s<p class="block-s"><a href="%s">%s</a></p></div></section>' % (chips, "".join(blocks), link("funding", loc), e(t["fees"]))
+    return page_top(loc, t["calendar_h1"], t["calendar_line"], "salon-curl-01") + '<section class="section"><div class="wrap">%s%s<p class="block-s"><a href="%s">%s</a></p></div></section>' % (chips, "".join(blocks), link("funding", loc), e(t["fees"]))
 
 
 def dates_section(unit, loc):
@@ -264,6 +291,9 @@ def restyle_body(old, page, loc, legal):
     if unit:
         cut = main.index("</section>") + len("</section>")
         main = main[:cut] + dates_section(unit, loc) + main[cut:]
+    stem = photo_for(page["en"]["path"])
+    if stem and '<section class="page-hero">' in main:
+        main = main.replace('<section class="page-hero">', '<section class="page-hero page-hero--photo">' + media(stem, loc), 1)
     key = next((k for prefix, k in SECTION if page["en"]["path"].startswith(prefix)), None)
     ribbon = re.search(r'<aside class="sc-preview".*?</aside>', old, re.S)
     return (head + "</head>\n" + '<body class="ds ds--academy academy-page">\n<a class="skip" href="#main">%s</a>\n%s\n%s\n<main id="main" class="legacy">\n%s\n</main>\n%s\n</body>\n</html>\n'

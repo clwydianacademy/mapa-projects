@@ -107,17 +107,34 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 /* ---------- hero: full-bleed, eyebrow, H1, one line, two buttons ----------
    The picture is behind; a <video> can replace it later inside .hero-media (poster, muted,
    loop, with the pause button design.js adds). */
-.ds .hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: min(92svh, 980px); max-width: 1920px; margin-inline: auto; color: var(--white); background: var(--ink); overflow: hidden; }
-.ds .hero-media { position: absolute; inset: 0; z-index: -2; }
-.ds .hero-media img, .ds .hero-media video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.ds .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11, 11, 12, 0.3) 0%, rgba(11, 11, 12, 0.05) 30%, rgba(11, 11, 12, 0.05) 100%); }
-/* THE WORDS SIT ON THEIR OWN DARK GROUND, whatever the photograph is doing behind them.
-   Measured on the 19 Nov hero: over the picture alone the gold eyebrow was 1.5:1 on a phone and
-   1.7:1 on a desk (hair, a pale wall). A scrim the full width of the hero rises behind the text
-   block and is solid ink, near enough, before the first word. design_browser.mjs measures it. */
-.ds .hero-body { position: relative; padding-block: 1.75rem clamp(2rem, 5vw, 4rem); }
-.ds .hero-body::before { content: ""; position: absolute; z-index: -1; top: -7rem; bottom: 0; left: 50%; width: 100vw; max-width: 1920px; transform: translateX(-50%);
-  background: linear-gradient(180deg, rgba(11, 11, 12, 0) 0, rgba(11, 11, 12, 0.6) 3.5rem, rgba(11, 11, 12, 0.9) 7rem, rgba(11, 11, 12, 0.94) 100%); }
+.ds .hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: stretch; min-height: min(88svh, 900px); max-width: 1920px; margin-inline: auto; color: var(--white); background: var(--ink); overflow: hidden; }
+/* THE PHOTOGRAPH IS NOT COVERED (Mark, 29 Nov 2026: the overlay was "too dark and covers the actual hero").
+   The words have their own solid panel beside the picture, and on a phone below it. Nothing is laid over the
+   picture but a short fade under the header, so the header's white words can be read on a pale wall. */
+.ds .hero-media { position: relative; display: block; grid-column: 2; grid-row: 1; min-height: 100%; }
+.ds .hero-media img, .ds .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.ds .hero-media::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 7.5rem; background: linear-gradient(180deg, rgba(11, 11, 12, 0.82) 0, rgba(11, 11, 12, 0.78) 4.75rem, rgba(11, 11, 12, 0) 100%); pointer-events: none; }
+.ds .hero > .hero-body { position: relative; grid-column: 1; grid-row: 1; align-self: end; width: auto; max-width: none; margin: 0; padding: 8rem clamp(1.5rem, 4vw, 4rem) clamp(2rem, 5vw, 4rem) var(--gutter); }
+@media (max-width: 800px) {
+  .ds .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .ds .hero-media { grid-column: 1; grid-row: 1; min-height: 0; height: 44svh; min-height: 280px; }
+  .ds .hero > .hero-body { grid-column: 1; grid-row: 2; padding: 1.75rem var(--gutter) 2.25rem; }
+}
+.ds--academy .hero { background: var(--navy); }
+.ds--academy .hero-media::after { content: none; }
+.ds .hero-note { position: absolute; right: 0; bottom: 0; z-index: 1; margin: 0; padding: 0.3rem 0.6rem; max-width: none; background: var(--ink); color: var(--white); font-size: 0.8125rem; }
+/* the same, shorter: the top of an inner academy page */
+.ds .hero--short { min-height: 0; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
+.ds .hero--short > .hero-body { align-self: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.ds .hero--short .hero-media { min-height: 340px; }
+@media (max-width: 800px) { .ds .hero--short { grid-template-columns: minmax(0, 1fr); } .ds .hero--short .hero-media { height: 34svh; min-height: 220px; } }
+/* …and the old pages' own top (.legacy .page-hero) when it carries a photograph */
+.ds .legacy .page-hero--photo { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); align-items: stretch; padding: 0; max-width: 1920px; margin-inline: auto; overflow: hidden; }
+.ds .legacy .page-hero--photo > .wrap { grid-column: 1; grid-row: 1; align-self: center; width: auto; max-width: none; margin: 0; padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 4rem) clamp(2.5rem, 6vw, 4.5rem) var(--gutter); }
+.ds .legacy .page-hero--photo > .hero-media { min-height: 340px; }
+@media (max-width: 800px) { .ds .legacy .page-hero--photo { grid-template-columns: minmax(0, 1fr); } .ds .legacy .page-hero--photo > .hero-media { grid-column: 1; grid-row: 1; height: 34svh; min-height: 220px; } .ds .legacy .page-hero--photo > .wrap { grid-row: 2; padding: 1.75rem var(--gutter) 2.25rem; } }
+.ds .audience-band { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
+.ds .audience-band .audiences { margin-top: 0; padding-top: 1.5rem; }
 .ds .hero .eyebrow { color: var(--gold); }
 .ds .hero .display-xl { max-width: 14ch; }
 .ds .hero-line { margin: 1.25rem 0 1.75rem; max-width: 44ch; font-size: 1.1875rem; }

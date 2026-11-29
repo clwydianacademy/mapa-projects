@@ -81,10 +81,10 @@ try {
     // ---- the hero's words always sit on dark (designer, 29 Nov): MEASURED from the pixels behind them ----
     for (const [vw, vh] of [[390, 844], [320, 700], [1440, 900]]) {
       await page.setViewportSize({ width: vw, height: vh }); await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(900);
-      const boxes = await page.evaluate(() => { const h = document.querySelector('.hero'); const out = {}; for (const [k, sel] of [['eyebrow', '.eyebrow'], ['h1', 'h1'], ['line', '.hero-line']]) { const n = h.querySelector(sel); const r = n.getBoundingClientRect(); out[k] = { x: Math.max(0, r.x), y: Math.max(0, r.y), width: Math.min(r.width, window.innerWidth - r.x), height: r.height, colour: getComputedStyle(n).color }; n.style.visibility = 'hidden'; } return out; });
+      const boxes = await page.evaluate(() => { const h = document.querySelector('.hero'); const out = {}; for (const [k, sel] of [['eyebrow', '.eyebrow'], ['h1', 'h1'], ['line', '.hero-line']]) { const n = h.querySelector(sel); const r = n.getBoundingClientRect(); out[k] = { x: Math.max(0, r.x), y: Math.max(0, r.y + window.scrollY), width: Math.min(r.width, window.innerWidth - r.x), height: r.height, colour: getComputedStyle(n).color }; n.style.visibility = 'hidden'; } return out; });
       const worst = {};
       for (const [k, b] of Object.entries(boxes)) {
-        const file = path.join(out, `hero-${name}-${vw}-${k}.png`); await page.screenshot({ path: file, clip: { x: b.x, y: b.y, width: Math.max(1, b.width), height: Math.max(1, b.height) } });
+        const file = path.join(out, `hero-${name}-${vw}-${k}.png`); await page.screenshot({ path: file, fullPage: true, clip: { x: b.x, y: b.y, width: Math.max(1, b.width), height: Math.max(1, b.height) } });   // page coordinates: on a phone the words are under the picture, and may be under the fold
         const lum = spawnSync('python3', [path.join(REPO, 'scripts', 'luminance.py'), file, b.colour], { encoding: 'utf8' });
         worst[k] = Number(lum.stdout.trim());
       }

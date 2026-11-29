@@ -82,6 +82,7 @@ try {
       const id = `${name} (${loc})`;
       const { page } = desk;
       await page.goto(B + url);
+      await page.waitForTimeout(800);   // the hero's one 700ms entrance: measure what a visitor reads, not a frame of the fade
       check(await page.locator('h1').count() === 1, `${id}: one H1`);
       check(await page.getAttribute('html', 'lang') === (loc === 'en' ? 'en-GB' : 'cy'), `${id}: the page says its language`);
       check(await page.locator('link[rel=canonical]').count() === 1 && (await page.title()).length > 10, `${id}: the page keeps its title and canonical address`);
