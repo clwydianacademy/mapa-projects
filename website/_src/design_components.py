@@ -256,7 +256,7 @@ def page(loc, ribbon, legal):
   <div class="block"><h3 class="h2">{e(t["ba_h"])}</h3><div class="ba"><div class="ba-stage">{img("salon-cut-01", "ba-before")}{img("salon-cut-02", "ba-after")}<span class="ba-label ba-label--before">{e(t["before"])}</span><span class="ba-label ba-label--after">{e(t["after"])}</span></div>
     <div class="ba-controls"><button type="button" data-ba="100">{e(t["before"])}</button><input type="range" min="0" max="100" value="50" step="5" aria-label="{e(t["ba_range"])}" data-valuetext="{e(t["ba_value"])}"><button type="button" data-ba="0">{e(t["after"])}</button></div>
     <p class="secondary small">{e(t["ba_note"])}</p></div></div>
-  <div class="block" id="strip"><h3 class="h2">{e(t["strip_h"])}</h3><p class="secondary small">{e(t["strip_note"])}</p><ul class="strip" tabindex="0" aria-label="{e(t["strip_h"])}">{strip}</ul></div>
+  <div class="block" id="strip"><h3 class="h2">{e(t["strip_h"])}</h3><p class="secondary small">{e(t["strip_note"])}</p><ul class="strip" tabindex="0" role="list" aria-label="{e(t["strip_h"])}">{strip}</ul></div>
 </div></section>
 <section class="section" id="arrival" aria-labelledby="arrival-h"><div class="wrap"><p class="eyebrow">{t["s_arrival"][0]}</p><h2 id="arrival-h">{e(t["arr_h"])}</h2>
   <div class="arrival block"><dl>{arrival}</dl><a class="map" href="https://www.openstreetmap.org/search?query=St%20Asaph%20Business%20Park" rel="noopener">{map_art}<span>{e(t["map"])}{ARROW.replace('class="arrow"', 'class="arrow" width="32" height="32"')}</span></a></div>

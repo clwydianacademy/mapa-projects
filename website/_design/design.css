@@ -110,8 +110,14 @@ body.ds { margin: 0; background: var(--paper); color: var(--ink); font-family: v
 .ds .hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: min(92svh, 980px); max-width: 1920px; margin-inline: auto; color: var(--white); background: var(--ink); overflow: hidden; }
 .ds .hero-media { position: absolute; inset: 0; z-index: -2; }
 .ds .hero-media img, .ds .hero-media video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.ds .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11, 11, 12, 0.25) 0%, rgba(11, 11, 12, 0.1) 35%, rgba(11, 11, 12, 0.78) 100%); }
-.ds .hero-body { padding-block: clamp(2rem, 6vw, 5rem); }
+.ds .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11, 11, 12, 0.3) 0%, rgba(11, 11, 12, 0.05) 30%, rgba(11, 11, 12, 0.05) 100%); }
+/* THE WORDS SIT ON THEIR OWN DARK GROUND, whatever the photograph is doing behind them.
+   Measured on the 19 Nov hero: over the picture alone the gold eyebrow was 1.5:1 on a phone and
+   1.7:1 on a desk (hair, a pale wall). A scrim the full width of the hero rises behind the text
+   block and is solid ink, near enough, before the first word. design_browser.mjs measures it. */
+.ds .hero-body { position: relative; padding-block: 1.75rem clamp(2rem, 5vw, 4rem); }
+.ds .hero-body::before { content: ""; position: absolute; z-index: -1; top: -7rem; bottom: 0; left: 50%; width: 100vw; max-width: 1920px; transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(11, 11, 12, 0) 0, rgba(11, 11, 12, 0.6) 3.5rem, rgba(11, 11, 12, 0.9) 7rem, rgba(11, 11, 12, 0.94) 100%); }
 .ds .hero .eyebrow { color: var(--gold); }
 .ds .hero .display-xl { max-width: 14ch; }
 .ds .hero-line { margin: 1.25rem 0 1.75rem; max-width: 44ch; font-size: 1.1875rem; }

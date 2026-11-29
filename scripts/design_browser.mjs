@@ -78,6 +78,20 @@ try {
     }
     const m = await page.evaluate(() => { const h = document.querySelector('h1'); return parseFloat(getComputedStyle(h).fontSize); });
     await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(100);
+    // ---- the hero's words always sit on dark (designer, 29 Nov): MEASURED from the pixels behind them ----
+    for (const [vw, vh] of [[390, 844], [320, 700], [1440, 900]]) {
+      await page.setViewportSize({ width: vw, height: vh }); await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(900);
+      const boxes = await page.evaluate(() => { const h = document.querySelector('.hero'); const out = {}; for (const [k, sel] of [['eyebrow', '.eyebrow'], ['h1', 'h1'], ['line', '.hero-line']]) { const n = h.querySelector(sel); const r = n.getBoundingClientRect(); out[k] = { x: Math.max(0, r.x), y: Math.max(0, r.y), width: Math.min(r.width, window.innerWidth - r.x), height: r.height, colour: getComputedStyle(n).color }; n.style.visibility = 'hidden'; } return out; });
+      const worst = {};
+      for (const [k, b] of Object.entries(boxes)) {
+        const file = path.join(out, `hero-${name}-${vw}-${k}.png`); await page.screenshot({ path: file, clip: { x: b.x, y: b.y, width: Math.max(1, b.width), height: Math.max(1, b.height) } });
+        const lum = spawnSync('python3', [path.join(REPO, 'scripts', 'luminance.py'), file, b.colour], { encoding: 'utf8' });
+        worst[k] = Number(lum.stdout.trim());
+      }
+      await page.evaluate(() => { for (const n of document.querySelectorAll('.hero .eyebrow, .hero h1, .hero .hero-line')) n.style.visibility = ''; });
+      check(worst.eyebrow >= 4.5 && worst.line >= 4.5 && worst.h1 >= 3, `${name}: hero at ${vw}px — against the brightest part of the picture behind them, the eyebrow is ${worst.eyebrow}:1, the heading ${worst.h1}:1, the line ${worst.line}:1 (4.5 needed; 3 for the large heading)`, JSON.stringify(worst));
+    }
+    await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(100);
     check(await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)) === 48, `${name}: on a phone the hero heading is 3rem (48px)`);
     if (shots) await page.screenshot({ path: `${shots}/${name}-390.jpg`, type: 'jpeg', quality: 70, fullPage: true });
     check(await page.evaluate(() => [...document.images].every((i) => i.getAttribute('width') && i.getAttribute('height') && i.naturalWidth > 0)), `${name}: every image loaded and has a width and a height`);
@@ -85,6 +99,8 @@ try {
     // ---- keyboard ----
     const focus = await page.evaluate(async () => { const all = [...document.querySelectorAll('a[href], button, [tabindex="0"]')].filter((n) => n.offsetParent || n.classList.contains('skip')); const bad = []; for (const n of all) { n.focus(); const c = getComputedStyle(n); if (document.activeElement !== n || (c.outlineStyle === 'none' || parseFloat(c.outlineWidth) < 2)) bad.push(n.textContent.trim().slice(0, 20)); } return { n: all.length, bad }; });
     check(focus.bad.length === 0, `${name}: all ${focus.n} links take keyboard focus and show a focus ring of 2px or more`, focus.bad.join(' | '));
+    const unnamed = await page.evaluate(() => [...document.querySelectorAll('[tabindex="0"]')].filter((n) => !(n.getAttribute('aria-label') || n.getAttribute('aria-labelledby')) || !(n.getAttribute('role') || ['UL', 'OL'].includes(n.tagName))).map((n) => n.className));
+    check(unnamed.length === 0, `${name}: every scrollable region that takes focus has a role and an accessible name`, unnamed.join(', '));
     // ---- axe ----
     if (axePath) { await page.evaluate(readFileSync(axePath, 'utf8')); const v = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`)); check(v.length === 0, `${name}: axe finds nothing (WCAG 2.2 A and AA)`, v.join('\n        ')); } else console.log(`  ----  axe-core is not on this machine: ${name} DID NOT RUN through axe`);
     check(errors.length === 0 && outside.length === 0, `${name}: no script error, no failed request, nothing fetched from another site`, [...errors, ...outside].slice(0, 3).join(' | '));

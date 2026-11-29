@@ -35,7 +35,7 @@ T = {
   "colour_h": "Colour", "colour_p": "Ink, paper and white carry the page. Deep heather is the one brand accent. Gold is for dark surfaces only: on a light one it cannot be read.",
   "roles": {"ink": "Text, dark surfaces, salon buttons", "paper": "Page background", "white": "Cards, salon background", "grey-700": "Secondary text", "heather": "The brand accent", "heather-tint": "Tags and panels",
             "gold": "Rules and labels on dark", "bronze": "Gold-family text on light", "navy": "Academy header and footer", "error": "Form errors, with icon and text"},
-  "contrast_h": "Contrast, measured", "contrast_cap": "Contrast ratio of each pairing the system uses, calculated from the colour values", "on": "on", "pair": "Pairing", "ratio": "Ratio", "use": "Passes",
+  "contrast_h": "Contrast, measured", "contrast_region": "Contrast table", "contrast_cap": "Contrast ratio of each pairing the system uses, calculated from the colour values", "on": "on", "pair": "Pairing", "ratio": "Ratio", "use": "Passes",
   "aa": "AA", "aaa": "AAA", "labels": "labels only",
   "buttons_h": "Buttons", "buttons_p": "56 pixels high. One primary action on a screen.",
   "b_salon": "Salon, on light", "b_dark": "Salon, on ink", "b_acad": "Academy, on light", "b_navy": "Academy, on navy",
@@ -58,7 +58,7 @@ T = {
   "colour_h": "Lliw", "colour_p": "Inc, papur a gwyn sy’n cario’r dudalen. Grug dwfn yw unig acen y brand. Mae aur ar gyfer arwynebau tywyll yn unig: ar un golau ni ellir ei ddarllen.",
   "roles": {"ink": "Testun, arwynebau tywyll, botymau’r salon", "paper": "Cefndir y dudalen", "white": "Cardiau, cefndir y salon", "grey-700": "Testun eilaidd", "heather": "Acen y brand", "heather-tint": "Tagiau a phaneli",
             "gold": "Llinellau a labeli ar dywyll", "bronze": "Testun lliw aur ar olau", "navy": "Pennyn a throedyn yr academi", "error": "Gwallau ffurflen, gydag eicon a thestun"},
-  "contrast_h": "Cyferbyniad, wedi’i fesur", "contrast_cap": "Cymhareb cyferbyniad pob pâr y mae’r system yn ei ddefnyddio, wedi’i chyfrifo o werthoedd y lliwiau", "on": "ar", "pair": "Pâr", "ratio": "Cymhareb", "use": "Yn pasio",
+  "contrast_h": "Cyferbyniad, wedi’i fesur", "contrast_region": "Tabl cyferbyniad", "contrast_cap": "Cymhareb cyferbyniad pob pâr y mae’r system yn ei ddefnyddio, wedi’i chyfrifo o werthoedd y lliwiau", "on": "ar", "pair": "Pâr", "ratio": "Cymhareb", "use": "Yn pasio",
   "aa": "AA", "aaa": "AAA", "labels": "labeli yn unig",
   "buttons_h": "Botymau", "buttons_p": "56 picsel o uchder. Un prif weithred ar sgrin.",
   "b_salon": "Salon, ar olau", "b_dark": "Salon, ar inc", "b_acad": "Academi, ar olau", "b_navy": "Academi, ar las tywyll",
@@ -166,7 +166,7 @@ def page(loc, manifest, photo_alt, ribbon="", legal=""):
   <p class="eyebrow">03</p><h2 id="colour-h">{e(t["colour_h"])}</h2><p class="lede">{e(t["colour_p"])}</p>
   <ul class="swatches">{swatches}</ul>
   <h3 id="contrast-h">{e(t["contrast_h"])}</h3>
-  <div class="scroll" tabindex="0" role="region" aria-labelledby="contrast-h"><table class="contrast"><caption class="visually-hidden">{e(t["contrast_cap"])}</caption>
+  <div class="scroll" tabindex="0" role="region" aria-label="{e(t["contrast_region"])}"><table class="contrast"><caption class="visually-hidden">{e(t["contrast_cap"])}</caption>
   <thead><tr><th scope="col">{e(t["pair"])}</th><th scope="col" class="num">{e(t["ratio"])}</th><th scope="col">{e(t["use"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
 </div></section>
 <section class="section" aria-labelledby="buttons-h"><div class="wrap">
