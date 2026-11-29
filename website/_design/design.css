@@ -7,6 +7,11 @@
    Only the display face is preloaded.
    ========================================================================== */
 @font-face { font-family: "Archivo"; src: url("/assets/fonts/archivo-display.woff2") format("woff2"); font-weight: 700 900; font-stretch: 62% 100%; font-style: normal; font-display: swap; }
+/* THE SAME TYPEFACE AT ITS LIGHTER WEIGHTS (29 Nov 2026), for the menu, the buttons and the headings in light capitals set wide.
+   The display file above holds 700 to 900 only, so "400" there drew as 700. Two small files, split the way the foundry's own
+   are: the second holds the Welsh letters the first does not (ŵ ŷ ẁ ẃ ẅ ỳ) and is fetched only by a page that uses them. */
+@font-face { font-family: "Archivo"; src: url("/assets/fonts/archivo-light-latin.woff2") format("woff2"); font-weight: 300 600; font-stretch: 100%; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Archivo"; src: url("/assets/fonts/archivo-light-latin-ext.woff2") format("woff2"); font-weight: 300 600; font-stretch: 100%; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family: "Inter"; src: url("/assets/fonts/inter-text.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
 
 :root {
@@ -57,15 +62,16 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
    Headings are written in sentence case and uppercased HERE, so a screen reader and a search
    engine read words, not shouting. Uppercase is for display, h2, eyebrows and buttons only. */
 .ds .display-xl, .ds .display-l, .ds h1, .ds h2, .ds h3 { font-family: var(--font-display); margin: 0; color: inherit; text-wrap: balance; overflow-wrap: anywhere; }
-.ds .display-xl { font-size: clamp(3.5rem, 7vw + 1rem, 7.5rem); font-weight: 900; font-stretch: 70%; line-height: 0.92; text-transform: uppercase; letter-spacing: -0.005em; }
-.ds .display-l, .ds h1 { font-size: clamp(2.75rem, 4vw + 1rem, 4.75rem); font-weight: 850; font-stretch: 75%; line-height: 0.95; text-transform: uppercase; }
-.ds h2, .ds .h2 { font-size: 2.5rem; font-weight: 800; font-stretch: 87.5%; line-height: 1.05; text-transform: uppercase; }
-.ds h3, .ds .h3 { font-size: 1.75rem; font-weight: 700; font-stretch: 100%; line-height: 1.15; text-transform: none; }
+/* LIGHT CAPITALS SET WIDE (Mark, 29 Nov 2026: "3. Change"), like the menu and the buttons: the same typeface at its ordinary weight and width. */
+.ds .display-xl { font-size: clamp(2.25rem, 3vw + 1rem, 4rem); font-weight: 400; font-stretch: 100%; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.1em; }
+.ds .display-l, .ds h1 { font-size: clamp(2rem, 2.4vw + 1rem, 3.25rem); font-weight: 400; font-stretch: 100%; line-height: 1.12; text-transform: uppercase; letter-spacing: 0.1em; }
+.ds h2, .ds .h2 { font-size: clamp(1.5rem, 1.2vw + 1rem, 2rem); font-weight: 400; font-stretch: 100%; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.12em; }
+.ds h3, .ds .h3 { font-size: 1.5rem; font-weight: 700; font-stretch: 100%; line-height: 1.15; text-transform: none; }
 @media (max-width: 700px) {
-  .ds .display-xl { font-size: 3rem; }
-  .ds .display-l, .ds h1 { font-size: 2.5rem; }
-  .ds h2, .ds .h2 { font-size: 2rem; }
-  .ds h3, .ds .h3 { font-size: 1.5rem; }
+  .ds .display-xl { font-size: 1.875rem; }
+  .ds .display-l, .ds h1 { font-size: 1.75rem; }
+  .ds h2, .ds .h2 { font-size: 1.5rem; }
+  .ds h3, .ds .h3 { font-size: 1.25rem; }
 }
 .ds .eyebrow { font-family: var(--font-text); font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--heather); margin: 0 0 1rem; }
 .ds .on-dark .eyebrow, .ds .on-navy .eyebrow, .ds .image-band .eyebrow, .ds .site-footer .eyebrow { color: var(--gold); }
@@ -76,6 +82,8 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 /* Welsh: long compounds must be able to break, and break at a syllable */
 .ds:lang(cy) .display-xl, .ds:lang(cy) .display-l, .ds:lang(cy) h1, .ds:lang(cy) h2, .ds:lang(cy) h3,
 .ds [lang="cy"] .display-xl, .ds [lang="cy"] h1, .ds [lang="cy"] h2 { hyphens: auto; -webkit-hyphens: auto; }
+/* …but only when a word really cannot fit: at the lighter, smaller sizes of 29 Nov 2026 a long Welsh word fits a phone line, and a balanced heading must not be split to even the lines up. */
+.ds [lang="cy"] .display-xl, .ds [lang="cy"] h1, .ds [lang="cy"] h2 { hyphenate-limit-chars: 14 6 6; text-wrap: pretty; }
 
 /* ---------- buttons: 56px, one primary per screen ---------- */
 .ds .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 56px; padding: 0.5rem 1.75rem; border: 2px solid var(--ink); border-radius: var(--radius-button);
@@ -116,8 +124,8 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .hero-media { position: absolute; inset: 0; z-index: -1; display: block; }
 .ds .hero-media img, .ds .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .ds .hero-media::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 7.5rem; background: linear-gradient(180deg, rgba(11, 11, 12, 0.82) 0, rgba(11, 11, 12, 0.78) 4.75rem, rgba(11, 11, 12, 0) 100%); pointer-events: none; }
-.ds .hero > .hero-body { position: relative; justify-self: start; align-self: end; width: auto; max-width: min(38rem, calc(100% - 2 * var(--gutter))); margin: 9rem 0 clamp(1.5rem, 4vw, 3.5rem) var(--gutter); padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--ink); }
-.ds .hero .display-xl { font-size: clamp(3rem, 3.6vw + 1rem, 4.75rem); }
+.ds .hero > .hero-body { position: relative; justify-self: center; align-self: end; text-align: center; width: auto; max-width: min(44rem, calc(100% - 2 * var(--gutter))); margin: 9rem auto clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--ink); }
+.ds .hero .display-xl { font-size: clamp(1.875rem, 2.2vw + 1rem, 3.25rem); }
 @media (max-width: 800px) {
   .ds .hero { min-height: 0; }
   .ds .hero-media { position: relative; inset: auto; height: 50svh; min-height: 300px; }
@@ -134,7 +142,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .legacy .page-hero--photo > .wrap { position: relative; justify-self: start; width: auto; max-width: min(38rem, calc(100% - 2 * var(--gutter))); margin: 3rem 0 clamp(1.5rem, 4vw, 3.5rem) var(--gutter); padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--navy); }
 @media (max-width: 800px) { .ds .legacy .page-hero--photo { min-height: 0; } .ds .legacy .page-hero--photo > .hero-media { position: relative; inset: auto; height: 38svh; min-height: 240px; } .ds .legacy .page-hero--photo > .wrap { max-width: none; margin: 0; padding: 1.75rem var(--gutter) 2.25rem; } }
 .ds .hero .eyebrow { color: var(--gold); }
-.ds .hero .display-xl { max-width: 14ch; }
+.ds .hero .display-xl { max-width: 20ch; /* was 14ch for the condensed face: wide capitals with letter-spacing need more */ }
 .ds .hero-line { margin: 1.25rem 0 1.75rem; max-width: 44ch; font-size: 1.1875rem; }
 @media (prefers-reduced-motion: no-preference) {
   .ds .hero-body { animation: ds-hero-in var(--t-hero) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -615,7 +623,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds--academy .site-nav [aria-current="true"] { box-shadow: inset 0 -3px 0 var(--gold); }
 .ds .legacy .page-hero { position: relative; background: var(--navy); color: var(--white); padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.5rem, 6vw, 4rem); }
 .ds .legacy .hero-ridge, .ds .legacy .watermark { display: none; }
-.ds .legacy .page-hero h1 { color: var(--white); font-size: clamp(2.125rem, 3.2vw + 1rem, 3.75rem); line-height: 1; max-width: 22ch; }
+.ds .legacy .page-hero h1 { color: var(--white); font-size: clamp(1.75rem, 2vw + 1rem, 3rem); line-height: 1.12; max-width: 24ch; margin-inline: auto; }
 .ds .legacy .page-hero .eyebrow { color: var(--gold); }
 .ds .legacy .page-hero .lede { max-width: 60ch; margin-top: 1.25rem; }
 .ds .legacy .page-hero a:not(.btn) { color: var(--white); }
@@ -624,7 +632,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .legacy .crumbs a { display: inline-block; padding-block: 0.6rem; }
 .ds .legacy .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 .ds .legacy .section--tight { padding-block: calc(var(--section) * 0.6); }
-.ds .legacy h2 { font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem) !important; }
+.ds .legacy h2 { font-size: clamp(1.5rem, 1.2vw + 1rem, 2rem) !important; }
 .ds .legacy h3 { font-size: 1.375rem; }
 .ds .legacy p, .ds .legacy li, .ds .legacy dd { max-width: 68ch; }
 .ds .legacy .lede { max-width: 60ch; }
@@ -834,3 +842,18 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
   .ds .nav-toggle .mega-tile .tagline { align-self: start; font-size: 0.875rem; }
   .ds .nav-toggle .mega-tile + .mega-tile { border-top: 1px solid #0B0B0C; border-top-color: color-mix(in srgb, var(--ink) 14%, transparent); }
 }
+
+/* ---------- CENTRED (Mark, 29 Nov 2026: "3. Change"): the hero's words and the title at the head of a section sit in the
+   middle. A title beside a photograph, inside a card or over a table stays where it is. ---------- */
+.ds .hero > .hero-body > * { margin-inline: auto; }
+.ds .hero .btn-row, .ds .legacy .page-hero .btn-row, .ds .legacy .page-hero .hero-actions { justify-content: center; }
+.ds .legacy .page-hero--photo > .wrap { justify-self: center; text-align: center; }
+@media (min-width: 801px) { .ds .legacy .page-hero--photo > .wrap { margin-inline: auto; max-width: min(44rem, calc(100% - 2 * var(--gutter))); } }
+.ds .legacy .page-hero--photo > .wrap > * { margin-inline: auto; }
+.ds .legacy .page-hero:not(.page-hero--photo) > .wrap { text-align: center; }
+.ds .legacy .page-hero:not(.page-hero--photo) > .wrap > * { margin-inline: auto; }
+.ds .section > .wrap > :is(h2, .eyebrow):first-child, .ds .section > .wrap > .eyebrow:first-child + h2, .ds .section > .wrap > h2:first-child + .lede, .ds .section > .wrap > .eyebrow:first-child + h2 + .lede { text-align: center; margin-inline: auto; }
+.ds .legacy .section-head { text-align: center; }
+.ds .legacy .section-head > * { margin-inline: auto; }
+@media (max-width: 800px) { .ds .hero > .hero-body { margin: 0; } }
+.ds .legacy .page-hero .crumbs ol { justify-content: center; align-items: baseline; }

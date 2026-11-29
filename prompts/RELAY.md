@@ -4901,3 +4901,31 @@ None new.
 
 - `main` fast-forwarded to `feat/salon`: the Courses menu with picture cards and round-picture rows, the menu and buttons in light wide capitals, and a round picture on every point of the academy's and the salon's menus.
 - Guards before the push: academy_browser 935/935, salon_browser 320/320, test_design 98/98, test_showcase 17/17, test_salon_pages 15/15; claims, links, locale and forms clean.
+
+## BRIEF — 29 Nov 2026 — HEADINGS IN LIGHT WIDE CAPITALS, HERO WORDS AND SECTION TITLES CENTRED (Mark)
+
+> 1, as it is. 2. Go, 3. Change
+
+(3 was the question put to him: "Website headings and hero text: change headings to light wide capitals, and centre the hero words, or keep both as they are?" 1 and 2 are the booking system's calendar and are answered in that repository.)
+
+### REPORT — 29 Nov 2026 — HEADINGS IN LIGHT WIDE CAPITALS, CENTRED
+
+- **Headings (the hero heading, h1, h2) are Archivo at weight 400 and full width, in capitals, letter-spaced** — in place of the heavy condensed 900/850/800. Sizes come down, because wide letters take more room: hero heading up to 52px (was 76), h1 up to 52px, h2 up to 32px (was 40), h3 24px (was 28) so it still sits under an h2.
+- **The hero's words are centred** in their panel, the panel is centred on the photograph, and the buttons under them are centred. The title at the head of a section (with its small label and its opening line) is centred. A title beside a photograph, inside a card or over a table stays where it is.
+- **⚠ A CORRECTION TO THIS AFTERNOON'S REPORT.** I wrote that the menu and buttons were "light capitals … the same typeface at a lighter weight, so nothing new is loaded". That was wrong: the display font file in the repository holds weights 700 to 900 ONLY, so the "500" I set drew as 700. What Mark saw and pushed was 700 at full width, widely spaced. Found now because headings at "400" came out just as bold.
+- **Put right with two small font files:** Archivo's own lighter weights (300 to 600), from the foundry's published variable font (`@fontsource-variable/archivo` 5.3.0, the same SIL Open Font Licence already in the repository), cut down to that weight range: `archivo-light-latin.woff2` (25 KB) and `archivo-light-latin-ext.woff2` (23 KB, the Welsh letters ŵ ŷ ẁ ẃ ẅ ỳ; fetched only by a page that uses them). Four font files, 112 KB of a 150 KB budget. No font service: they are the repository's own files.
+- **So the menu and buttons are now truly weight 500** — a little lighter than what is live. That is a change to something Mark approved by eye; it is on the preview only, for him to look at.
+- **Welsh:** the hero heading no longer splits "Hyffordd-wch" on a phone (its width limit was 14 characters of the condensed face).
+- **Guards restated first and watched fail** (`test_design.py`: 5 failed, then 0): headings are 400, full width, letter-spaced; no h1/h2/display rule left in heavy capitals; the hero is centred; four font files, all with `font-display: swap`; the two light files TOGETHER hold every Welsh letter; the light file really holds weight 400 and the display file does not. `design_browser.mjs` and `salon_browser.mjs`: the heading checks that asserted 900/850/"heavy"/48px restated to 400/"light"/30px.
+- **Run:** test_design 102/102 after the build; design_browser 64/64; salon_browser 320/320; academy_browser 935/935; claims, links, locale, forms in the commit that follows.
+- On `feat/salon` only. Not pushed to `main`.
+
+### NEEDS A HUMAN
+
+- Mark to look at the preview and say "push": the headings, the centring, and the menu/buttons now at their true lighter weight.
+- The social-share image (`og-image.png`) still has the heavy condensed heading. Not changed.
+- The tile labels on photographs ("START A CAREER") and the big step numbers are still the heavy condensed face, on purpose: they are labels, not headings. Mark to say if they should follow.
+
+### WELSH FOR REVIEW
+
+- None: no new words.

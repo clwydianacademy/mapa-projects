@@ -76,7 +76,7 @@ try {
         };
       });
       structure[`${name}:${loc}`] = d.sections;
-      check(d.lang === (loc === 'en' ? 'en-GB' : 'cy') && d.h1n === 1 && d.h1Font === (name === 'home' ? 'Archivo 900 uppercase' : 'Archivo 850 uppercase') && d.body === 'Inter 19px' && d.fonts.every((f) => ['Archivo', 'Inter'].includes(f)) && d.oldCss === 0, `${id}: one H1 in heavy uppercase Archivo, body in Inter 19px, no third typeface and none of the old stylesheets`, JSON.stringify({ h1Font: d.h1Font, body: d.body, fonts: d.fonts, oldCss: d.oldCss }));
+      check(d.lang === (loc === 'en' ? 'en-GB' : 'cy') && d.h1n === 1 && d.h1Font === 'Archivo 400 uppercase' /* was 900 and 850: light wide capitals since 29 Nov 2026 (Mark: "3. Change") */ && d.body === 'Inter 19px' && d.fonts.every((f) => ['Archivo', 'Inter'].includes(f)) && d.oldCss === 0, `${id}: one H1 in light uppercase Archivo, body in Inter 19px, no third typeface and none of the old stylesheets`, JSON.stringify({ h1Font: d.h1Font, body: d.body, fonts: d.fonts, oldCss: d.oldCss }));
       check(!d.old, `${id}: [1] nothing of a mobile business — no areas, vans, "at your door" or travel fee`);
       check(d.footerLegal && d.academyLink && !d.forSalons, `${id}: [2] the shared header and footer, a way back to the academy, and no "For Salons" label to confuse`);
       check(d.bookHeader && d.bookHeader.href === BOOK && d.bookHeader.h >= 56 && d.bookHeader.right < 80, `${id}: [6] Book is in the header, far right, ${d.bookHeader && d.bookHeader.h}px`);

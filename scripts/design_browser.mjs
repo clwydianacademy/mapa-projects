@@ -56,8 +56,9 @@ try {
     // ---- computed type ----
     const type = await page.evaluate(() => { const g = (sel) => { const n = document.querySelector(sel); if (!n) return null; const c = getComputedStyle(n); return { family: c.fontFamily.split(',')[0].replace(/"/g, ''), weight: c.fontWeight, size: parseFloat(c.fontSize), transform: c.textTransform, stretch: c.fontStretch, lh: (parseFloat(c.lineHeight) / parseFloat(c.fontSize)).toFixed(2) }; };
       return { xl: g('h1.display-xl'), l: g('p.display-l'), h2: g('main h2'), h3: g('main h3'), body: g('.spec p:not([class])'), price: g('.price'), btn: g('.btn'), eyebrow: g('.eyebrow') }; });
-    check(type.xl.family === 'Archivo' && type.xl.weight === '900' && type.xl.transform === 'uppercase' && type.xl.size >= 64 /* was 110: since 29 Nov 2026 the hero's words sit in a panel on a full-width photograph (Mark), so the heading is sized for the panel */ && type.xl.stretch === '70%', `${name}: the hero heading is Archivo 900, condensed, uppercase, ${Math.round(type.xl.size)}px at 1440`, JSON.stringify(type.xl));
-    check(type.h2.family === 'Archivo' && type.h2.weight === '800' && type.h2.size === 40 && type.h3.transform === 'none' && type.h3.weight === '700', `${name}: h2 is Archivo 800 at 40px; h3 is 700 in sentence case`);
+    // RESTATED 29 Nov 2026 (Mark: "3. Change"): headings are light capitals set wide, not heavy condensed ones
+    check(type.xl.family === 'Archivo' && type.xl.weight === '400' && type.xl.transform === 'uppercase' && type.xl.size >= 40 && type.xl.stretch === '100%', `${name}: the hero heading is Archivo 400 at full width, uppercase, ${Math.round(type.xl.size)}px at 1440`, JSON.stringify(type.xl));
+    check(type.h2.family === 'Archivo' && type.h2.weight === '400' && type.h2.size >= 28 && type.h2.size <= 36 && type.h3.transform === 'none' && type.h3.weight === '700', `${name}: h2 is Archivo 400 at about 32px; h3 is 700 in sentence case`, JSON.stringify(type.h2));
     check(type.body.family === 'Inter' && type.body.size === 19 && type.body.lh === '1.60' && type.body.transform === 'none', `${name}: body text is Inter 19px at 1.6`, JSON.stringify(type.body));
     check(type.price.size === 24 && type.price.weight === '700' && type.price.transform === 'none' && type.btn.family === 'Archivo' && type.btn.weight === '500', `${name}: price 24px bold, not uppercased; buttons in Archivo 500, light capitals set wide (was 800: restated on Mark's instruction of 29 Nov 2026)`);
     const heading = await page.evaluate(() => { const h = document.querySelector('h1'); return { text: h.textContent.trim(), shown: h.innerText.trim() }; });
@@ -92,7 +93,7 @@ try {
       check(worst.eyebrow >= 4.5 && worst.line >= 4.5 && worst.h1 >= 3, `${name}: hero at ${vw}px — against the brightest part of the picture behind them, the eyebrow is ${worst.eyebrow}:1, the heading ${worst.h1}:1, the line ${worst.line}:1 (4.5 needed; 3 for the large heading)`, JSON.stringify(worst));
     }
     await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(100);
-    check(await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)) === 48, `${name}: on a phone the hero heading is 3rem (48px)`);
+    check(await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)) === 30 /* was 48: light wide capitals since 29 Nov 2026 (Mark), sized so a long Welsh word fits a phone line */, `${name}: on a phone the hero heading is 1.875rem (30px)`);
     if (shots) await page.screenshot({ path: `${shots}/${name}-390.jpg`, type: 'jpeg', quality: 70, fullPage: true });
     check(await page.evaluate(() => [...document.images].every((i) => i.getAttribute('width') && i.getAttribute('height') && i.naturalWidth > 0)), `${name}: every image loaded and has a width and a height`);
     await page.setViewportSize({ width: 1440, height: 900 });

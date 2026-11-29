@@ -51,37 +51,47 @@ check(gold_text and all(all(re.search(DARK, sel) for sel in rule.split("{")[0].s
 families = set(re.findall(r'font-family:\s*"([^"]+)"', re.sub(r"\{[^{}]*\}", lambda m: m.group(0), plain.split(":root")[0])))
 check(families == {"Archivo", "Inter"}, "two typefaces are declared, Archivo and Inter, and no third", families)
 check("Fraunces" not in css and "Jost" not in css, "Fraunces and Jost are not in the design system")
-check(css.count("font-display: swap") == 2, "both faces use font-display: swap")
+check(css.count("font-display: swap") == 4 and css.count("@font-face") == 4, "all four font files use font-display: swap (two were added on 29 Nov 2026: Archivo's lighter weights)")
 def rule(selector):
     m = re.search(re.escape(selector) + r"\s*\{([^}]*)\}", plain); return m.group(1) if m else ""
 xl = rule(".ds .display-xl")
-check("clamp(3.5rem, 7vw + 1rem, 7.5rem)" in xl and "font-weight: 900" in xl and "font-stretch: 70%" in xl and "line-height: 0.92" in xl and "uppercase" in xl, "display-xl: clamp(3.5rem, 7vw + 1rem, 7.5rem), 900, width 70, 0.92, uppercase", xl)
+# RESTATED 29 Nov 2026 — MARK'S RULING ("3. Change"): page headings are light capitals set wide, like the menu and the
+# buttons, in place of the heavy condensed ones; the hero's words and the section titles are centred.
+check("font-weight: 400" in xl and "font-stretch: 100%" in xl and "letter-spacing: 0.1em" in xl and "uppercase" in xl and "font-weight: 900" not in xl, "display-xl: Archivo 400 at full width, +0.1em, uppercase", xl)
 l = rule(".ds .display-l, .ds h1")
-check("clamp(2.75rem, 4vw + 1rem, 4.75rem)" in l and "font-weight: 850" in l and "font-stretch: 75%" in l and "line-height: 0.95" in l, "display-l / h1: clamp(2.75rem, 4vw + 1rem, 4.75rem), 850, width 75, 0.95", l)
-check("font-size: 2.5rem" in rule(".ds h2, .ds .h2") and "font-weight: 800" in rule(".ds h2, .ds .h2") and "line-height: 1.05" in rule(".ds h2, .ds .h2"), "h2: 2.5rem, 800, 1.05")
-h3 = rule(".ds h3, .ds .h3"); check("font-size: 1.75rem" in h3 and "font-weight: 700" in h3 and "text-transform: none" in h3, "h3: 1.75rem, 700, sentence case")
+check("font-weight: 400" in l and "font-stretch: 100%" in l and "letter-spacing: 0.1em" in l and "uppercase" in l, "display-l / h1: Archivo 400 at full width, +0.1em, uppercase", l)
+check("font-weight: 400" in rule(".ds h2, .ds .h2") and "letter-spacing: 0.12em" in rule(".ds h2, .ds .h2") and "uppercase" in rule(".ds h2, .ds .h2"), "h2: Archivo 400, +0.12em, uppercase")
+check(not re.search(r"font-weight:\s*(8\d\d|9\d\d)[^}]*text-transform:\s*uppercase[^}]*\}", "".join(re.findall(r"[^{}]*\b(?:h1|h2|display-xl|display-l)\b[^{}]*\{[^}]*\}", plain))), "no h1, h2 or display rule anywhere in the stylesheet is still heavy capitals")
+check("text-align: center" in rule(".ds .hero > .hero-body") and "justify-self: center" in rule(".ds .hero > .hero-body"), "the hero's words are centred")
+h3 = rule(".ds h3, .ds .h3"); check("font-size: 1.5rem" in h3 and "font-weight: 700" in h3 and "text-transform: none" in h3, "h3: 1.5rem (it sits under a lighter, smaller h2 since 29 Nov 2026), 700, sentence case")
 body = rule("body.ds"); check("font-size: 1.1875rem" in body and "line-height: 1.6" in body, "body: 1.1875rem (19px), line-height 1.6")
 eb = rule(".ds .eyebrow"); check("0.9375rem" in eb and "font-weight: 700" in eb and "letter-spacing: 0.12em" in eb and "uppercase" in eb, "eyebrow: 0.9375rem, 700, uppercase, +0.12em")
 pr = rule(".ds .price"); check("1.5rem" in pr and "font-weight: 700" in pr and "tabular-nums" in pr and "text-transform" not in pr, "price: 1.5rem, 700, tabular numerals, never uppercased")
 bt = rule(".ds .btn"); check("min-height: 56px" in bt and "1.0625rem" in bt and "font-weight: 800" in bt and "letter-spacing: 0.08em" in bt, "button: 56px, 1.0625rem, Archivo 800, +0.08em")
-mobile = re.search(r"@media \(max-width: 700px\) \{\s*\.ds \.display-xl \{ font-size: 3rem; \}\s*\.ds \.display-l, \.ds h1 \{ font-size: 2\.5rem; \}\s*\.ds h2, \.ds \.h2 \{ font-size: 2rem; \}\s*\.ds h3, \.ds \.h3 \{ font-size: 1\.5rem; \}", plain)
-check(mobile, "mobile sizes: 3rem, 2.5rem, 2rem, 1.5rem")
+mobile = re.search(r"@media \(max-width: 700px\) \{\s*\.ds \.display-xl \{ font-size: 1\.875rem; \}\s*\.ds \.display-l, \.ds h1 \{ font-size: 1\.75rem; \}\s*\.ds h2, \.ds \.h2 \{ font-size: 1\.5rem; \}\s*\.ds h3, \.ds \.h3 \{ font-size: 1\.25rem; \}", plain)
+check(mobile, "mobile sizes (restated 29 Nov 2026 for the wide lettering): 1.875rem, 1.75rem, 1.5rem, 1.25rem")
 check("hyphens: auto" in plain and "text-wrap: balance" in plain and "overflow-wrap: anywhere" in plain, "Welsh display text may hyphenate, balances, and can always break")
 check(re.search(r"prefers-reduced-motion: reduce\) \{[^}]*animation: none !important; transition: none !important", plain), "every animation and transition is off under prefers-reduced-motion")
 check(not any("uppercase" in rule(sel) for sel in ("body.ds", ".ds p", ".ds .price", ".ds .lede", ".ds label", ".ds .hero-line")) and not re.search(r"(^|[\s,])(\.ds )?(label|input|select|textarea)[^{]*\{[^}]*uppercase", plain), "body text, prices and form labels are never uppercased")
 
 # 4. the font files: under the budget, and they hold every Welsh letter
 fonts = {n: os.path.getsize(os.path.join(DESIGN, "fonts", n)) for n in os.listdir(os.path.join(DESIGN, "fonts")) if n.endswith(".woff2")}
-check(set(fonts) == {"archivo-display.woff2", "inter-text.woff2"} and sum(fonts.values()) <= 150000, "two font files, %d KB in all (budget 150 KB)" % (sum(fonts.values()) / 1000), fonts)
+# RESTATED 29 Nov 2026: the light capitals need Archivo below 700, which the display file does not hold. Two more files, the same licence, still under the budget.
+check(set(fonts) == {"archivo-display.woff2", "archivo-light-latin.woff2", "archivo-light-latin-ext.woff2", "inter-text.woff2"} and sum(fonts.values()) <= 150000, "four font files, %d KB in all (budget 150 KB)" % (sum(fonts.values()) / 1000), fonts)
 for n in ("OFL-Archivo.txt", "OFL-Inter.txt"):
     check("SIL Open Font License" in open(os.path.join(DESIGN, "fonts", n), encoding="utf-8").read(), n + " is beside the font it licenses")
 GLYPHS = "Ŵŷ âêîôû ïë ẁẃẅ ỳý — Gwasanaethau Trin Gwallt a Barbwro ŴŶÂÊÎÔÛÏËẀẂẄỲÝ £’‘“”"
 try:
     from fontTools.ttLib import TTFont
-    for n in sorted(fonts):
-        cmap = TTFont(os.path.join(DESIGN, "fonts", n)).getBestCmap()
+    # the light weights are one face in two files (the browser picks by unicode-range), so they are read TOGETHER
+    faces = {"archivo-display.woff2": ["archivo-display.woff2"], "inter-text.woff2": ["inter-text.woff2"], "Archivo light (both files)": ["archivo-light-latin.woff2", "archivo-light-latin-ext.woff2"]}
+    for n, files in sorted(faces.items()):
+        cmap = {}
+        for f in files: cmap.update(TTFont(os.path.join(DESIGN, "fonts", f)).getBestCmap())
         missing = "".join(sorted(c for c in set(GLYPHS) if c != " " and ord(c) not in cmap))
         check(not missing, "%s holds every character of the Welsh glyph test" % n, "missing: " + missing)
+    light = TTFont(os.path.join(DESIGN, "fonts", "archivo-light-latin.woff2")); axis = [a for a in light["fvar"].axes if a.axisTag == "wght"][0]
+    check(axis.minValue <= 400 <= axis.maxValue and TTFont(os.path.join(DESIGN, "fonts", "archivo-display.woff2"))["fvar"].axes[0].minValue >= 700, "the light file really holds weight 400, and the display file does not (so 400 used to draw as 700)")
     old = TTFont(os.path.join(REPO, "website", "_showcase", "fonts", "inter-400-700.woff2")).getBestCmap()
     check(any(ord(c) not in old for c in "ẁẃẅỳ"), "(and the Inter the site had before does NOT — this check can fail)")
 except ImportError:
