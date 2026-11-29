@@ -4390,3 +4390,21 @@ D3 is complete as far as the plan lists pages. What is still open is in the repo
 
 ### WELSH FOR REVIEW
 None new: the learner-work pages' words did not change.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"With the times just leave until later, there's too many variables in this which we will work on, what I need is to get the site live and working test it and see what's working, what's not working. There is free parking yes. Barbering we willl get to also."
+
+### REPORT — 29 Nov 2026 — Mark's three answers
+- **Times: left until later.** Nothing changed. The price tables keep each level's own time as built, under the Draft notice. ⚠ This also parks the plan's **fixed start times** (round D4, section 7), which depend on the same decisions: the booking restyle can go ahead without them, the Session step cannot be rebuilt until they exist.
+- **Free parking: confirmed.** `_data/site.json` now says "There is free parking at the salon." / "Mae parcio am ddim wrth y salon." in place of "to be confirmed". It is on the Visit page and now on the home page's arrival block, and "Free parking" replaces "Open in term time" in the home trust strip. The rest of that block (the A55 line, public transport) is still drafted from the map and still flagged unconfirmed in the data.
+- **Barbering: later.** Nothing changed: the page lists the two gents services the booking system sells.
+- `salon_browser.mjs` 316, `test_salon_pages.js` 15, `test_showcase.py` 17, `test_salon_feed.py` 9. The production build is unchanged.
+
+**"Get the site live": NOT DONE, and not started — it needs one answer first.** The standing instruction is no push to `main` until Mark says "push", and this message does not say which site or use that word, so nothing has been merged or deployed. What "live" could mean, and what stands in the way of each, is in the question put to Mark in chat. In short:
+- Merging this branch today would change the live site's purple and nothing else: the salon switch is off, so no salon page would appear.
+- The salon pages **cannot** be made public by the build as things stand: it refuses while the Companies House wording ("registered in", registered office) is `TODO_PM`, and it keeps them noindex while the unit, postcode and prices are unconfirmed.
+- The booking site is not deployed at all: it needs the accounts and keys in `salon-booking/docs/GO-LIVE-SALON.md`, which only Mark can create.
+
+### WELSH FOR REVIEW
+- "Mae parcio am ddim wrth y salon." (There is free parking at the salon.)
+- "Parcio am ddim" (Free parking) — home trust strip

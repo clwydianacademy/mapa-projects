@@ -45,7 +45,7 @@ W = {
   "tiles_nav": [("prices", "Services", "Prices at each level, and time to allow", "salon-cut-01"), ("barbering", "Barbering", "Gents cuts and fades", "salon-gents-01"), ("how", "How it works", "Learners, checked by an educator", "salon-colour-01"), ("models", "Be a model", "Hair for assessments", "salon-waves-01")],
   "eyebrow": "Training salon · St Asaph",
   "home_h1": "Train here. Be styled here.", "home_line": "Hair by our learners, checked by a qualified educator, at learner prices.", "see_prices": "See prices",
-  "trust": ["Supervised by qualified educators", "Learner prices", "Adults aged 18 and over", "Open in term time"],
+  "trust": ["Supervised by qualified educators", "Learner prices", "Adults aged 18 and over", "Free parking"],
   "level_h": "Choose your level", "level_p": "Every appointment is with a learner, and every one is checked by an educator.",
   "l2": "Level 2", "l3": "Level 3", "l2_h": "Level 2 learner", "l3_h": "Level 3 learner",
   "l2_p": "Earlier in training. The lowest prices, and the most time to allow.", "l3_p": "Further on. Creative cutting, creative colour, colour correction and occasion hair are Level 3 only.",
@@ -74,7 +74,7 @@ W = {
   "tiles_nav": [("prices", "Gwasanaethau", "Prisiau ar bob lefel, a’r amser i’w ganiatáu", "salon-cut-01"), ("barbering", "Barbwr", "Toriadau dynion a phylu", "salon-gents-01"), ("how", "Sut mae’n gweithio", "Dysgwyr, wedi’u gwirio gan addysgwr", "salon-colour-01"), ("models", "Bod yn fodel", "Gwallt ar gyfer asesiadau", "salon-waves-01")],
   "eyebrow": "Salon hyfforddi · Llanelwy",
   "home_h1": "Hyfforddwch yma. Cewch eich steilio yma.", "home_line": "Gwallt gan ein dysgwyr, wedi’i wirio gan addysgwr cymwysedig, am brisiau dysgwyr.", "see_prices": "Gweld y prisiau",
-  "trust": ["Dan oruchwyliaeth addysgwyr cymwysedig", "Prisiau dysgwyr", "Oedolion 18 oed a throsodd", "Ar agor yn ystod y tymor"],
+  "trust": ["Dan oruchwyliaeth addysgwyr cymwysedig", "Prisiau dysgwyr", "Oedolion 18 oed a throsodd", "Parcio am ddim"],
   "level_h": "Dewiswch eich lefel", "level_p": "Mae pob apwyntiad gyda dysgwr, ac mae addysgwr yn gwirio pob un.",
   "l2": "Lefel 2", "l3": "Lefel 3", "l2_h": "Dysgwr Lefel 2", "l3_h": "Dysgwr Lefel 3",
   "l2_p": "Yn gynharach yn yr hyfforddiant. Y prisiau isaf, a’r mwyaf o amser i’w ganiatáu.", "l3_p": "Ymhellach ymlaen. Lefel 3 yn unig yw torri creadigol, lliwio creadigol, cywiro lliw a gwallt achlysur.",
@@ -212,7 +212,8 @@ def arrival(c, full=False):
     w = c.w; a = c.site["salon_address"]; f = a["find_us"]["value"][c.loc]
     terms = "; ".join("%s %s %s" % (salon.long_date(t_["from"], c.loc), w["to"], salon.long_date(t_["to"], c.loc)) for t_ in salon.terms())
     rows = [("pin", w["address"], e(a["confirmed_part"][c.loc])), ("clock", w["sessions"], e(sessions(c)) + ". " + salon.t("open_p", c.loc)), ("cal", w["terms_k"], e(terms))]
-    if full: rows += [("road", w["road"], e(f["road"])), ("car", w["parking"], e(f["parking"])), ("bus", w["transport"], e(f["transport"]))]
+    rows.append(("car", w["parking"], e(f["parking"])))                       # free parking: confirmed by Mark, 29 Nov 2026
+    if full: rows += [("road", w["road"], e(f["road"])), ("bus", w["transport"], e(f["transport"]))]
     dl = "".join("<div>%s<dt>%s</dt><dd>%s</dd></div>" % (icon(i), k, v) for i, k, v in rows)
     art = ('<svg class="map-art" viewBox="0 0 400 300" role="img" aria-label="%s"><rect width="400" height="300" fill="#EDE8F1"/><path d="M-10 210 C120 170 250 190 410 120" fill="none" stroke="#0B0B0C" stroke-width="10"/>'
            '<path d="M-10 210 C120 170 250 190 410 120" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="14 12"/><path d="M215 183 C215 140 250 120 268 96" fill="none" stroke="#0B0B0C" stroke-width="4"/>'
@@ -231,7 +232,7 @@ def sec(ident, h2, body, cls="", eyebrow=""):
 # ---------------------------------------------------------------- the seven pages
 def home(c):
     w = c.w
-    trust = "".join("<li>%s<span>%s</span></li>" % (icon(i), e(x)) for i, x in zip(("person", "tag", "check", "cal"), w["trust"]))
+    trust = "".join("<li>%s<span>%s</span></li>" % (icon(i), e(x)) for i, x in zip(("person", "tag", "check", "car"), w["trust"]))
     cb = c.by_id["cut-blow-dry"]
     def level(l):
         f = salon.figures(cb, l)
