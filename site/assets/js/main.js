@@ -65,6 +65,15 @@
     var pre = params.get("enquiry");
     var sel = form.querySelector('[name="enquiry"]');
     if (pre && sel && sel.querySelector('option[value="' + pre + '"]')) sel.value = pre;
+    // "Register interest" on a course: ?course= (and ?start=) arrive as plain text and are put in
+    // the message box as a sentence the visitor can change. Set with .value, never as markup.
+    var course = (params.get("course") || "").replace(/[\u0000-\u001f<>]/g, "").slice(0, 120);
+    var start = (params.get("start") || "").replace(/[\u0000-\u001f<>]/g, "").slice(0, 40);
+    var box = form.querySelector('[name="message"]');
+    if (course && box && !box.value) {
+      box.value = (cy ? "Hoffwn gofrestru fy niddordeb yn: " : "I would like to register my interest in: ") + course +
+        (start ? (cy ? ", yn dechrau " : ", starting ") + start : "") + ".";
+    }
     var errBox = document.getElementById("form-error");
     var okBox = document.getElementById("form-ok");
     var CONTACT = "hello@clwydianacademy.co.uk";   // the same address as _data/site.json (test_enquiry.js checks)

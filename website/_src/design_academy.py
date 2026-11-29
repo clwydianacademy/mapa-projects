@@ -51,7 +51,7 @@ T = {
   "who_new": "New to hair", "who_qualified": "Qualified stylist", "type_diploma": "Diploma", "type_cpd": "CPD unit", "len_short": "1 day", "len_mid": "5 to 10 days", "len_long": "Many weeks", "p_low": "Under £450", "p_mid": "£450 to £650", "p_high": "Over £650", "p_ask": "See fees",
   "count_one": "Showing {n} course of {total}", "count_many": "Showing {n} courses of {total}", "clear": "Clear filters", "none": "No course matches all of those. Clear a filter to see more.", "filters": "Filter the courses",
   "c_length": "Length", "c_next": "Next start", "c_price": "Price", "c_places": "Group size", "days": lambda n: "1 day" if n == 1 else "%d days" % n, "tag_cpd": "CPD · Level {n}", "tag_dip": "Diploma · Level {n}", "up_to": "up to {n}", "see_fees": "See fees and funding", "ask": "Ask us",
-  "col_date": "Starts", "col_course": "Course", "col_length": "Length", "col_price": "Price", "col_places": "Group size", "details": "Details", "month_cap": "CPD courses starting in {m}", "chips": "Show",
+  "col_date": "Starts", "col_course": "Course", "col_length": "Length", "col_price": "Price", "col_places": "Group size", "details": "Details", "interest": "Register interest", "month_cap": "CPD courses starting in {m}", "chips": "Show",
   "f_academy": "The academy", "f_salon": "The salon", "f_contact": "Contact", "about": "About", "privacy": "Privacy", "salon_home": "The training salon", "salon_prices": "Services and prices",
   "proto": "A first slice of the academy in the new design, for approval. The live academy pages are unchanged.",
  },
@@ -71,7 +71,7 @@ T = {
   "who_new": "Newydd i wallt", "who_qualified": "Steilydd cymwysedig", "type_diploma": "Diploma", "type_cpd": "Uned DPP", "len_short": "1 diwrnod", "len_mid": "5 i 10 diwrnod", "len_long": "Wythnosau lawer", "p_low": "Dan £450", "p_mid": "£450 i £650", "p_high": "Dros £650", "p_ask": "Gweld y ffioedd",
   "count_one": "Yn dangos {n} cwrs o {total}", "count_many": "Yn dangos {n} cwrs o {total}", "clear": "Clirio’r hidlwyr", "none": "Nid oes cwrs yn cyfateb i’r rheini i gyd. Cliriwch hidlydd i weld mwy.", "filters": "Hidlo’r cyrsiau",
   "c_length": "Hyd", "c_next": "Dechrau nesaf", "c_price": "Pris", "c_places": "Maint y grŵp", "days": lambda n: "1 diwrnod" if n == 1 else "%d diwrnod" % n, "tag_cpd": "DPP · Lefel {n}", "tag_dip": "Diploma · Lefel {n}", "up_to": "hyd at {n}", "see_fees": "Gweld ffioedd a chyllid", "ask": "Gofynnwch i ni",
-  "col_date": "Yn dechrau", "col_course": "Cwrs", "col_length": "Hyd", "col_price": "Pris", "col_places": "Maint y grŵp", "details": "Manylion", "month_cap": "Cyrsiau DPP sy’n dechrau ym mis {m}", "chips": "Dangos",
+  "col_date": "Yn dechrau", "col_course": "Cwrs", "col_length": "Hyd", "col_price": "Pris", "col_places": "Maint y grŵp", "details": "Manylion", "interest": "Cofrestru diddordeb", "month_cap": "Cyrsiau DPP sy’n dechrau ym mis {m}", "chips": "Dangos",
   "f_academy": "Yr academi", "f_salon": "Y salon", "f_contact": "Cysylltu", "about": "Amdanom", "privacy": "Preifatrwydd", "salon_home": "Y salon hyfforddi", "salon_prices": "Gwasanaethau a phrisiau",
   "proto": "Rhan gyntaf yr academi yn y dyluniad newydd, i’w chymeradwyo. Nid yw tudalennau byw’r academi wedi newid.",
  },
@@ -80,6 +80,14 @@ T = {
 
 def diplomas():
     return json.load(open(os.path.join(REPO, "_data", "courses.json"), encoding="utf-8"))["diplomas"]
+
+
+def interest(loc, title, start=None, cls="btn"):
+    """The 'Register interest' button for one course: the contact form, with the course (and its start) already written in."""
+    from urllib.parse import urlencode
+    q = {"enquiry": "cpd", "course": title}
+    if start: q["start"] = cpd.long_date(start, loc)
+    return '<a class="%s interest" href="%s?%s#register">%s<span class="visually-hidden">: %s</span></a>' % (cls, REAL["contact"][loc], e(urlencode(q)), e(T[loc]["interest"]), e(title))
 
 
 def link(key, loc, query=""):
@@ -129,8 +137,8 @@ def card(r, loc):
     if r["next"]: rows += '<dt>%s</dt><dd>%s</dd>' % (t["c_next"], e(cpd.long_date(r["next"], loc)))
     rows += '<dt>%s</dt><dd>%s</dd>' % (t["c_price"], ('<span class="price">£%s</span>' % r["price"]) if r["price"] is not None else e(t["p_ask"]))
     if r["seats"]: rows += '<dt>%s</dt><dd>%s</dd>' % (t["c_places"], e(t["up_to"].replace("{n}", str(r["seats"]))))
-    return ('<li class="card" data-course data-who="%s" data-type="%s" data-length="%s" data-day="%s" data-price="%s"><span class="tag">%s</span><h3><a href="%s">%s</a></h3><p>%s</p><dl>%s</dl></li>'
-            % (r["who"], r["type"], r["band"], r["day"], band, e(tag), e(r["href"]), e(r["title"]), e(r["line"]), rows))
+    return ('<li class="card" data-course data-who="%s" data-type="%s" data-length="%s" data-day="%s" data-price="%s"><span class="tag">%s</span><h3><a href="%s">%s</a></h3><p>%s</p><dl>%s</dl>%s</li>'
+            % (r["who"], r["type"], r["band"], r["day"], band, e(tag), e(r["href"]), e(r["title"]), e(r["line"]), rows, interest(loc, r["title"], r["next"]) if r["type"] == "cpd" else ""))
 
 
 def filters(loc, recs):
@@ -150,8 +158,8 @@ def home(loc):
     t = T[loc]; data = cpd.load(); strands = {s["id"]: s for s in data["strands"]}
     aud = "".join('<li><a class="audience" href="%s"><span class="audience-h">%s</span><span class="audience-p">%s</span></a></li>' % (link(k, loc, q), e(a), e(b)) for a, b, k, q in t["audience"])
     upcoming = sorted(data["cohorts"], key=lambda c: c["dates"][0])[:3]
-    nxt = "".join('<li class="card"><span class="tag">%s</span><h3><a href="%s">%s</a></h3><dl><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd><span class="price">£%s</span></dd></dl></li>'
-                  % (e(t["tag_cpd"].replace("{n}", str(c["level"]))), e(cpd.page_for(c, loc)), e(html.unescape(cpd.title(c, loc))), t["c_next"], e(cpd.long_date(c["dates"][0], loc)), t["c_length"], t["days"](c["days"]), t["c_price"], c["price"]) for c in upcoming)
+    nxt = "".join('<li class="card"><span class="tag">%s</span><h3><a href="%s">%s</a></h3><dl><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd><span class="price">£%s</span></dd></dl>%s</li>'
+                  % (e(t["tag_cpd"].replace("{n}", str(c["level"]))), e(cpd.page_for(c, loc)), e(html.unescape(cpd.title(c, loc))), t["c_next"], e(cpd.long_date(c["dates"][0], loc)), t["c_length"], t["days"](c["days"]), t["c_price"], c["price"], interest(loc, html.unescape(cpd.title(c, loc)), c["dates"][0])) for c in upcoming)
     fam = "".join('<li class="card"><h3><a href="%s">%s</a></h3><p>%s</p></li>' % (link(k, loc, q), e(a), e(b)) for a, b, k, q in t["families"])
     faq = "".join('<details><summary>%s</summary><div class="answer"><p>%s</p></div></details>' % (e(q), e(a).replace("{seats}", str(data["seats_per_cohort"]))) for q, a in t["faq"])
     sec = lambda ident, h, body, cls="": '<section class="section %s" id="%s" aria-labelledby="%s-h"><div class="wrap"><h2 id="%s-h">%s</h2>%s</div></section>' % (cls, ident, ident, ident, e(h), body)
@@ -175,11 +183,11 @@ def calendar(loc):
     blocks = []
     for ym, group in by.items():
         month = "%s %s" % (MONTHS[loc][int(ym[5:]) - 1], ym[:4])
-        rows = "".join('<tr><td data-label="%s">%s</td><th scope="row"><a href="%s">%s</a></th><td data-label="%s">%s · %s</td><td class="num" data-label="%s"><span class="price">£%s</span></td><td class="num" data-label="%s">%s</td><td class="book-cell"><a href="%s">%s<span class="visually-hidden">: %s</span></a></td></tr>'
+        rows = "".join('<tr><td data-label="%s">%s</td><th scope="row"><a href="%s">%s</a></th><td data-label="%s">%s · %s</td><td class="num" data-label="%s"><span class="price">£%s</span></td><td class="num" data-label="%s">%s</td><td class="book-cell">%s</td></tr>'
                        % (t["col_date"], e(cpd.long_date(c["dates"][0], loc)), e(cpd.page_for(c, loc)), e(html.unescape(cpd.title(c, loc))), t["col_length"], t["days"](c["days"]), e(DAYS_CY[strands[c["strand"]]["weekday"]] if loc == "cy" else strands[c["strand"]]["weekday"] + "s"),
-                          t["col_price"], c["price"], t["col_places"], e(t["up_to"].replace("{n}", str(data["seats_per_cohort"]))), e(cpd.page_for(c, loc)), e(t["details"]), e(html.unescape(cpd.title(c, loc)))) for c in group)
+                          t["col_price"], c["price"], t["col_places"], e(t["up_to"].replace("{n}", str(data["seats_per_cohort"]))), interest(loc, html.unescape(cpd.title(c, loc)), c["dates"][0], "btn btn--small")) for c in group)
         blocks.append('<div class="month" id="m-%s"><h2>%s</h2><table class="matrix calendar"><caption class="visually-hidden">%s</caption><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col" class="num">%s</th><th scope="col" class="num">%s</th><th scope="col"><span class="visually-hidden">%s</span></th></tr></thead><tbody>%s</tbody></table></div>'
-                      % (ym, e(month), e(t["month_cap"].replace("{m}", month)), t["col_date"], t["col_course"], t["col_length"], t["col_price"], t["col_places"], t["details"], rows))
+                      % (ym, e(month), e(t["month_cap"].replace("{m}", month)), t["col_date"], t["col_course"], t["col_length"], t["col_price"], t["col_places"], t["interest"], rows))
     chips = '<nav class="tabs" aria-label="%s"><ul>%s</ul></nav>' % (e(t["chips"]), "".join('<li><a href="#m-%s">%s</a></li>' % (ym, MONTHS[loc][int(ym[5:]) - 1]) for ym in by))
     return page_top(loc, t["calendar_h1"], t["calendar_line"]) + '<section class="section"><div class="wrap">%s%s<p class="block-s"><a href="%s">%s</a></p></div></section>' % (chips, "".join(blocks), link("funding", loc), e(t["fees"]))
 

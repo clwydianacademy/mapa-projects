@@ -580,3 +580,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 @media (max-width: 520px) { .ds--academy .site-header .btn--book { display: none; } }   /* the menu's first item is Courses; the Welsh label does not fit beside the brand */
 .ds--academy .section--white .card { background: var(--paper); }
 @media (min-width: 761px) { .ds .calendar { table-layout: fixed; } .ds .calendar th:nth-child(1) { width: 17%; } .ds .calendar th:nth-child(2) { width: 33%; } .ds .calendar th:nth-child(3) { width: 22%; } .ds .calendar th:nth-child(4) { width: 9%; } .ds .calendar th:nth-child(5) { width: 11%; } .ds .calendar th:nth-child(6) { width: 8%; } }
+.ds .card .interest { position: relative; z-index: 1; align-self: stretch; margin-top: 0.5rem; }   /* above the card's whole-surface link */
+.ds .btn--small { min-height: 48px; padding: 0 1rem; font-size: 0.875rem; white-space: nowrap; }
+@media (min-width: 761px) { .ds .calendar th:nth-child(1) { width: 15%; } .ds .calendar th:nth-child(2) { width: 29%; } .ds .calendar th:nth-child(3) { width: 19%; } .ds .calendar th:nth-child(6) { width: 18%; } }
+@media (max-width: 760px) { .ds .calendar .book-cell { grid-column: 1 / -1; grid-row: auto; text-align: left; margin-top: 0.5rem; } .ds .calendar .book-cell .btn { width: 100%; } }

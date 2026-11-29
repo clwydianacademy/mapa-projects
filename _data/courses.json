@@ -1,5 +1,5 @@
 {
-  "_source": "The three diplomas, as the live course pages state them (29 Nov 2026). The CPD units are NOT here: they are _data/cpd-2027.json. One place for each fact.",
+  "_source": "The three diplomas, Level 3 from the Director's scheme of learning v3 (Nov 2026: 40 weeks, Mondays 13:00-21:00); the two Level 2 lengths as the live pages state them. The CPD units are NOT here: they are _data/cpd-2027.json. One place for each fact.",
   "diplomas": [
     {"id": "l2-hair", "level": 2, "who": "new",
      "title": {"en": "NVQ Level 2 Hairdressing", "cy": "Trin Gwallt NVQ Lefel 2"},
@@ -13,8 +13,8 @@
      "path": {"en": "/courses/nvq-level-2-barbering/", "cy": "/cy/cyrsiau/barbro-nvq-lefel-2/"}},
     {"id": "l3-hair", "level": 3, "who": "qualified",
      "title": {"en": "NVQ Level 3 Hairdressing", "cy": "Trin Gwallt NVQ Lefel 3"},
-     "line": {"en": "From stylist to senior stylist.", "cy": "O steilydd i uwch-steilydd."},
-     "length": {"en": "6 months", "cy": "6 mis"},
+     "line": {"en": "From stylist to senior stylist. Every Monday, 1pm to 9pm.", "cy": "O steilydd i uwch-steilydd. Bob dydd Llun, 1pm i 9pm."},
+     "length": {"en": "40 weeks", "cy": "40 wythnos"},
      "path": {"en": "/courses/nvq-level-3-hairdressing/", "cy": "/cy/cyrsiau/trin-gwallt-nvq-lefel-3/"}}
   ]
 }

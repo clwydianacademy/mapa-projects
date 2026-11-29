@@ -130,6 +130,27 @@ try {
   check(months === new Set(cpd.cohorts.map((c) => c.dates[0].slice(0, 7))).size && await page.locator('.tabs a').count() === months, 'calendar: one block and one jump link for each month with a start');
   check(await page.locator('.calendar caption').count() === months, 'calendar: every table has a caption');
 
+  // ---- register interest: every CPD course and every date opens the enquiry form already filled in ----
+  check(await page.locator('.calendar .interest').count() === cpd.cohorts.length, 'calendar: every date has a Register interest button');
+  await page.goto(B + '/design/academy/courses/');
+  check(await page.locator('#course-cards [data-type=cpd] .interest').count() === units, 'courses: every CPD card has a Register interest button');
+  const top = await page.evaluate(() => { const a = document.querySelector('#course-cards [data-type=cpd] .interest'); a.scrollIntoView({ block: 'center' }); const r = a.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest('a') === a; });
+  check(top, 'courses: the button is what a click lands on, not the card behind it');
+  await page.goto(B + '/design/academy/cpd-calendar/');
+  const firstCohort = [...cpd.cohorts].sort((a, b) => a.dates[0].localeCompare(b.dates[0]))[0];
+  await page.locator('.calendar .interest').first().click();
+  await page.waitForLoadState();
+  check(new URL(page.url()).pathname === '/contact/' && page.url().endsWith('#register'), 'register interest: goes to the enquiry form', page.url());
+  check(await page.locator('[name=enquiry]').inputValue() === 'cpd', 'register interest: "CPD dates" is already chosen');
+  const msg = await page.locator('[name=message]').inputValue();
+  check(msg.includes(firstCohort.title_en) && msg.includes('2027'), 'register interest: the course and its start date are already in the message', msg);
+  await page.goto(B + '/contact/?course=' + encodeURIComponent('<img src=x onerror=alert(1)>') + '#register');
+  check(!(await page.locator('[name=message]').inputValue()).includes('<') && await page.locator('main img[src=x]').count() === 0, 'register interest: an address somebody tampered with cannot put markup on the page');
+  await page.goto(B + '/cy/design/academy/cpd-calendar/');
+  await page.locator('.calendar .interest').first().click();
+  await page.waitForLoadState();
+  check(new URL(page.url()).pathname === '/cy/cysylltu/' && (await page.locator('[name=message]').inputValue()).startsWith('Hoffwn'), 'register interest: the Welsh page goes to the Welsh form, in Welsh');
+
   check(errors.length === 0, 'no script error and no missing file on any page', errors.join(' | '));
 } finally { await browser.close(); server.close(); }
 console.log(`\nacademy_browser: ${passed} passed, ${failed} failed`);

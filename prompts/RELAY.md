@@ -4489,3 +4489,31 @@ All machine-written, in `website/_src/design_academy.py` (the `cy` block) and `_
 - Cards and calendar: "Dechrau nesaf" · "Maint y grŵp" · "hyd at 10" · "Yn dechrau" · "Manylion" · "Cyrsiau DPP sy’n dechrau ym mis …" · "Dod o hyd i gwrs"
 - Diplomas: "Y cymhwyster cyntaf ar gyfer gyrfa mewn gwallt." · "Un nos Fawrth yr wythnos, o gwmpas y swydd sydd gennych eisoes." · "O steilydd i uwch-steilydd."
 - Notice: "Rhan gyntaf yr academi yn y dyluniad newydd, i’w chymeradwyo. Nid yw tudalennau byw’r academi wedi newid."
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim), with two documents from the Director
+"Looks a lot better, what we need is really clickable cpd courses to book interest sent to the email address. Ideally I would like to take payments here but that's for later. I have attached the directors scheme of learning, prices etc.. this is her work as finite.. the website can be updated with  the info"
+
+Attached: "Scheme of Learning – VTCT Skills Level 3 Diploma in Hairdressing (HBN3D16)", v3, Nov 2026; "Academy Salon Booking & Floor Guide – L2 Hairdressing (HB2D4R)", v1, Nov 2026. Neither is in the repository.
+
+### REPORT — 29 Nov 2026 — REGISTER INTEREST ON EVERY CPD COURSE; LEVEL 3 CORRECTED TO 40 WEEKS
+**Register interest.** On the new academy pages (preview), every CPD card and every calendar date has a "Register interest" button. It opens the existing enquiry form with "CPD dates" chosen and the course and start date already written in the message; the form emails the academy address as it always has. `site/assets/js/main.js` reads `?course=` and `?start=` as plain text (set as a field value, never as markup). With JavaScript off the form opens empty.
+- Watched fail first: with the old `main.js` the two "already in the message" checks failed; they pass with the change. `academy_browser.mjs` is now 105 of 105.
+- Payments: not built, as instructed.
+
+**Level 3 Hairdressing — live page corrected from the Director's scheme of learning.** It said six months, two academy days a fortnight. It now says 40 weeks, every Monday 1pm to 9pm, theory as distance learning at home (about 11 to 12 hours a week), cohorts of up to 10. English and Welsh. `_data/courses.json` says the same.
+
+**Read from the documents and NOT put on the site** (needs a ruling or is internal): unit codes and guided learning hours; the tiered salon (Level 3 as senior stylists on Mondays, senior and specialist prices); fixed 9:00 and 13:00 technical starts; the lead assessor's freelance days out; State Registered Hairdresser registration.
+
+### NEEDS A HUMAN
+- **The documents hold no course fees.** They refer to junior, senior and specialist salon price lists but give no figures. Site prices are unchanged.
+- **Both documents are headed "Clwydian Academy CIC".** The site uses "Clwydian Academy CBC" as ruled. Nothing changed.
+- **Level 3 is called "VTCT Skills Level 3 Diploma in Hairdressing (HBN3D16)"** in the scheme; the site calls it "NVQ Level 3". Say if the site should use the VTCT title.
+- **Level 2 Hairdressing still says six months, two days a fortnight.** The floor guide implies Sundays and Mondays over about 29 weeks, but the Level 2 scheme of learning was not sent. Send it and the page will be corrected.
+- The Level 3 page's meta description still says "fast-track".
+- Whether the enquiry form's email key (`RESEND_API_KEY`) is set in Vercel cannot be checked from here. Send one test enquiry from the live contact page.
+- The scheme mentions optional days out with the lead assessor's own freelance work. Nothing about it is on the site; note the arm's-length rule if it is ever described publicly.
+
+### WELSH FOR REVIEW
+- "Cofrestru diddordeb" · "Hoffwn gofrestru fy niddordeb yn: …, yn dechrau …."
+- Level 3 page: "un diwrnod yr wythnos dros 40 wythnos, o gwmpas y swydd sydd gennych eisoes." · "40 wythnos, carfannau o hyd at 10" · "Bob dydd Llun, 1pm i 9pm, yn Llanelwy" · "Dysgu o bell gartref yw’r theori, tua 11 i 12 awr yr wythnos" · "40 wythnos, nid dwy flynedd, am mai dysgu o bell gartref yw’r theori a bod pob dydd Llun yn yr academi yn ymarferol"
+- `_data/courses.json`: "O steilydd i uwch-steilydd. Bob dydd Llun, 1pm i 9pm."
