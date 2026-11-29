@@ -4521,3 +4521,9 @@ Attached: "Scheme of Learning – VTCT Skills Level 3 Diploma in Hairdressing (H
 **Correction to the report above (D5 first slice):** the calendar has ten 2027 CPD starts, not eleven.
 
 **Not on the live site yet.** The Level 3 correction and the register-interest change are on `feat/salon` (the preview) only; they reach the live site when the branch is merged to `main`.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"push it live"
+
+### REPORT — 29 Nov 2026 — PUSHED TO MAIN
+`main` fast-forwarded to `6a09de3`: the Level 3 page at 40 weeks and the enquiry form reading `?course=` and `?start=` are in the production build. The new academy pages remain preview-only.
