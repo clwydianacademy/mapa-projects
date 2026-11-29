@@ -233,16 +233,15 @@ function formPage(pageLang, f, bad, code, ts) {
     "<title>" + t.title + " | Clwydian Academy</title>\n" +
     '<meta name="robots" content="noindex, nofollow">\n' +
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n' +
-    '<link rel="stylesheet" href="/assets/css/main.css">\n' +
-    '<script src="/assets/js/main.js" defer></script>\n</head>\n<body>\n' +
-    '<header class="site-header"><div class="wrap header-bar">' +
+    '<link rel="preload" href="/assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>\n' +
+    '<link rel="stylesheet" href="/assets/css/design.css">\n' +
+    '<script src="/assets/js/main.js" defer></script>\n</head>\n<body class="ds ds--academy academy-page">\n' +
+    '<header class="site-header site-header--navy"><div class="wrap"><div class="bar">' +
     '<a class="brand" href="' + (pageLang === "cy" ? "/cy/" : "/") + '" aria-label="' + t.home + '">' +
-    '<img class="brand-seal" src="/assets/img/seal.svg" alt="" width="42" height="42">' +
-    '<span class="brand-divider" aria-hidden="true"></span>' +
-    '<span class="brand-text"><span class="brand-name">Clwydian</span>' +
-    '<span class="brand-sub">Academy&nbsp;&middot;&nbsp;CBC</span></span></a>' +
-    '<a href="' + BACK[pageLang] + '">' + t.back + "</a></div></header>\n" +
-    '<main id="main"><section class="section section--tight"><div class="wrap" style="max-width:820px">\n' +
+    '<img src="/assets/img/seal.svg" alt="" width="40" height="40">' +
+    '<span>Clwydian<small>' + (pageLang === "cy" ? "Academi" : "Academy") + '</small></span></a>' +
+    '<a class="btn btn--book btn--gold" href="' + BACK[pageLang] + '">' + t.back + "</a></div></div></header>\n" +
+    '<main id="main" class="legacy"><section class="section section--tight"><div class="wrap" style="max-width:820px">\n' +
     "<h1>" + t.title + "</h1>\n" +
     '<p id="form-error" class="form-note form-alert mt-2" role="alert">' +
     esc(t.msg[code] || t.msg.fields).replace(CONTACT, '<a href="mailto:' + CONTACT + '">' + CONTACT + "</a>") + "</p>\n" +

@@ -4632,3 +4632,20 @@ Seven pages, in English and Welsh, at `/design/academy/courses/<unit>/` (e.g. `/
 
 ### REPORT — 29 Nov 2026 — PUSHED TO MAIN
 `main` fast-forwarded to `a5c47e8`: PLA is off the live site, with the new funding wording, the CPD prices and days, the Level 2 academy days and the redrawn share image.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"Yes, continue. Start with 1 and continue through the list as we can get through now."
+
+### REPORT — 29 Nov 2026 — TIDY-UP: THE OLD STYLESHEETS ARE GONE; THE RE-SERVED ENQUIRY FORM IS IN THE NEW DESIGN
+- `site/assets/css/main.css` and `nojs.css` deleted: no built page loads either.
+- One thing still did: `site/api/enquiry.js`, when it sends the form back to a visitor without JavaScript (or with a field to correct), linked `main.css`. It now uses `design.css` with the new header. Rendered and looked at on a phone: fields 58px tall, the two fields in error marked, no sideways scroll. `test_enquiry.js` 23.
+- The booking system's restyle (item 2) is reported in the salon-booking repository's RELAY.
+- Not removed: the old page sources for the home and courses pages. The build still reads their heads (title, description, structured data).
+
+**On `feat/salon` only**; not pushed to main.
+
+### NEEDS A HUMAN
+- Say "push" to put the tidy-up live.
+
+### WELSH FOR REVIEW
+None new.
