@@ -100,7 +100,7 @@ def footer(loc, legal):
     t = T[loc]; li = lambda href, lab: '<li><a href="%s">%s</a></li>' % (href, e(lab))
     col = lambda h, links: "<div><h2>%s</h2><ul>%s</ul></div>" % (e(h), links)
     return ('<footer class="site-footer site-footer--navy"><div class="wrap"><div class="cols"><div><a class="brand" href="%s"><img src="/assets/img/seal.svg" width="40" height="40" alt=""><span>Clwydian<small>%s</small></span></a></div>%s%s%s</div>'
-            '<div class="legal"><p>%s</p></div></div></footer>') % (PATHS["home"][loc], e(t["brand_small"]),
+            '<div class="legal"><p><span class="sc-legal">%s</span></p></div></div></footer>') % (PATHS["home"][loc], e(t["brand_small"]),
             col(t["f_academy"], "".join(li(link(k, loc), lab) for k, lab in t["nav"][:4]) + li(link("funding", loc), t["fees"]) + li(link("about", loc), t["about"])),
             col(t["f_salon"], li(link("salon", loc), t["salon_home"]) + li(link("salon", loc) + ("prices/" if loc == "en" else "prisiau/"), t["salon_prices"])),
             col(t["f_contact"], li(link("contact", loc), t["nav"][-1][1]) + li(link("privacy", loc), t["privacy"])), legal)
