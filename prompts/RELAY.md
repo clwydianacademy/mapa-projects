@@ -4587,3 +4587,9 @@ Seven pages, in English and Welsh, at `/design/academy/courses/<unit>/` (e.g. `/
 
 ### WELSH FOR REVIEW
 - Footer: "Canllawiau". Nav (showcase on): "Gwaith dysgwyr". Everything else on these pages is the Welsh already there.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"push"
+
+### REPORT — 29 Nov 2026 — PUSHED TO MAIN
+`main` fast-forwarded to `1c1034c`: every academy page is the new design on the live site.
