@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""test_design.py — the design system of 29 Nov 2026: tokens, fonts, and the specimen page.
+
+    python3 scripts/test_design.py
+
+Reads the stylesheet, the font files and a PREVIEW build. What only a browser can see — a glyph
+falling back, a line overflowing, a button's real height — is scripts/design_browser.mjs.
+Standard library, plus fonttools for the glyph table (without it that one check says DID NOT RUN).
+"""
+import json, os, re, shutil, subprocess, sys, tempfile
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+DESIGN = os.path.join(REPO, "website", "_design")
+passed = failed = 0
+def check(ok, what, detail=""):
+    global passed, failed
+    if ok: passed += 1; print("  ok    " + what)
+    else: failed += 1; print("  FAIL  " + what + ("\n        " + str(detail)[:500] if detail else ""))
+
+css = open(os.path.join(DESIGN, "design.css"), encoding="utf-8").read()
+plain = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+
+# 1. the ten colours, exactly, and no others
+TOKENS = {"ink": "#0B0B0C", "paper": "#F5F2EC", "white": "#FFFFFF", "grey-700": "#4A4A4A", "heather": "#3C2848", "heather-tint": "#EDE8F1", "gold": "#C9A96E", "bronze": "#7A5C2E", "navy": "#14213D", "error": "#B3261E"}
+for name, value in TOKENS.items():
+    check(re.search(r"--%s:\s*%s\s*;" % (re.escape(name), value), plain, re.I), "--%s is %s" % (name, value))
+used = set(h.upper() for h in re.findall(r"#[0-9a-fA-F]{6}\b", plain))
+check(used <= set(TOKENS.values()), "no colour is written in the stylesheet that is not one of the ten", sorted(used - set(TOKENS.values())))
+check("574463" not in css and "4e1622" not in css.lower(), "neither the retired heather nor the other business's colour is in it")
+
+# 2. contrast, re-measured (the plan's figures were calculated; these are computed here)
+def lum(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]; c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+def ratio(a, b):
+    la, lb = sorted((lum(TOKENS[a]), lum(TOKENS[b])), reverse=True); return (la + 0.05) / (lb + 0.05)
+PAIRS = [("white", "heather", 7), ("heather", "paper", 7), ("gold", "heather", 4.5), ("ink", "heather-tint", 7), ("ink", "paper", 7), ("ink", "white", 7), ("white", "ink", 7), ("grey-700", "paper", 7), ("grey-700", "white", 7),
+         ("white", "navy", 7), ("gold", "navy", 4.5), ("gold", "ink", 4.5), ("navy", "gold", 4.5), ("bronze", "paper", 4.5), ("bronze", "white", 4.5), ("error", "paper", 4.5), ("error", "white", 4.5), ("heather", "white", 7), ("heather", "heather-tint", 7)]
+measured = {}
+for fg, bg, need in PAIRS:
+    r = ratio(fg, bg); measured["%s on %s" % (fg, bg)] = round(r, 1)
+    check(r >= need, "%s on %s is %.1f:1 (needs %s)" % (fg, bg, r, need))
+check(ratio("gold", "paper") < 3 and ratio("gold", "white") < 3, "gold on a light background fails contrast (%.1f:1) — which is why the rule 'never text on light' exists" % ratio("gold", "paper"))
+gold_on_light = re.findall(r"[^{}]*\{[^{}]*color:\s*var\(--gold\)[^{}]*\}", plain)
+check(all(re.search(r"on-dark|on-navy|on-heather|\.hero|:hover", rule.split("{")[0]) for rule in gold_on_light), "every rule that sets gold TEXT is for a dark surface", [r.split("{")[0].strip() for r in gold_on_light])
+
+# 3. type: two families, the scale as the plan gives it
+families = set(re.findall(r'font-family:\s*"([^"]+)"', re.sub(r"\{[^{}]*\}", lambda m: m.group(0), plain.split(":root")[0])))
+check(families == {"Archivo", "Inter"}, "two typefaces are declared, Archivo and Inter, and no third", families)
+check("Fraunces" not in css and "Jost" not in css, "Fraunces and Jost are not in the design system")
+check(css.count("font-display: swap") == 2, "both faces use font-display: swap")
+def rule(selector):
+    m = re.search(re.escape(selector) + r"\s*\{([^}]*)\}", plain); return m.group(1) if m else ""
+xl = rule(".ds .display-xl")
+check("clamp(3.5rem, 7vw + 1rem, 7.5rem)" in xl and "font-weight: 900" in xl and "font-stretch: 70%" in xl and "line-height: 0.92" in xl and "uppercase" in xl, "display-xl: clamp(3.5rem, 7vw + 1rem, 7.5rem), 900, width 70, 0.92, uppercase", xl)
+l = rule(".ds .display-l, .ds h1")
+check("clamp(2.75rem, 4vw + 1rem, 4.75rem)" in l and "font-weight: 850" in l and "font-stretch: 75%" in l and "line-height: 0.95" in l, "display-l / h1: clamp(2.75rem, 4vw + 1rem, 4.75rem), 850, width 75, 0.95", l)
+check("font-size: 2.5rem" in rule(".ds h2, .ds .h2") and "font-weight: 800" in rule(".ds h2, .ds .h2") and "line-height: 1.05" in rule(".ds h2, .ds .h2"), "h2: 2.5rem, 800, 1.05")
+h3 = rule(".ds h3, .ds .h3"); check("font-size: 1.75rem" in h3 and "font-weight: 700" in h3 and "text-transform: none" in h3, "h3: 1.75rem, 700, sentence case")
+body = rule("body.ds"); check("font-size: 1.1875rem" in body and "line-height: 1.6" in body, "body: 1.1875rem (19px), line-height 1.6")
+eb = rule(".ds .eyebrow"); check("0.9375rem" in eb and "font-weight: 700" in eb and "letter-spacing: 0.12em" in eb and "uppercase" in eb, "eyebrow: 0.9375rem, 700, uppercase, +0.12em")
+pr = rule(".ds .price"); check("1.5rem" in pr and "font-weight: 700" in pr and "tabular-nums" in pr and "text-transform" not in pr, "price: 1.5rem, 700, tabular numerals, never uppercased")
+bt = rule(".ds .btn"); check("min-height: 56px" in bt and "1.0625rem" in bt and "font-weight: 800" in bt and "letter-spacing: 0.08em" in bt, "button: 56px, 1.0625rem, Archivo 800, +0.08em")
+mobile = re.search(r"@media \(max-width: 700px\) \{\s*\.ds \.display-xl \{ font-size: 3rem; \}\s*\.ds \.display-l, \.ds h1 \{ font-size: 2\.5rem; \}\s*\.ds h2, \.ds \.h2 \{ font-size: 2rem; \}\s*\.ds h3, \.ds \.h3 \{ font-size: 1\.5rem; \}", plain)
+check(mobile, "mobile sizes: 3rem, 2.5rem, 2rem, 1.5rem")
+check("hyphens: auto" in plain and "text-wrap: balance" in plain and "overflow-wrap: anywhere" in plain, "Welsh display text may hyphenate, balances, and can always break")
+check(re.search(r"prefers-reduced-motion: reduce\) \{[^}]*animation: none !important; transition: none !important", plain), "every animation and transition is off under prefers-reduced-motion")
+check(not any("uppercase" in rule(sel) for sel in ("body.ds", ".ds p", ".ds .price", ".ds .lede", ".ds label", ".ds .hero-line")) and not re.search(r"(^|[\s,])(\.ds )?(label|input|select|textarea)[^{]*\{[^}]*uppercase", plain), "body text, prices and form labels are never uppercased")
+
+# 4. the font files: under the budget, and they hold every Welsh letter
+fonts = {n: os.path.getsize(os.path.join(DESIGN, "fonts", n)) for n in os.listdir(os.path.join(DESIGN, "fonts")) if n.endswith(".woff2")}
+check(set(fonts) == {"archivo-display.woff2", "inter-text.woff2"} and sum(fonts.values()) <= 150000, "two font files, %d KB in all (budget 150 KB)" % (sum(fonts.values()) / 1000), fonts)
+for n in ("OFL-Archivo.txt", "OFL-Inter.txt"):
+    check("SIL Open Font License" in open(os.path.join(DESIGN, "fonts", n), encoding="utf-8").read(), n + " is beside the font it licenses")
+GLYPHS = "Ŵŷ âêîôû ïë ẁẃẅ ỳý — Gwasanaethau Trin Gwallt a Barbwro ŴŶÂÊÎÔÛÏËẀẂẄỲÝ £’‘“”"
+try:
+    from fontTools.ttLib import TTFont
+    for n in sorted(fonts):
+        cmap = TTFont(os.path.join(DESIGN, "fonts", n)).getBestCmap()
+        missing = "".join(sorted(c for c in set(GLYPHS) if c != " " and ord(c) not in cmap))
+        check(not missing, "%s holds every character of the Welsh glyph test" % n, "missing: " + missing)
+    old = TTFont(os.path.join(REPO, "website", "_showcase", "fonts", "inter-400-700.woff2")).getBestCmap()
+    check(any(ord(c) not in old for c in "ẁẃẅỳ"), "(and the Inter the site had before does NOT — this check can fail)")
+except ImportError:
+    print("  ----  fonttools is not on this machine: the glyph tables DID NOT RUN (the browser test still does)")
+
+# 5. the specimen: in a preview build, both languages, and nowhere in production
+preview = tempfile.mkdtemp(prefix="design-preview-")
+built = subprocess.run([sys.executable, os.path.join(REPO, "website", "_src", "build.py"), "--preview", preview], capture_output=True, text=True)
+check(built.returncode == 0, "a preview build succeeds", built.stderr[-400:])
+pages = {"en": os.path.join(preview, "design", "specimen", "index.html"), "cy": os.path.join(preview, "cy", "design", "specimen", "index.html")}
+for loc, path in pages.items():
+    if not os.path.exists(path): check(False, "the %s specimen page is built in a preview" % loc); continue
+    h = open(path, encoding="utf-8").read()
+    check(('<html lang="%s"' % ("en-GB" if loc == "en" else "cy")) in h and 'name="robots" content="noindex' in h, "%s specimen: right language, noindex" % loc)
+    check(h.count('rel="preload"') == 1 and 'href="/assets/fonts/archivo-display.woff2" as="font"' in h, "%s specimen: preloads the display font and only that" % loc)
+    check("/assets/css/design.css" in h and "main.css" not in h and "showcase.css" not in h, "%s specimen: stands on the new stylesheet alone" % loc)
+    check("Ŵŷ âêîôû ïë ẁẃẅ ỳý — Gwasanaethau Trin Gwallt a Barbwro" in h, "%s specimen: shows the glyph test string" % loc)
+    check(all(v in h for v in TOKENS.values()) and "#574463" not in h, "%s specimen: shows all ten colours, and not the old heather" % loc)
+    check(h.count("<h1") == 1 and 'class="display-xl"' in h and h.count('class="btn') >= 6 and 'class="price-row"' in h and 'class="hero' in h, "%s specimen: one h1, the type scale, buttons, a hero and a price row" % loc)
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S); words = len(re.sub(r"<[^>]+>", "", m.group(1)).split()) if m else 99
+    check(words <= 7 and m and not re.sub(r"<[^>]+>", "", m.group(1)).isupper(), "%s specimen: the hero heading is %d words, written in sentence case" % (loc, words))
+    check(all(re.search(r'\swidth="\d+"', t) and re.search(r'\sheight="\d+"', t) for t in re.findall(r"<img[^>]*>", h)), "%s specimen: every image has a width and a height" % loc)
+    check(not re.search(r"<script[^>]*src=\"https?://|<link[^>]*href=\"https?://(?!www\.clwydianacademy)", h), "%s specimen: nothing is loaded from another site" % loc)
+feed = json.load(open(os.path.join(REPO, "_data", "salon", "feed.json"), encoding="utf-8"))
+first = feed["services"][0]
+if os.path.exists(pages["en"]):
+    h = open(pages["en"], encoding="utf-8").read()
+    check(all(("£%s" % first["levels"][l]["price"]) in h for l in first["levels"] if first["levels"][l]) and first["book"].replace("&", "&amp;") in h, "the price row's figures and Book link are the feed's, not typed (%s)" % first["name"])
+    check(open(pages["cy"], encoding="utf-8").read().count("<section") == h.count("<section"), "the Welsh specimen has the same sections as the English")
+check(os.path.exists(os.path.join(preview, "assets", "fonts", "archivo-display.woff2")) and os.path.exists(os.path.join(preview, "assets", "css", "design.css")), "the preview carries the fonts and the stylesheet")
+shutil.rmtree(preview, ignore_errors=True)
+site = os.path.join(REPO, "site")
+check(not os.path.exists(os.path.join(site, "design")) and not os.path.exists(os.path.join(site, "assets", "css", "design.css")) and not os.path.exists(os.path.join(site, "assets", "fonts", "archivo-display.woff2")),
+      "none of it is in the deployed folder: production is untouched until Mark says push")
+sitemap = open(os.path.join(site, "sitemap.xml"), encoding="utf-8").read()
+check("/design/" not in sitemap, "and the specimen is not in the sitemap")
+
+if "--contrast" in sys.argv: print(json.dumps(measured, indent=1))
+print("\n  %d passed, %d failed" % (passed, failed))
+sys.exit(1 if failed else 0)

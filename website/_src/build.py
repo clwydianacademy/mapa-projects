@@ -520,6 +520,15 @@ def build():
 
     if SHOWCASE_ON:
         showcase.check_hreflang(pages, built, DOMAIN)
+    if PREVIEW:
+        # THE DESIGN SYSTEM'S SPECIMEN (plan of 29 Nov 2026, round D1): a preview build only.
+        # A production build never reaches this line, so the deployed folder carries no
+        # specimen, no new stylesheet and no new font until Mark says "push".
+        import design
+        ribbon = ('<aside class="sc-preview" aria-label="Preview">Preview build &middot; showcase and salon switched on &middot; not the live site'
+                  + (" &middot; " + VERCEL_REF if VERCEL_REF else "") + "</aside>")
+        design.build(OUT, write, showcase.manifest(), {loc: showcase.photos()["showcase-hero"]["alt"][loc] for loc in LOCALES},
+                     ribbon, {loc: showcase.legal_line(loc, SITE, tbc=True) for loc in LOCALES})
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']

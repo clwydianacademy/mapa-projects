@@ -67,12 +67,33 @@ test("flag off: no page links to the salon, the nav is as it was, and the sitema
   assert.equal(read(SITE, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: https://www.clwydianacademy.co.uk/sitemap.xml\n");
 });
 
-test("flag off: the deployed output is byte-for-byte what main deploys", () => {
-  // Everything under site/ except the salon stylesheet (which no page loads while the flag is off).
-  const out = execFileSync("git", ["--no-optional-locks", "diff", "--name-only", "origin/main", "--", "site"], { cwd: REPO, encoding: "utf8" }).trim().split("\n").filter(Boolean);
+test("flag off: the deployed output is what main deploys — but for the retired heather, and nothing else", () => {
+  // Everything under site/ except the salon stylesheet (which no page loads while the flag is off)
   // …and vercel.json, which gains ONE key: the build step that rebuilds a PREVIEW deployment with
   // the switches on. Its redirects must be main's, and the step must do nothing on production.
-  assert.deepEqual(out, ["site/assets/css/salon.css", "site/vercel.json"], "site/ differs from main in: " + out.join(", "));
+  //
+  // SINCE 29 NOV 2026 THERE IS ONE MORE DIFFERENCE, AND IT IS VISIBLE: Mark retired the old heather
+  // #574463 for Deep heather #3C2848, so merging this branch changes that colour on every live
+  // page. This test used to say "byte-for-byte"; it now says exactly what may differ. A file may
+  // differ from main ONLY by that colour (and the two shades derived from it, and a sitemap date):
+  // main's file with the colour swapped must be OUR file, byte for byte. Anything else fails.
+  const all = execFileSync("git", ["--no-optional-locks", "diff", "--name-only", "origin/main", "--", "site"], { cwd: REPO, encoding: "utf8" }).trim().split("\n").filter(Boolean);
+  const RECOLOURED = ["site/assets/img/apple-touch-icon.png", "site/assets/img/og-image.png", "site/assets/img/seal-1024.png", "site/assets/img/seal-48.png", "site/assets/img/seal-512.png", "site/assets/img/seal-64.png", "site/favicon.ico"];
+  const swap = (t) => t.replace(/#574463/gi, "#3C2848").replace(/%23574463/gi, "%233C2848").replace(/rgba\(87, *68, *99/g, "rgba(60, 40, 72")
+    .replace("--heather-deep: #453550;", "--heather-deep: #2B1C34;").replace("--heather-ink: #33283b;", "--heather-ink: #21152A;").replace(/<lastmod>[^<]*<\/lastmod>/g, "<lastmod/>");
+  const out = []; let onlyColour = 0;
+  for (const f of all) {
+    if (["site/assets/css/salon.css", "site/vercel.json"].includes(f)) { out.push(f); continue; }
+    if (RECOLOURED.includes(f)) { onlyColour += 1; continue; }
+    let mains = null; try { mains = execFileSync("git", ["--no-optional-locks", "show", "origin/main:" + f], { cwd: REPO, encoding: "utf8", maxBuffer: 1 << 26 }); } catch { /* not on main: a new file */ }
+    const ours = fs.existsSync(path.join(REPO, f)) ? fs.readFileSync(path.join(REPO, f), "utf8") : null;
+    if (mains !== null && ours !== null && swap(mains) === ours.replace(/<lastmod>[^<]*<\/lastmod>/g, "<lastmod/>")) { onlyColour += 1; continue; }
+    out.push(f);
+  }
+  assert.deepEqual(out, ["site/assets/css/salon.css", "site/vercel.json"], "site/ differs from main, by more than the retired heather, in: " + out.join(", "));
+  assert.ok(onlyColour > 50, "the heather change should reach every page (" + onlyColour + " files differ by the colour alone)");
+  let still = ""; try { still = execFileSync("git", ["--no-optional-locks", "grep", "-il", "574463", "--", "site"], { cwd: REPO, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { /* git grep exits 1 when it finds nothing, which is the good case */ }
+  assert.equal(still, "", "the old heather is still in site/");
   const mine = JSON.parse(read(SITE, "vercel.json"));
   const mains = JSON.parse(execFileSync("git", ["--no-optional-locks", "show", "origin/main:site/vercel.json"], { cwd: REPO, encoding: "utf8" }));
   assert.deepEqual(Object.keys(mine).sort(), ["buildCommand", "outputDirectory", "redirects"]);
@@ -84,7 +105,7 @@ test("flag off: the deployed output is byte-for-byte what main deploys", () => {
     assert.match(r, /nothing built/, "VERCEL_ENV=" + JSON.stringify(env) + " built something");
   }
   const after = execFileSync("git", ["--no-optional-locks", "diff", "--name-only", "origin/main", "--", "site"], { cwd: REPO, encoding: "utf8" }).trim().split("\n").filter(Boolean);
-  assert.deepEqual(after, out, "a production deployment's build step changed the deployed folder");
+  assert.deepEqual(after, all, "a production deployment's build step changed the deployed folder");
 });
 
 // =================================================================================================

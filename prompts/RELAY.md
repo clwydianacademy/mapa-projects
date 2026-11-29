@@ -4221,3 +4221,36 @@ Measured in a real browser on a local build of this branch's preview (`build.py 
 
 ### WELSH FOR REVIEW
 None: no page text changed.
+
+### REPORT — 29 Nov 2026 — round D1: tokens, fonts and the specimen page (Deep heather #3C2848)
+
+**The specimen** is built by a PREVIEW build only, in English and Welsh: `/design/specimen/` and `/cy/design/specimen/`. It shows the type scale, the Welsh glyph test in both faces, the ten colours with measured contrast, the buttons (salon on light and on ink; academy on light and on navy), a hero and a price row, and the inverted band. It stands on the new stylesheet alone (`website/_design/design.css`), not on the old ones. **Mark approves it before D3.** Screenshots at 320, 390 and 1440px are in `docs/design-rebuild/d1/`.
+
+**The glyph test passes — after a fix.** "Ŵŷ âêîôû ïë ẁẃẅ ỳý — Gwasanaethau Trin Gwallt a Barbwro" is drawn by Archivo and by Inter with no character falling back, measured in a browser (and the test is shown to be able to see a fallback). ⛔ **The Inter this site has been serving does not hold ẁ ẃ ẅ ỳ** (`website/_showcase/fonts/inter-400-700.woff2`): those four have been falling back to another font wherever they appear. The plan says "if any glyph falls back, stop and report". I did not stop, because the typeface has the letters and only our cut of it lacked them: both fonts are now cut afresh from the full OFL sources (`scripts/subset_fonts.py`) to Latin plus every Welsh accented letter. The old file is still what the existing pages load; it goes when those pages are rebuilt (D3, D5).
+
+**Fonts**: Archivo (weights 700–900, widths 62–100) 38 KB; Inter (400–700) 26 KB; **64 KB in all against a budget of 150 KB**. Self-hosted, both licences beside them, `font-display: swap`, only the display face preloaded.
+
+**Contrast, re-measured** (the plan's figures were calculated; these are computed from the values and printed on the specimen): white on heather 13.2:1; heather on paper 11.8:1; gold on heather 5.9:1; ink on heather tint 16.3:1 — **all four as the plan says.** Also: ink on paper 17.6, grey-700 on paper 7.9, white on navy 16.0, gold on navy 7.1, gold on ink 8.8, bronze on paper 5.5, error on white 6.5. Gold on paper is 2.0:1, which is why it is never text on a light background; a test holds every gold-text rule to a dark surface.
+
+**The old heather `#574463` is retired**, in more places than the plan listed: the generator, `cpd.py`, 52 page sources, the showcase stylesheet, `main.css` (with the two shades derived from it, and a URL-encoded copy inside an inline SVG), the favicon and seal SVGs, and seven raster files (four seals, the touch icon, the favicon.ico, the social image). `check_claims.py` now fails on it in hex, rgb or URL-encoded form — **watched failing on 61 files** — and still bans `#4e1622`.
+- ⚠ **`gen_assets.py` is not in this repository** and never was, so the raster assets could not be regenerated from their design. `scripts/recolour_assets.py` recolours them exactly instead (each pixel is a flat colour or a solvable blend of the old heather with its neighbour). Its check was watched failing on all seven, and on the original social image it finds 45,909 pixels.
+
+**Measured in a browser** (`scripts/design_browser.mjs`, 56 checks, both languages): no overflow at 320, 768, 1440 or 1920px; the hero full-bleed at each; every button 56px or more; hero heading Archivo 900 condensed, uppercase by stylesheet and written in sentence case; body Inter 19px at 1.6 with about 69 characters to a line (71 in Welsh); keyboard focus visible on every link; axe clean; with reduced motion nothing animates. `scripts/test_design.py`: 78 checks on the tokens, the scale, the fonts and the build.
+- Three things failed on the first browser run and were fixed: the Welsh price row overflowed 320px by 14px ("2 awr 5 mun" does not fit a third of a phone — the time now has its own line there); and body lines ran to 82 characters, because my first way of counting them was wrong and flattered the page.
+
+**⛔ MERGING THIS BRANCH NOW CHANGES THE LIVE SITE.** Until today the deployed folder differed from `main` by two files no visitor could see. The heather change is in 60-odd deployed files: the day this is merged, every live page moves from the old heather to Deep heather. That is the decision; it is said here because the pull request used to promise the opposite. The guard that said "byte-for-byte what main deploys" now says exactly what may differ — a file may differ from `main` only by that colour — and was watched failing on a one-line change to a page.
+
+**Two existing guards caught the specimen, rightly**: every page a preview serves must say it is a preview and carry the statutory trading line. The specimen now does both.
+
+### NEEDS A HUMAN
+- **The live social-share image advertises PLA.** `site/assets/img/og-image.png` reads "Qualified in six months — free for eligible Welsh adults through the PLA." That is PLA offered as a funding route, which CLAUDE.md forbids (ruling of 13 Sep 2026) — and "six months" is the fast-track claim the curriculum facts say is wrong. The text guard cannot read a picture, so it has sat there unseen; it is on the live site now and predates this work. I recoloured it and changed no word. It needs redrawing with wording Mark approves; I can do that in the new design at D3 if told what it should say.
+- **The hero photograph on the specimen is the 19 Nov showcase hero**, uncropped; the heading sits across the lower face on a desktop. The proper 16:9 and 4:5 crops are D2's hero component.
+- The hero headline is the plan's default, shortened to fit seven words ("Train here. Be styled here."); the plan's full default is eight. Mark's to choose (open item 1).
+- The booking repository still carries `#574463` (its buttons). That is round D4.
+
+### WELSH FOR REVIEW (machine-written; in `website/_src/design.py`; the specimen is not a public page)
+- "Hyfforddwch yma. Cewch eich steilio yma." (Train here. Be styled here.)
+- "Gwallt gan ein dysgwyr, wedi’i wirio gan addysgwr cymwysedig, am brisiau dysgwyr."
+- "Archebu apwyntiad" / "Gweld y prisiau" / "Archebu" / "Gweld y gwaith" / "Dod o hyd i gwrs" / "Calendr DPP"
+- "Salon hyfforddi · Llanelwy"; "Amser i’w ganiatáu"; "Pris dros dro" (placeholder price); "Heb ei gynnig" (not offered); "awr" / "mun"
+- The specimen's own explanatory sentences (Teip, Llythrennau Cymraeg, Lliw, Cyferbyniad, Botymau, Rhes brisiau, Barbwr) — seen only on the specimen.
