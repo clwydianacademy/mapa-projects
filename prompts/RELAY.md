@@ -4626,3 +4626,9 @@ Seven pages, in English and Welsh, at `/design/academy/courses/<unit>/` (e.g. `/
 - "Help i ddod o hyd i gyllid" · "Mae cyllid y llywodraeth ar gyfer hyfforddiant oedolion yn newid, ac mae’r hyn y gallwch ei gael yn dibynnu ar eich amgylchiadau. Byddwn yn gweithio gyda chi i ddod o hyd i unrhyw gyllid llywodraeth sydd ar gael i chi ar hyn o bryd, ac yn eich helpu drwy’r cais. Ni allwn addo cyllid: y cynllun sy’n penderfynu, nid ni."
 - "Mae cynlluniau cyllid yn newid, felly byddwn yn gweithio gyda chi i ddod o hyd i unrhyw gyllid llywodraeth sydd ar gael i chi ar hyn o bryd, ac yn eich helpu i wneud cais."
 - "Beth sy’n talu amdano" · "… y sedd" · "5 diwrnod" · "5 diwrnod, un yr wythnos, ar ddydd Llun neu ddydd Mercher" · "Diwrnodau academi yn Llanelwy" · "Y pum diwrnod" · "6 dydd Mercher" · "chwe diwrnod hwn" · "Mae’r dyddiadau a’r pris ar frig y dudalen hon" · "Dydd Sul a dydd Llun gyda’i gilydd, bob yn ail wythnos, yn Llanelwy"
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"Excuse me. Push."
+
+### REPORT — 29 Nov 2026 — PUSHED TO MAIN
+`main` fast-forwarded to `a5c47e8`: PLA is off the live site, with the new funding wording, the CPD prices and days, the Level 2 academy days and the redrawn share image.
