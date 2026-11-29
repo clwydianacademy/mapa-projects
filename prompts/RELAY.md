@@ -4835,3 +4835,39 @@ None new.
 
 ### REPORT — 29 Nov 2026 — PUSHED TO MAIN
 `main` fast-forwarded to `b7462e9`: the site says "VTCT Approved Centre" and nothing says approval is pending.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim, then ten screenshots of the site he names)
+"Any other tasks to be coding.. one thing I would like to pull up on and change is the buttons.. https://toniandguy.com/… look at the website and view how the menu works with little images next to the points, the change of fonts, https://toniandguy.com/pages/education"
+
+"Would screenshots suffice?"
+
+### REPORT — 29 Nov 2026 — THE MENU WITH PICTURES BESIDE ITS POINTS; LIGHTER, WIDER CAPITALS ON MENU AND BUTTONS
+**The site could not be opened from this session**: it turns automated visitors away with a verification page, and that was not worked round. A first version was built from Mark's words, then matched to the ten phone screenshots he sent. Nothing of theirs is copied: no image, no wording, no code.
+
+**What was taken from the screenshots, as a pattern**
+- a menu that opens with a row of picture cards across the top, each with an underlined label;
+- then the points, each a row with a round picture beside it, a hairline between rows and a chevron at the end;
+- light capitals set wide for menu points, buttons and small labels, where this site had heavy condensed capitals;
+- buttons square with a thin line; the chosen filter filled.
+
+**What was built**
+- **Academy header.** "Courses" opens a panel: four picture cards (All courses, CPD calendar, Our Salon, Fees and funding), then Diplomas (3) and CPD courses (7), every course a row with its own round 56px picture, its name, and its level or its days and price. Every row is a real link; it opens with JavaScript off; Esc shuts it and gives focus back. The other items are links as before.
+- **On a phone and anything under 1521px** the whole menu is the Menu drawer (it was 1321px): the picture cards scroll sideways, the rows keep their round pictures at 48px.
+- **Lettering.** Menu items, buttons, jump links and the small labels above headings are Archivo at weight 500, full width, letter-spacing 0.16em, in capitals. Button and chip outlines are 1px. Filter chips keep their own case, because they are form labels (the guard on uppercase labels stands). **Headings are unchanged** (heavy condensed Archivo): Mark asked about menu and buttons.
+- No new typeface: it is the same Archivo file at a lighter weight.
+
+**Guards**
+- `academy_browser.mjs` 932 of 932, with new checks: the panel is shut until asked for; opened from the keyboard, all ten courses are rows with a round 56px picture to the left of the name; four picture cards; the lettering; Esc; a row goes to its course; JavaScript off; the phone drawer; at 1521px in Welsh the menu neither overlaps the name nor widens the page.
+- Caught on the way: the first version printed "6 months" (Level 2 Hairdressing's length) in the menu on the barbering page, where `check_claims` forbids it — the menu now shows a diploma's level, not its length. And the lazy pictures inside a shut menu were counted as "not loaded" by the picture check, which now asks whether a picture is actually showing.
+- Restated: `test_showcase.py` (Courses is a panel, six links beside it); `design_browser.mjs` (buttons are Archivo 500, was 800).
+- `salon_browser` 316, `design_browser` 64, `design_components_browser` 128, `test_design` 98, `test_showcase` 17, `test_salon_pages` 15; claims, links, locale, forms clean.
+
+**On `feat/salon` only.** A new cloud environment, "clwydian-sites", was created with Mark's approval to allow that one site; it did not help, because the site's own check stopped the visit.
+
+### NEEDS A HUMAN
+- Mark: is this the menu and button lettering he meant? Should the page HEADINGS also go to the light, wide capitals of the screenshots? That would undo the heavy headings he approved, so it was not done.
+- The salon's own header menu ("The salon") still uses its four larger picture tiles. Say if it should be rows with round pictures too.
+- The screenshots also show hero words centred over the picture and section titles centred. Not changed.
+
+### WELSH FOR REVIEW
+- "Diplomâu" · "Cyrsiau DPP" · "Pob cwrs" (menu headings and card labels)

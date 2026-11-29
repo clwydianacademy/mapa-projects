@@ -50,6 +50,7 @@ T = {
   "families": [("Diplomas", "Level 2 and Level 3, for a career in hair or barbering.", "courses", "?type=diploma"), ("CPD units", "One to ten days, for qualified stylists.", "courses", "?type=cpd"), ("Apprenticeships", "Work in a salon and train with us.", "apprenticeships", "")],
   "salon_h": "Learn in a working salon", "salon_p": "Our learners work on real clients in the academy’s own training salon, with a qualified educator checking every appointment.", "salon_a": "See the salon", "illus": "This photograph is for illustration. It is not the work of an academy learner.", "illus_all": "The photographs on this page are for illustration. They are not the work of academy learners.",
   "trust": ["VTCT Approved Centre", "Groups of up to {seats}", "Taught in a working salon", "Daytime and evening courses", "Free parking"],
+  "menu_dip": "Diplomas", "menu_cpd": "CPD courses", "menu_more": "More", "menu_all": "All courses",
   "how_h": "How it works", "steps": [("Choose a course", "Every course is listed with its dates, its length and its price."), ("Register your interest", "Tell us which course and which date. It takes two minutes."), ("We reply within two working days", "A person answers, by email, and confirms whether the place is free.")],
   "band_eyebrow": "The training salon", "close_h": "Ready when you are", "close_p": "Choose a course and register your interest.",
   "faq_h": "Questions", "faq": [("Who are the courses for?", "Adults starting a career in hair or barbering, and qualified stylists adding a skill."), ("Where do you teach?", "In St Asaph, Denbighshire, in the academy’s own training salon. There is free parking."), ("How many learners are in a group?", "{seats} at most on each CPD course."), ("How do I pay?", "Fees and the ways to pay are on the fees and funding page.")],
@@ -74,6 +75,7 @@ T = {
   "families": [("Diplomâu", "Lefel 2 a Lefel 3, ar gyfer gyrfa mewn gwallt neu farbro.", "courses", "?type=diploma"), ("Unedau DPP", "Un i ddeg diwrnod, i steilwyr cymwysedig.", "courses", "?type=cpd"), ("Prentisiaethau", "Gweithio mewn salon a hyfforddi gyda ni.", "apprenticeships", "")],
   "salon_h": "Dysgu mewn salon sy’n gweithio", "salon_p": "Mae ein dysgwyr yn gweithio ar gleientiaid go iawn yn salon hyfforddi’r academi ei hun, gydag addysgwr cymwysedig yn gwirio pob apwyntiad.", "salon_a": "Gweld y salon", "illus": "Mae’r ffotograff hwn at ddibenion darlunio. Nid gwaith dysgwr yr academi ydyw.", "illus_all": "Mae’r ffotograffau ar y dudalen hon at ddibenion darlunio. Nid gwaith dysgwyr yr academi ydynt.",
   "trust": ["Canolfan Gymeradwy VTCT", "Grwpiau o hyd at {seats}", "Dysgu mewn salon sy’n gweithio", "Cyrsiau dydd a min nos", "Parcio am ddim"],
+  "menu_dip": "Diplomâu", "menu_cpd": "Cyrsiau DPP", "menu_more": "Mwy", "menu_all": "Pob cwrs",
   "how_h": "Sut mae’n gweithio", "steps": [("Dewiswch gwrs", "Mae pob cwrs wedi’i restru gyda’i ddyddiadau, ei hyd a’i bris."), ("Cofrestrwch eich diddordeb", "Dywedwch wrthym pa gwrs a pha ddyddiad. Mae’n cymryd dau funud."), ("Rydym yn ateb o fewn dau ddiwrnod gwaith", "Mae person yn ateb, drwy e-bost, ac yn cadarnhau a yw’r lle’n rhydd.")],
   "band_eyebrow": "Y salon hyfforddi", "close_h": "Yn barod pan fyddwch chi", "close_p": "Dewiswch gwrs a chofrestrwch eich diddordeb.",
   "faq_h": "Cwestiynau", "faq": [("I bwy mae’r cyrsiau?", "Oedolion sy’n dechrau gyrfa mewn gwallt neu farbro, a steilwyr cymwysedig sy’n ychwanegu sgìl."), ("Ble rydych chi’n dysgu?", "Yn Llanelwy, Sir Ddinbych, yn salon hyfforddi’r academi ei hun. Mae parcio am ddim."), ("Faint o ddysgwyr sydd mewn grŵp?", "{seats} ar y mwyaf ar bob cwrs DPP."), ("Sut ydw i’n talu?", "Mae’r ffioedd a’r ffyrdd o dalu ar y dudalen ffioedd a chyllid.")],
@@ -111,7 +113,22 @@ def link(key, loc, query=""):
 def header(loc, key, twin=None, here=False):
     t = T[loc]; other = "cy" if loc == "en" else "en"
     def nav():
-        items = ['<li><a class="nav-link" href="%s"%s>%s</a></li>' % (link(k, loc), (' aria-current="page"' if not twin or here else ' aria-current="true"') if k == key else "", e(lab)) for k, lab in (t["nav"][:-1] + ([("work", "Learner work" if loc == "en" else "Gwaith dysgwyr")] if WORK_ON else []) + t["nav"][-1:])]
+        cur = lambda k: ((' aria-current="page"' if not twin or here else ' aria-current="true"') if k == key else "")
+        # COURSES OPENS A PANEL: every course a row with a small picture beside it (Mark, 29 Nov 2026). Headings in the
+        # display face, the points themselves in the text face. Every row is a real link, so it works with no script.
+        row = lambda href, stem, name, note: ('<li><a class="menu-row" href="%s">%s<span class="menu-text"><span class="menu-name">%s</span><span class="menu-note">%s</span></span></a></li>'
+                                              % (e(href), showcase.picture(stem, loc, "64px"), e(name), e(note)))
+        recs = records(loc)
+        dips = "".join(row(r["href"], r["photo"] or "salon-cut-01", r["title"], t["level_n"].replace("{n}", str(r["level"]))) for r in recs if r["type"] == "diploma")   # the level, not the length: a length here would print on every page, the barbering page among them
+        cpds = "".join(row(r["href"], r["photo"] or "salon-cut-01", r["title"], "%s · £%s" % (r["length"], r["price"])) for r in recs if r["type"] == "cpd")
+        # a row of picture cards across the top of the panel, then the points
+        cards = "".join('<li><a class="menu-card" href="%s">%s<span>%s</span></a></li>' % (href, showcase.picture(stem, loc, "(max-width: 1320px) 60vw, 24vw"), e(lab))
+                        for href, stem, lab in ((PATHS["courses"][loc], "salon-cut-01", t["menu_all"]), (PATHS["calendar"][loc], "salon-curl-01", t["nav"][1][1]), (link("salon", loc), "salon-blonde-01", t["nav"][4][1]), (link("funding", loc), "salon-waves-01", t["fees"])))
+        panel = ('<li><details class="mega"><summary%s>%s</summary><div class="mega-panel"><div class="wrap"><ul class="menu-cards">%s</ul><div class="menu-cols">'
+                 '<div><p class="menu-h">%s</p><ul class="menu-list">%s</ul></div><div class="menu-wide"><p class="menu-h">%s</p><ul class="menu-list menu-list--two">%s</ul></div>'
+                 '</div></div></div></details></li>') % (cur("courses"), e(t["nav"][0][1]), cards, e(t["menu_dip"]), dips, e(t["menu_cpd"]), cpds)
+        rest = t["nav"][1:-1] + ([("work", "Learner work" if loc == "en" else "Gwaith dysgwyr")] if WORK_ON else []) + t["nav"][-1:]
+        items = [panel] + ['<li><a class="nav-link" href="%s"%s>%s</a></li>' % (link(k, loc), cur(k), e(lab)) for k, lab in rest]
         items.append('<li><a class="lang-switch" href="%s" lang="%s" hreflang="%s">%s</a></li>' % (twin or PATHS[key][other], other, "cy" if other == "cy" else "en-GB", e(t["other"])))
         return '<nav class="site-nav" aria-label="%s"><ul>%s</ul></nav>' % (t["main"], "".join(items))
     return ('<header class="site-header site-header--navy"><div class="wrap"><div class="bar"><a class="brand" href="%s"><img src="/assets/img/seal.svg" width="40" height="40" alt=""><span>Clwydian<small>%s</small></span></a>%s'

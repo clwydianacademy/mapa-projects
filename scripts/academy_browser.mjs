@@ -95,7 +95,7 @@ try {
       for (const w of [1024, 1280]) { await page.setViewportSize({ width: w, height: 800 }); check(await overflow(page) <= 0, `${id}: no sideways scroll at ${w}px`); }
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); await new Promise((r) => setTimeout(r, 250)); });
-      const blank = await page.evaluate(() => [...document.querySelectorAll('img')].filter((i) => i.offsetParent && !(i.complete && i.naturalWidth > 0)).map((i) => (i.currentSrc || i.src).split('/').pop()));
+      const blank = await page.evaluate(() => [...document.querySelectorAll('img')].filter((i) => (i.checkVisibility ? i.checkVisibility() : i.offsetParent) && !(i.complete && i.naturalWidth > 0))   /* a picture inside a menu that is shut is not on the page yet */.map((i) => (i.currentSrc || i.src).split('/').pop()));
       check(blank.length === 0, `${id}: every picture on the page loads`, blank.join(' '));
       const ghost = await page.evaluate(() => { const bg = (n) => { for (; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (c !== 'rgba(0, 0, 0, 0)') return c; } return 'rgb(255, 255, 255)'; };
         return [...document.querySelectorAll('main h2, main h3, main p, main li, main dt, main dd, main a, main summary, main td, main th')].filter((n) => n.offsetParent && n.textContent.trim() && getComputedStyle(n).color === bg(n)).map((n) => n.textContent.trim().slice(0, 30)).slice(0, 4); });
@@ -211,6 +211,31 @@ try {
   await page.goto(B + '/courses/');
   await page.locator('#course-cards [data-type=cpd] h3 a').first().click();
   check(/^\/courses\/[a-z0-9-]+\/$/.test(new URL(page.url()).pathname) && await page.locator('h1').count() === 1, 'courses: a CPD card opens its course page', page.url());
+
+  // ---- the Courses menu: a panel of points, each with a small picture beside it ----
+  await page.setViewportSize({ width: 1680, height: 950 }); await page.goto(B + '/'); await page.waitForTimeout(800);   // the bar's own menu shows from 1521px; below that it is the Menu drawer
+  const panel = page.locator('.bar > .site-nav .mega');
+  check(!(await panel.locator('.mega-panel').isVisible()), 'menu: the Courses panel is shut until asked for');
+  await panel.locator('summary').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(400);
+  const rows = await page.evaluate(() => [...document.querySelectorAll('.bar > .site-nav .menu-row')].map((a) => { const i = a.querySelector('img'); const r = i.getBoundingClientRect(); return { ok: i.complete && i.naturalWidth > 0, w: Math.round(r.width), h: Math.round(r.height), left: r.right <= a.querySelector('.menu-name').getBoundingClientRect().left, alt: i.alt.length > 3, tall: a.getBoundingClientRect().height >= 48 }; }));
+  check(rows.length === TOTAL && rows.every((r) => r.ok && r.w === 56 && r.h === 56 && r.left && r.alt && r.tall), `menu: opened from the keyboard, every one of the ${TOTAL} courses is a row with its own round 56px picture to the left of its name`, JSON.stringify(rows.filter((r) => !(r.ok && r.w === 56 && r.left)).slice(0, 2)));
+  const faces = await page.evaluate(() => ({ top: getComputedStyle(document.querySelector('.bar > .site-nav .mega > summary')).fontFamily.split(',')[0].replace(/"/g, ''), head: getComputedStyle(document.querySelector('.bar > .site-nav .menu-h')).fontFamily.split(',')[0].replace(/"/g, ''), point: getComputedStyle(document.querySelector('.bar > .site-nav .menu-name')).fontFamily.split(',')[0].replace(/"/g, ''), upper: getComputedStyle(document.querySelector('.bar > .site-nav .mega > summary')).textTransform }));
+  check(faces.top === 'Archivo' && faces.head === 'Archivo' && faces.point === 'Archivo' && faces.upper === 'uppercase' && await page.locator('.bar > .site-nav .menu-card').count() === 4, 'menu: light capitals set wide throughout, and four picture cards across the top of the panel', JSON.stringify(faces));
+  await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+  check(!(await panel.locator('.mega-panel').isVisible()) && await page.evaluate(() => document.activeElement.tagName === 'SUMMARY'), 'menu: Esc shuts it and gives focus back to the word that opened it');
+  await panel.locator('summary').click(); await page.locator('.bar > .site-nav .menu-row').first().click(); await page.waitForLoadState();
+  check(new URL(page.url()).pathname === diplomas[0].path.en, 'menu: a row goes to its course', page.url());
+  const plain = await open({ javaScriptEnabled: false, viewport: { width: 1680, height: 950 } });
+  await plain.page.goto(B + '/'); await plain.page.locator('.bar > .site-nav .mega > summary').click();
+  check(await plain.page.locator('.bar > .site-nav .menu-row').first().isVisible(), 'menu: it opens with JavaScript off');
+
+  // …and in the Menu drawer on a phone: the same rows, round pictures, nothing sideways
+  const ph = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await ph.page.goto(B + '/'); await ph.page.locator('.nav-toggle > summary').click(); await ph.page.locator('.nav-toggle .mega > summary').click(); await ph.page.waitForTimeout(400);
+  const drawer = await ph.page.evaluate(() => ({ rows: document.querySelectorAll('.nav-toggle .menu-row').length, round: getComputedStyle(document.querySelector('.nav-toggle .menu-row img')).borderRadius, over: document.documentElement.scrollWidth - innerWidth, tall: [...document.querySelectorAll('.nav-toggle .menu-row')].every((a) => a.getBoundingClientRect().height >= 48) }));
+  check(drawer.rows === TOTAL && drawer.round === '50%' && drawer.over <= 0 && drawer.tall, 'menu on a phone: every course a row with a round picture, 48px or taller, and no sideways scroll', JSON.stringify(drawer));
+  await page.setViewportSize({ width: 1521, height: 900 }); await page.goto(B + '/cy/'); await page.waitForTimeout(300);
+  check(await overflow(page) <= 0 && await page.evaluate(() => { const b = document.querySelector('.brand').getBoundingClientRect(); const n = document.querySelector('.bar > .site-nav').getBoundingClientRect(); return n.left >= b.right; }), 'menu: at the narrowest width the bar shows it (1521px, Welsh), it neither overlaps the name nor pushes the page wide');
 
   check(errors.length === 0, 'no script error and no missing file on any page', errors.join(' | '));
 } finally { await browser.close(); server.close(); }

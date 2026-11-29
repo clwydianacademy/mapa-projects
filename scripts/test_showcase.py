@@ -200,7 +200,10 @@ def t_vercel():
     # on, is still seven items and still carries the salon and the learner work.
     home = open(os.path.join(copy, "site", "about", "index.html"), encoding="utf-8").read()
     nav = re.findall(r'<a class="nav-link" href="([^"]+)"', home[home.index('<nav class="site-nav"'):home.index("</nav>")])
-    assert nav == ["/courses/", "/courses/cpd-calendar/", "/apprenticeships/", "/for-salons/", "/salon/", "/work/", "/contact/"], f"the trimmed nav is not the seven proposed: {nav}"
+    # RESTATED 29 Nov 2026 (Mark: a menu "with little images next to the points"): Courses is now a panel that opens, and the other six are links.
+    assert nav == ["/courses/cpd-calendar/", "/apprenticeships/", "/for-salons/", "/salon/", "/work/", "/contact/"], f"the six links beside the Courses panel are not as built: {nav}"
+    top = home[home.index('<nav class="site-nav"'):home.index("</nav>")]
+    assert '<details class="mega"><summary' in top and 'class="menu-card" href="/courses/"' in top and top.count('class="menu-row"') == 10, "the Courses panel does not list the ten courses and a way to all of them"
     foot = home[home.index('<footer class="site-footer'):]
     assert 'href="/funding/"' in foot and 'href="/about/"' in foot and 'href="/guides/"' in foot, "a page that is not in the header is not in the footer"
     # [TBC] is for previews ONLY: a public line never carries it, and a public build still refuses.
