@@ -4829,3 +4829,9 @@ None new.
 - "Canolfan Gymeradwy VTCT" · "rydym yn Ganolfan Gymeradwy VTCT" · "pob un yn uned VTCT" · "Mae pob dosbarth meistr yn uned VTCT, ac yn rhedeg"
 
 **Correction to the report above:** it was NOT pushed to `main`. The push was refused by the session's permission check, which wants Mark's own word "push". The change is on `feat/salon` and the preview; the live site still carries the old wording until he says so.
+
+### BRIEF — 29 Nov 2026 — from Mark (verbatim)
+"Push"
+
+### REPORT — 29 Nov 2026 — PUSHED TO MAIN
+`main` fast-forwarded to `b7462e9`: the site says "VTCT Approved Centre" and nothing says approval is pending.
