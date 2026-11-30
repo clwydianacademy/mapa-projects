@@ -4,7 +4,7 @@
 //
 // Builds a PREVIEW, serves it, and on the specimen page in English and Welsh checks:
 //   - THE GLYPH TEST: every character of "Ŵŷ âêîôû ïë ẁẃẅ ỳý — Gwasanaethau Trin Gwallt a Barbwro"
-//     is drawn by Archivo and by Inter, not by a fallback. A fallback is detected by measuring:
+//     is drawn by Jost and by Inter, not by a fallback. A fallback is detected by measuring:
 //     a character our font holds is the same width whatever comes after it in the font stack;
 //     one that falls back is as wide as the fallback, and two different fallbacks differ.
 //   - no horizontal overflow at 320, 768, 1440 and 1920px;
@@ -47,7 +47,7 @@ try {
       }
       return out;
     });
-    for (const family of ['Archivo', 'Inter']) {
+    for (const family of ['Jost', 'Inter']) {
       const g = glyphs[family] || {};
       check(g.loaded && g.used === family, `${name}: ${family} is loaded and is the face in use`, JSON.stringify(g));
       check(g.fell === '', `${name}: GLYPH TEST — every Welsh character is drawn by ${family}, none falls back`, `fell back: ${g.fell}`);
@@ -57,10 +57,10 @@ try {
     const type = await page.evaluate(() => { const g = (sel) => { const n = document.querySelector(sel); if (!n) return null; const c = getComputedStyle(n); return { family: c.fontFamily.split(',')[0].replace(/"/g, ''), weight: c.fontWeight, size: parseFloat(c.fontSize), transform: c.textTransform, stretch: c.fontStretch, lh: (parseFloat(c.lineHeight) / parseFloat(c.fontSize)).toFixed(2) }; };
       return { xl: g('h1.display-xl'), l: g('p.display-l'), h2: g('main h2'), h3: g('main h3'), body: g('.spec p:not([class])'), price: g('.price'), btn: g('.btn'), eyebrow: g('.eyebrow') }; });
     // RESTATED 29 Nov 2026 (Mark: "3. Change"): headings are light capitals set wide, not heavy condensed ones
-    check(type.xl.family === 'Archivo' && type.xl.weight === '400' && type.xl.transform === 'uppercase' && type.xl.size >= 40 && type.xl.stretch === '100%', `${name}: the hero heading is Archivo 400 at full width, uppercase, ${Math.round(type.xl.size)}px at 1440`, JSON.stringify(type.xl));
-    check(type.h2.family === 'Archivo' && type.h2.weight === '400' && type.h2.size >= 28 && type.h2.size <= 36 && type.h3.transform === 'none' && type.h3.weight === '700', `${name}: h2 is Archivo 400 at about 32px; h3 is 700 in sentence case`, JSON.stringify(type.h2));
+    check(type.xl.family === 'Jost' && type.xl.weight === '400' && type.xl.transform === 'uppercase' && type.xl.size >= 40 && type.xl.stretch === '100%', `${name}: the hero heading is Jost 400, uppercase, ${Math.round(type.xl.size)}px at 1440`, JSON.stringify(type.xl));
+    check(type.h2.family === 'Jost' && type.h2.weight === '400' && type.h2.size >= 28 && type.h2.size <= 36 && type.h3.transform === 'none' && type.h3.weight === '500', `${name}: h2 is Jost 400 at about 32px; h3 is 500 in sentence case`, JSON.stringify(type.h2));
     check(type.body.family === 'Inter' && type.body.size === 19 && type.body.lh === '1.60' && type.body.transform === 'none', `${name}: body text is Inter 19px at 1.6`, JSON.stringify(type.body));
-    check(type.price.size === 24 && type.price.weight === '700' && type.price.transform === 'none' && type.btn.family === 'Archivo' && type.btn.weight === '500', `${name}: price 24px bold, not uppercased; buttons in Archivo 500, light capitals set wide (was 800: restated on Mark's instruction of 29 Nov 2026)`);
+    check(type.price.size === 24 && type.price.weight === '700' && type.price.transform === 'none' && type.btn.family === 'Jost' && type.btn.weight === '500', `${name}: price 24px bold, not uppercased; buttons in Archivo 500, light capitals set wide (was 800: restated on Mark's instruction of 29 Nov 2026)`);
     const heading = await page.evaluate(() => { const h = document.querySelector('h1'); return { text: h.textContent.trim(), shown: h.innerText.trim() }; });
     check(heading.text !== heading.text.toUpperCase() && heading.shown === heading.text.toUpperCase(), `${name}: the heading is written "${heading.text}" and shown in capitals by the stylesheet`);
     // characters on a FULL line: the text's length scaled by (the paragraph's width / the width the text would take on one line)

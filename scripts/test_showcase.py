@@ -340,7 +340,7 @@ def t_off():
     # design system's two fonts — so those two folders exist. Nothing else of the showcase does.
     for rel in ("assets/css/showcase.css", "assets/js/showcase.js", "assets/fonts/fraunces-600.woff2", "assets/fonts/inter-400-700.woff2", "assets/img/work", "work", "cy/gwaith"):
         assert not os.path.exists(os.path.join(site, rel)), f"site/{rel} exists with the switch off"
-    assert sorted(f for f in os.listdir(os.path.join(site, "assets", "fonts")) if f.endswith(".woff2")) == ["archivo-display.woff2", "archivo-light-latin-ext.woff2", "archivo-light-latin.woff2", "cormorant-italic-latin.woff2", "cormorant-italic-welsh.woff2", "inter-text.woff2"], "the deployed fonts are not exactly the design system's six (Archivo's lighter weights on 29 Nov 2026, the accent serif on 30 Nov)"
+    assert sorted(f for f in os.listdir(os.path.join(site, "assets", "fonts")) if f.endswith(".woff2")) == ["inter-text.woff2", "jost-latin.woff2", "jost-welsh.woff2"], "the deployed fonts are not exactly the design system's three (Jost in two files, and Inter; 30 Nov 2026)"
     assert json.load(open(showcase.SWITCH_PATH))["public"] is False, "the showcase switch is ON in the repository"
     home = open(os.path.join(site, "index.html"), encoding="utf-8").read()
     assert "sc-path" not in home and "sc-legal" not in home, "the deployed home page is the showcase"

@@ -14,15 +14,15 @@ let chromium;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { ({ chromium } = createRequire('/home/user/')('playwright')); }
 const b64 = (rel) => readFileSync(path.join(REPO, rel)).toString('base64');
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face { font-family: Archivo; src: url(data:font/woff2;base64,${b64('website/_design/fonts/archivo-display.woff2')}); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: Jost; src: url(data:font/woff2;base64,${b64('website/_design/fonts/jost-latin.woff2')}); font-weight: 100 900; }
 @font-face { font-family: Inter; src: url(data:font/woff2;base64,${b64('website/_design/fonts/inter-text.woff2')}); font-weight: 100 900; }
 * { margin: 0; box-sizing: border-box; }
 body { width: 1200px; height: 630px; background: #120A17; color: #fff; font-family: Inter, sans-serif; padding: 64px 72px; display: flex; flex-direction: column; border-top: 10px solid #D1A23F; }
-.brand { display: flex; align-items: center; gap: 20px; font-family: Archivo; font-weight: 800; font-size: 34px; letter-spacing: 0.08em; text-transform: uppercase; }
+.brand { display: flex; align-items: center; gap: 20px; font-family: Jost; font-weight: 600; font-size: 34px; letter-spacing: 0.14em; text-transform: uppercase; }
 .brand img { width: 72px; height: 72px; }
-.brand small { display: block; font-size: 17px; letter-spacing: 0.24em; font-weight: 600; color: #D1A23F; }
-h1 { margin-top: auto; font-family: Archivo; font-weight: 900; font-stretch: 72%; font-size: 118px; line-height: 0.92; text-transform: uppercase; }
-p { margin-top: 26px; font-size: 30px; line-height: 1.3; max-width: 880px; }
+.brand small { display: block; font-size: 17px; letter-spacing: 0.24em; font-weight: 500; color: #D1A23F; }
+h1 { margin-top: auto; font-family: Jost; font-weight: 400; font-size: 84px; line-height: 1.08; letter-spacing: 0.1em; text-transform: uppercase; }
+p { margin-top: 26px; font-family: Jost; font-size: 32px; line-height: 1.3; max-width: 880px; }
 .url { margin-top: 30px; font-size: 22px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #D1A23F; }
 </style></head><body>
 <div class="brand"><img src="data:image/svg+xml;base64,${b64('site/assets/img/seal.svg')}" alt=""><span>Clwydian<small>Academy · CBC</small></span></div>

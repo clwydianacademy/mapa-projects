@@ -27,7 +27,7 @@ T = {
   "eyebrow": "Training salon · St Asaph", "h1": "Train here. Be styled here.", "line": "Hair by our learners, checked by a qualified educator, at learner prices.",
   "book": "Book an appointment", "prices": "See prices",
   "hero_note": "The hero: a full-bleed picture, an eyebrow, a heading of seven words or fewer, one line and two buttons. The headline is the plan's default and is Mark's to change.",
-  "type_h": "Type", "type_p": "Two typefaces and no third. Archivo for display, heavy and condensed; Inter for everything you read.",
+  "type_h": "Type", "type_p": "Two typefaces and no third. Jost for display, light and set wide; Inter for everything you read.",
   "xl": "Be styled here", "l": "Prices and time to allow", "h2": "How it works", "h3": "An educator checks every appointment",
   "eb": "Eyebrow and label", "body": "Body text is 19 pixels, the same as the booking pages, with room between the lines. A line holds between sixty and seventy-five characters, so a paragraph reads like a paragraph and not like a column of a newspaper or the width of a screen.",
   "names": {"xl": "Display XL · hero", "l": "Display L · H1", "h2": "H2", "h3": "H3 · sentence case", "eb": "Eyebrow · label", "body": "Body · 19px", "price": "Price · tabular", "btn": "Button"},
@@ -50,7 +50,7 @@ T = {
   "eyebrow": "Salon hyfforddi · Llanelwy", "h1": "Hyfforddwch yma. Cewch eich steilio yma.", "line": "Gwallt gan ein dysgwyr, wedi’i wirio gan addysgwr cymwysedig, am brisiau dysgwyr.",
   "book": "Archebu apwyntiad", "prices": "Gweld y prisiau",
   "hero_note": "Yr arwr: llun lled llawn, label, pennawd o saith gair neu lai, un llinell a dau fotwm. Pennawd diofyn y cynllun yw hwn; Mark sy’n penderfynu arno.",
-  "type_h": "Teip", "type_p": "Dau deip a dim trydydd. Archivo ar gyfer penawdau, yn drwm ac yn gul; Inter ar gyfer popeth a ddarllenwch.",
+  "type_h": "Teip", "type_p": "Dau deip a dim trydydd. Jost ar gyfer penawdau, yn ysgafn ac yn llydan; Inter ar gyfer popeth a ddarllenwch.",
   "xl": "Cewch eich steilio yma", "l": "Prisiau a faint o amser i’w ganiatáu", "h2": "Sut mae’n gweithio", "h3": "Mae addysgwr yn gwirio pob apwyntiad",
   "eb": "Label ac is-bennawd", "body": "Mae testun y corff yn 19 picsel, yr un fath â’r tudalennau archebu, gyda lle rhwng y llinellau. Mae llinell yn dal rhwng chwe deg a saith deg pump o nodau, fel bod paragraff yn darllen fel paragraff ac nid fel colofn papur newydd na lled sgrin.",
   "names": {"xl": "Arddangos XL · arwr", "l": "Arddangos L · H1", "h2": "H2", "h3": "H3 · llythrennau arferol", "eb": "Label", "body": "Corff · 19px", "price": "Pris · rhifau tabl", "btn": "Botwm"},
@@ -135,8 +135,7 @@ def page(loc, manifest, photo_alt, ribbon="", legal=""):
 <meta name="theme-color" content="#2B1A35">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{"cy" if loc == "en" else "en-GB"}" href="{PATHS[other]}">
-<link rel="preload" href="/assets/fonts/archivo-light-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/design.css">
 <link rel="stylesheet" href="/assets/css/design-specimen.css">
 </head>
@@ -167,7 +166,7 @@ def page(loc, manifest, photo_alt, ribbon="", legal=""):
 </div></section>
 <section class="section tint" aria-labelledby="glyph-h"><div class="wrap">
   <p class="eyebrow">02</p><h2 id="glyph-h">{e(t["glyph_h"])}</h2><p class="lede">{e(t["glyph_p"])}</p>
-  <p class="glyphs glyphs--display" lang="cy" data-glyph-test="Archivo">{GLYPHS}</p>
+  <p class="glyphs glyphs--display" lang="cy" data-glyph-test="Jost">{GLYPHS}</p>
   <p class="glyphs glyphs--text" lang="cy" data-glyph-test="Inter">{GLYPHS}</p>
 </div></section>
 <section class="section" aria-labelledby="colour-h"><div class="wrap">

@@ -4976,3 +4976,28 @@ None new.
 ### WELSH FOR REVIEW
 
 - None: no new words.
+
+## BRIEF — 30 Nov 2026 — NOT THE SCRIPT, NOT THE SANS (Mark, with two screenshots of the other site's lettering)
+
+> I don't like the script or sans..
+
+### REPORT — 30 Nov 2026 — THE DISPLAY FACE IS JOST; THE ITALIC SERIF IS GONE
+
+- **Read as:** the italic serif (Cormorant) is out, and so is Archivo for the capitals. His screenshots show a geometric sans in the Futura manner: light wide capitals, the same face at ordinary case for a line of text, medium-weight capitals in buttons, bronze numerals.
+- **Jost** (SIL Open Font Licence; `@fontsource-variable/jost` 5.3.0) is the open face of that kind. It now sets: headings, the menu, buttons, small labels, tile labels, the opening line under a heading, sub-headings, quotations and the step numerals (bronze, since gold text on a light ground is barred by an existing rule).
+- **Reading text, prices, forms and tables stay Inter.** I read "sans" as the Archivo capitals. If he meant the reading text too, it is one token to set everything in Jost.
+- Archivo (three files) and Cormorant (two) are removed with their licences. **Three font files, 55 KB in all** (was 137): `jost-latin.woff2` (27 KB, every weight), `jost-welsh.woff2` (2 KB: ŵ ŷ ẁ ẃ ẅ ỳ), `inter-text.woff2`. One preload per page.
+- **The social-share image is redrawn** in the same lettering (`scripts/make_og_image.mjs`).
+- **Tests restated first and watched fail (5, then a missing licence):** two typefaces, Jost and Inter, no third; Archivo and the serif out of the stylesheet; three font files under budget with licences; both Jost files together hold every Welsh letter; the file holds weights 300 to 700; the opening line is Jost, upright; one preload. Browser suites: every "Archivo" expectation → "Jost"; h3 weight 700 → 500. The old check "Jost is not in the design system" (it barred the OLD site's Google-served Jost) restated to Fraunces and Plex.
+- **Run, each result read:** test_design 109/109 · test_showcase 17/17 · test_salon_pages 15/15 · test_enquiry 23/23 · design_browser 64/64 · design_components_browser 128/128 · salon_browser 320/320 · academy_browser 935/935 · claims, links, locale, forms, dates clean.
+- On `feat/salon` only. Not pushed to `main`. Yesterday's speed work (no font service, cache rules) is in the same branch and is unaffected.
+
+### NEEDS A HUMAN
+
+- Mark to look and say "push".
+- Reading text in Jost as well, or keep Inter?
+- The About page's tall centred hero panel is still open.
+
+### WELSH FOR REVIEW
+
+- Preview-only specimen page: `Jost for display, light and set wide; Inter for everything you read.` → `Jost ar gyfer penawdau, yn ysgafn ac yn llydan; Inter ar gyfer popeth a ddarllenwch.`

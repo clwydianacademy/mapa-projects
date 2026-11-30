@@ -51,27 +51,30 @@ check(gold_text and all(all(re.search(DARK, sel) for sel in rule.split("{")[0].s
 families = set(re.findall(r'font-family:\s*"([^"]+)"', re.sub(r"\{[^{}]*\}", lambda m: m.group(0), plain.split(":root")[0])))
 # RESTATED 30 Nov 2026 — MARK: "tweaking the fonts, eg changing them regularly … to get that feeling of luxury". A third face, an italic
 # serif, is the accent: opening lines, quotations and the step numerals. Headings stay Archivo, reading text stays Inter.
-check(families == {"Archivo", "Inter", "Cormorant Garamond"}, "three typefaces are declared — Archivo, Inter and the accent serif — and no fourth", families)
-check("Fraunces" not in css and "Jost" not in css, "Fraunces and Jost are not in the design system")
-check(css.count("font-display: swap") == 6 and css.count("@font-face") == 6, "all four font files use font-display: swap (two were added on 29 Nov 2026: Archivo's lighter weights)")
+# RESTATED 30 Nov 2026 — MARK, having seen the italic serif and the Archivo capitals: "I don't like the script or sans". The display face is now
+# Jost (a geometric sans in the Futura manner, as in his screenshots); the serif is gone; reading text stays Inter.
+check(families == {"Jost", "Inter"}, "two typefaces are declared, Jost and Inter, and no third", families)
+check("Archivo" not in css and "Cormorant" not in css and "font-accent" not in css and "italic" not in css.split("/* ---------- type")[1][:3000], "Archivo and the italic serif are out of the stylesheet")
+check("Fraunces" not in css and "Plex" not in css, "the old site's Fraunces and Plex are not in the design system (Jost came BACK on 30 Nov 2026, as the display face, from our own files)")
+check(css.count("font-display: swap") == 3 and css.count("@font-face") == 3, "all three font files use font-display: swap")
 def rule(selector):
     m = re.search(re.escape(selector) + r"\s*\{([^}]*)\}", plain); return m.group(1) if m else ""
 xl = rule(".ds .display-xl")
-check(re.search(r"--font-accent:\s*\"Cormorant Garamond\", [^;]*serif;", css) and "var(--font-accent)" in rule(".ds .lede") and "italic" in rule(".ds .lede"), "the accent face has a token, and the opening line under a heading is set in it, italic")
-check("var(--font-text)" in rule("body.ds") and "var(--font-accent)" not in rule(".ds .price") and "var(--font-accent)" not in rule(".ds .btn"), "reading text, prices and buttons are never the accent serif")
+check(re.search(r"--font-display:\s*\"Jost\", ", css) and "var(--font-display)" in rule(".ds .lede") and "italic" not in rule(".ds .lede"), "the opening line under a heading is Jost, upright")
+check("var(--font-text)" in rule("body.ds"), "reading text is Inter")
 # RESTATED 29 Nov 2026 — MARK'S RULING ("3. Change"): page headings are light capitals set wide, like the menu and the
 # buttons, in place of the heavy condensed ones; the hero's words and the section titles are centred.
-check("font-weight: 400" in xl and "font-stretch: 100%" in xl and "letter-spacing: 0.1em" in xl and "uppercase" in xl and "font-weight: 900" not in xl, "display-xl: Archivo 400 at full width, +0.1em, uppercase", xl)
+check("font-weight: 400" in xl and "font-stretch: 100%" in xl and "letter-spacing: 0.1em" in xl and "uppercase" in xl and "font-weight: 900" not in xl, "display-xl: Jost 400 at full width, +0.1em, uppercase", xl)
 l = rule(".ds .display-l, .ds h1")
-check("font-weight: 400" in l and "font-stretch: 100%" in l and "letter-spacing: 0.1em" in l and "uppercase" in l, "display-l / h1: Archivo 400 at full width, +0.1em, uppercase", l)
-check("font-weight: 400" in rule(".ds h2, .ds .h2") and "letter-spacing: 0.12em" in rule(".ds h2, .ds .h2") and "uppercase" in rule(".ds h2, .ds .h2"), "h2: Archivo 400, +0.12em, uppercase")
+check("font-weight: 400" in l and "font-stretch: 100%" in l and "letter-spacing: 0.1em" in l and "uppercase" in l, "display-l / h1: Jost 400 at full width, +0.1em, uppercase", l)
+check("font-weight: 400" in rule(".ds h2, .ds .h2") and "letter-spacing: 0.12em" in rule(".ds h2, .ds .h2") and "uppercase" in rule(".ds h2, .ds .h2"), "h2: Jost 400, +0.12em, uppercase")
 check(not re.search(r"font-weight:\s*(8\d\d|9\d\d)[^}]*text-transform:\s*uppercase[^}]*\}", "".join(re.findall(r"[^{}]*\b(?:h1|h2|display-xl|display-l)\b[^{}]*\{[^}]*\}", plain))), "no h1, h2 or display rule anywhere in the stylesheet is still heavy capitals")
 check("text-align: center" in rule(".ds .hero > .hero-body") and "justify-self: center" in rule(".ds .hero > .hero-body"), "the hero's words are centred")
-h3 = rule(".ds h3, .ds .h3"); check("font-size: 1.5rem" in h3 and "font-weight: 700" in h3 and "text-transform: none" in h3, "h3: 1.5rem (it sits under a lighter, smaller h2 since 29 Nov 2026), 700, sentence case")
+h3 = rule(".ds h3, .ds .h3"); check("font-size: 1.5rem" in h3 and "font-weight: 500" in h3 and "text-transform: none" in h3, "h3: 1.5rem (it sits under a lighter, smaller h2 since 29 Nov 2026), 500 (Jost medium, since 30 Nov 2026), sentence case")
 body = rule("body.ds"); check("font-size: 1.1875rem" in body and "line-height: 1.6" in body, "body: 1.1875rem (19px), line-height 1.6")
 eb = rule(".ds .eyebrow"); check("0.9375rem" in eb and "font-weight: 700" in eb and "letter-spacing: 0.12em" in eb and "uppercase" in eb, "eyebrow: 0.9375rem, 700, uppercase, +0.12em")
 pr = rule(".ds .price"); check("1.5rem" in pr and "font-weight: 700" in pr and "tabular-nums" in pr and "text-transform" not in pr, "price: 1.5rem, 700, tabular numerals, never uppercased")
-bt = rule(".ds .btn"); check("min-height: 56px" in bt and "1.0625rem" in bt and "font-weight: 800" in bt and "letter-spacing: 0.08em" in bt, "button: 56px, 1.0625rem, Archivo 800, +0.08em")
+bt = rule(".ds .btn"); check("min-height: 56px" in bt and "1.0625rem" in bt and "font-weight: 800" in bt and "letter-spacing: 0.08em" in bt, "button: 56px, 1.0625rem, Jost, +0.08em")
 mobile = re.search(r"@media \(max-width: 700px\) \{\s*\.ds \.display-xl \{ font-size: 1\.875rem; \}\s*\.ds \.display-l, \.ds h1 \{ font-size: 1\.75rem; \}\s*\.ds h2, \.ds \.h2 \{ font-size: 1\.5rem; \}\s*\.ds h3, \.ds \.h3 \{ font-size: 1\.25rem; \}", plain)
 check(mobile, "mobile sizes (restated 29 Nov 2026 for the wide lettering): 1.875rem, 1.75rem, 1.5rem, 1.25rem")
 check("hyphens: auto" in plain and "text-wrap: balance" in plain and "overflow-wrap: anywhere" in plain, "Welsh display text may hyphenate, balances, and can always break")
@@ -81,21 +84,21 @@ check(not any("uppercase" in rule(sel) for sel in ("body.ds", ".ds p", ".ds .pri
 # 4. the font files: under the budget, and they hold every Welsh letter
 fonts = {n: os.path.getsize(os.path.join(DESIGN, "fonts", n)) for n in os.listdir(os.path.join(DESIGN, "fonts")) if n.endswith(".woff2")}
 # RESTATED 29 Nov 2026: the light capitals need Archivo below 700, which the display file does not hold. Two more files, the same licence, still under the budget.
-check(set(fonts) == {"archivo-display.woff2", "archivo-light-latin.woff2", "archivo-light-latin-ext.woff2", "inter-text.woff2", "cormorant-italic-latin.woff2", "cormorant-italic-welsh.woff2"} and sum(fonts.values()) <= 150000, "six font files, %d KB in all (budget 150 KB)" % (sum(fonts.values()) / 1000), fonts)
-for n in ("OFL-Archivo.txt", "OFL-Inter.txt", "OFL-Cormorant.txt"):
+check(set(fonts) == {"jost-latin.woff2", "jost-welsh.woff2", "inter-text.woff2"} and sum(fonts.values()) <= 150000, "three font files, %d KB in all (budget 150 KB)" % (sum(fonts.values()) / 1000), fonts)
+for n in ("OFL-Jost.txt", "OFL-Inter.txt"):
     check("SIL Open Font License" in open(os.path.join(DESIGN, "fonts", n), encoding="utf-8").read(), n + " is beside the font it licenses")
 GLYPHS = "Ŵŷ âêîôû ïë ẁẃẅ ỳý — Gwasanaethau Trin Gwallt a Barbwro ŴŶÂÊÎÔÛÏËẀẂẄỲÝ £’‘“”"
 try:
     from fontTools.ttLib import TTFont
     # the light weights are one face in two files (the browser picks by unicode-range), so they are read TOGETHER
-    faces = {"archivo-display.woff2": ["archivo-display.woff2"], "inter-text.woff2": ["inter-text.woff2"], "Archivo light (both files)": ["archivo-light-latin.woff2", "archivo-light-latin-ext.woff2"], "Cormorant italic (both files)": ["cormorant-italic-latin.woff2", "cormorant-italic-welsh.woff2"]}
+    faces = {"inter-text.woff2": ["inter-text.woff2"], "Jost (both files)": ["jost-latin.woff2", "jost-welsh.woff2"]}
     for n, files in sorted(faces.items()):
         cmap = {}
         for f in files: cmap.update(TTFont(os.path.join(DESIGN, "fonts", f)).getBestCmap())
         missing = "".join(sorted(c for c in set(GLYPHS) if c != " " and ord(c) not in cmap))
         check(not missing, "%s holds every character of the Welsh glyph test" % n, "missing: " + missing)
-    light = TTFont(os.path.join(DESIGN, "fonts", "archivo-light-latin.woff2")); axis = [a for a in light["fvar"].axes if a.axisTag == "wght"][0]
-    check(axis.minValue <= 400 <= axis.maxValue and TTFont(os.path.join(DESIGN, "fonts", "archivo-display.woff2"))["fvar"].axes[0].minValue >= 700, "the light file really holds weight 400, and the display file does not (so 400 used to draw as 700)")
+    light = TTFont(os.path.join(DESIGN, "fonts", "jost-latin.woff2")); axis = [a for a in light["fvar"].axes if a.axisTag == "wght"][0]
+    check(axis.minValue <= 300 and axis.maxValue >= 700, "the Jost file really holds the weights the stylesheet asks for (300 to 700): Archivo's did not, and 400 drew as 700")
     old = TTFont(os.path.join(REPO, "website", "_showcase", "fonts", "inter-400-700.woff2")).getBestCmap()
     check(any(ord(c) not in old for c in "ẁẃẅỳ"), "(and the Inter the site had before does NOT — this check can fail)")
 except ImportError:
@@ -105,8 +108,8 @@ except ImportError:
 SITE_ALL = [os.path.join(d, f) for d, _, fs in os.walk(os.path.join(REPO, "site")) for f in fs if f.endswith(".html")]
 service = [os.path.relpath(p, REPO) for p in SITE_ALL if re.search(r"fonts\.googleapis\.com|fonts\.gstatic\.com", open(p, encoding="utf-8").read())]
 check(len(SITE_ALL) > 60 and not service, "no deployed page asks a font service for anything (the four old faces were still being fetched, render-blocking, on every page)", "%d of %d pages, e.g. %s" % (len(service), len(SITE_ALL), service[:2]))
-nopre = [os.path.relpath(p, REPO) for p in SITE_ALL if "/assets/css/design.css" in open(p, encoding="utf-8").read() and 'href="/assets/fonts/archivo-light-latin.woff2" as="font"' not in open(p, encoding="utf-8").read()]
-check(not nopre, "every page preloads the face its heading is set in (Archivo light), so the heading does not redraw", "%d pages, e.g. %s" % (len(nopre), nopre[:2]))
+nopre = [os.path.relpath(p, REPO) for p in SITE_ALL if "/assets/css/design.css" in open(p, encoding="utf-8").read() and 'href="/assets/fonts/jost-latin.woff2" as="font"' not in open(p, encoding="utf-8").read()]
+check(not nopre, "every page preloads the face its heading is set in (Jost), so the heading does not redraw", "%d pages, e.g. %s" % (len(nopre), nopre[:2]))
 vj = json.load(open(os.path.join(REPO, "site", "vercel.json"), encoding="utf-8"))
 rules = {h["source"]: {x["key"].lower(): x["value"] for x in h["headers"]} for h in vj.get("headers", [])}
 longc = [v.get("cache-control", "") for k, v in rules.items() if "fonts" in k or "img" in k]
@@ -124,7 +127,7 @@ for loc, path in pages.items():
     if not os.path.exists(path): check(False, "the %s specimen page is built in a preview" % loc); continue
     h = open(path, encoding="utf-8").read()
     check(('<html lang="%s"' % ("en-GB" if loc == "en" else "cy")) in h and 'name="robots" content="noindex' in h, "%s specimen: right language, noindex" % loc)
-    check(h.count('rel="preload"') == 2 and 'href="/assets/fonts/archivo-display.woff2" as="font"' in h and 'href="/assets/fonts/archivo-light-latin.woff2" as="font"' in h, "%s specimen: preloads the two Archivo files a page opens with, and nothing else (the light one since 30 Nov 2026: headings are set in it)" % loc)
+    check(h.count('rel="preload"') == 1 and 'href="/assets/fonts/jost-latin.woff2" as="font"' in h, "%s specimen: preloads the display font and only that" % loc)
     check("/assets/css/design.css" in h and "main.css" not in h and "showcase.css" not in h, "%s specimen: stands on the new stylesheet alone" % loc)
     check("Ŵŷ âêîôû ïë ẁẃẅ ỳý — Gwasanaethau Trin Gwallt a Barbwro" in h, "%s specimen: shows the glyph test string" % loc)
     check(all(v in h for v in TOKENS.values()) and "#574463" not in h, "%s specimen: shows all ten colours, and not the old heather" % loc)
@@ -139,7 +142,7 @@ if os.path.exists(pages["en"]):
     h = open(pages["en"], encoding="utf-8").read()
     check(all(("£%s" % first["levels"][l]["price"]) in h for l in first["levels"] if first["levels"][l]) and first["book"].replace("&", "&amp;") in h, "the price row's figures and Book link are the feed's, not typed (%s)" % first["name"])
     check(open(pages["cy"], encoding="utf-8").read().count("<section") == h.count("<section"), "the Welsh specimen has the same sections as the English")
-check(os.path.exists(os.path.join(preview, "assets", "fonts", "archivo-display.woff2")) and os.path.exists(os.path.join(preview, "assets", "css", "design.css")), "the preview carries the fonts and the stylesheet")
+check(os.path.exists(os.path.join(preview, "assets", "fonts", "jost-latin.woff2")) and os.path.exists(os.path.join(preview, "assets", "css", "design.css")), "the preview carries the fonts and the stylesheet")
 # 6. round D2: the shared components page, and the hero's two crops
 comp = {"en": os.path.join(preview, "design", "components", "index.html"), "cy": os.path.join(preview, "cy", "design", "components", "index.html")}
 cpd_data = json.load(open(os.path.join(REPO, "_data", "cpd-2027.json"), encoding="utf-8"))
@@ -163,7 +166,7 @@ check(not re.search(r"https?://|\beval\(|innerHTML|document\.write|setInterval",
 # since 29 Nov 2026 the salon is ON, so the design system's stylesheet, script and fonts ARE deployed —
 # and must be the ones in the repository, byte for byte
 import filecmp
-check(all(filecmp.cmp(os.path.join(DESIGN, a), os.path.join(REPO, "site", "assets", b), shallow=False) for a, b in (("design.css", "css/design.css"), ("design.js", "js/design.js"), ("fonts/archivo-display.woff2", "fonts/archivo-display.woff2"), ("fonts/inter-text.woff2", "fonts/inter-text.woff2"))), "the deployed stylesheet, script and fonts are the repository's, byte for byte")
+check(all(filecmp.cmp(os.path.join(DESIGN, a), os.path.join(REPO, "site", "assets", b), shallow=False) for a, b in (("design.css", "css/design.css"), ("design.js", "js/design.js"), ("fonts/jost-latin.woff2", "fonts/jost-latin.woff2"), ("fonts/jost-welsh.woff2", "fonts/jost-welsh.woff2"), ("fonts/inter-text.woff2", "fonts/inter-text.woff2"))), "the deployed stylesheet, script and fonts are the repository's, byte for byte")
 shutil.rmtree(preview, ignore_errors=True)
 site = os.path.join(REPO, "site")
 check(not os.path.exists(os.path.join(site, "design")) and not os.path.exists(os.path.join(site, "cy", "design")) and not os.path.exists(os.path.join(site, "assets", "css", "design-specimen.css")),

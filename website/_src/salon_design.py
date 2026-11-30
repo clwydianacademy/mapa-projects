@@ -338,7 +338,7 @@ def restyle(old, page, loc, site, preview, work, legal):
     head = re.sub(r'\s*<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>', "", head)   # no font service: the old site's four faces are not used by this design (30 Nov 2026)
     head = re.sub(r'\s*<noscript><link rel="stylesheet"[^>]*></noscript>', "", head)
     head = re.sub(r'\s*<script(?![^>]*application/ld\+json)[^>]*>.*?</script>', "", head, flags=re.S)
-    head += ('\n<link rel="preload" href="/assets/fonts/archivo-light-latin.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/css/design.css">\n<script src="/assets/js/design.js" defer></script>\n')
+    head += ('\n<link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/css/design.css">\n<script src="/assets/js/design.js" defer></script>\n')
     ribbon = re.search(r'<aside class="sc-preview".*?</aside>', old, re.S)
     over = key == "home"
     body = ('<body class="ds ds--salon salon-%s">\n<a class="skip" href="#main">%s</a>\n%s\n%s\n<main id="main">\n%s\n</main>\n%s\n<div class="book-bar"><a class="btn" href="%s">%s</a></div>\n</body>\n</html>\n'
@@ -359,7 +359,7 @@ def restyle_work(old, loc, site, preview, legal, twin, gallery):
     head = re.sub(r'\s*<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>', "", head)   # no font service: the old site's four faces are not used by this design (30 Nov 2026)
     head = re.sub(r'\s*<noscript><link rel="stylesheet"[^>]*></noscript>', "", head)
     head = re.sub(r'\s*<script(?![^>]*application/ld\+json)[^>]*>.*?</script>', "", head, flags=re.S)
-    head += ('\n<link rel="preload" href="/assets/fonts/archivo-light-latin.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/css/design.css">\n'
+    head += ('\n<link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/css/design.css">\n'
              '<script src="/assets/js/design.js" defer></script>\n<script src="/assets/js/showcase.js" defer></script>\n')
     ribbon = re.search(r'<aside class="sc-preview".*?</aside>', old, re.S)
     main = old[old.index(">", old.index("<main")) + 1:old.index("</main>")]
