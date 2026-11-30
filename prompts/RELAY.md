@@ -5001,3 +5001,10 @@ None new.
 ### WELSH FOR REVIEW
 
 - Preview-only specimen page: `Jost for display, light and set wide; Inter for everything you read.` → `Jost ar gyfer penawdau, yn ysgafn ac yn llydan; Inter ar gyfer popeth a ddarllenwch.`
+
+### REPORT — 30 Nov 2026 — PUSHED TO MAIN ON MARK'S WORD ("push.. keep jost, 3, keep as it is")
+
+- `main` fast-forwarded to `feat/salon`: Jost as the display face, the italic serif and Archivo removed, the redrawn share image, no font service on any page, cache rules for `/assets/`.
+- **"keep jost"** read as: keep the lettering as he saw it on the preview (Jost for display, Inter for reading text). Not changed to Jost throughout; put back to him as a question.
+- **The About page's hero panel stays as it is** (his ruling).
+- Every suite was read green before the push (the list is in the report above).
