@@ -12,6 +12,10 @@
    are: the second holds the Welsh letters the first does not (ŵ ŷ ẁ ẃ ẅ ỳ) and is fetched only by a page that uses them. */
 @font-face { font-family: "Archivo"; src: url("/assets/fonts/archivo-light-latin.woff2") format("woff2"); font-weight: 300 600; font-stretch: 100%; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: "Archivo"; src: url("/assets/fonts/archivo-light-latin-ext.woff2") format("woff2"); font-weight: 300 600; font-stretch: 100%; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+/* THE ACCENT (30 Nov 2026, Mark: "changing them regularly … to get that feeling of luxury"): an italic serif for the opening line under
+   a heading, a quotation and the step numerals. One weight, italic only. The second file is the six Welsh letters the first lacks. */
+@font-face { font-family: "Cormorant Garamond"; src: url("/assets/fonts/cormorant-italic-latin.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/assets/fonts/cormorant-italic-welsh.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; unicode-range: U+0174-0177,U+1E80-1E85,U+1EF2-1EF3; }
 @font-face { font-family: "Inter"; src: url("/assets/fonts/inter-text.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
 
 :root {
@@ -30,6 +34,7 @@
 
   --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --font-text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-accent: "Cormorant Garamond", "Iowan Old Style", Georgia, "Times New Roman", serif;
 
   --content: 1520px;
   --gutter: clamp(1rem, 4vw, 3rem);
@@ -75,7 +80,8 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 }
 .ds .eyebrow { font-family: var(--font-text); font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--heather); margin: 0 0 1rem; }
 .ds .on-dark .eyebrow, .ds .on-navy .eyebrow, .ds .image-band .eyebrow, .ds .site-footer .eyebrow { color: var(--gold); }
-.ds .lede { font-size: 1.1875rem; max-width: 48ch; }
+/* the opening line under a heading: the accent serif, italic, a size up (a serif of this cut reads small) */
+.ds .lede { font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 1.5rem; line-height: 1.4; max-width: 44ch; }
 .ds .secondary { color: var(--grey-700); }
 .ds .price { font-family: var(--font-text); font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; white-space: nowrap; }
 @media (max-width: 700px) { .ds .price { font-size: 1.375rem; } }
@@ -143,7 +149,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 @media (max-width: 800px) { .ds .legacy .page-hero--photo { min-height: 0; } .ds .legacy .page-hero--photo > .hero-media { position: relative; inset: auto; height: 38svh; min-height: 240px; } .ds .legacy .page-hero--photo > .wrap { max-width: none; margin: 0; padding: 1.75rem var(--gutter) 2.25rem; } }
 .ds .hero .eyebrow { color: var(--gold); }
 .ds .hero .display-xl { max-width: 20ch; /* was 14ch for the condensed face: wide capitals with letter-spacing need more */ }
-.ds .hero-line { margin: 1.25rem 0 1.75rem; max-width: 44ch; font-size: 1.1875rem; }
+.ds .hero-line { margin: 1.25rem 0 1.75rem; max-width: 40ch; font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 1.625rem; line-height: 1.35; }
 @media (prefers-reduced-motion: no-preference) {
   .ds .hero-body { animation: ds-hero-in var(--t-hero) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   @keyframes ds-hero-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -279,16 +285,16 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .tile picture, .ds .tile img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; transition: transform var(--t-reveal) ease; }
 .ds .tile a::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, rgba(11, 11, 12, 0), rgba(11, 11, 12, 0.85)); }
 .ds .tile .tile-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.25rem 0.75rem; padding: 1.25rem; }
-.ds .tile .tile-name { font-family: var(--font-display); font-weight: 800; font-stretch: 87.5%; font-size: 1.5rem; line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; }
+.ds .tile .tile-name { font-family: var(--font-display); font-weight: 500; font-stretch: 100%; font-size: 1.0625rem; line-height: 1.25; letter-spacing: 0.14em; text-transform: uppercase; overflow-wrap: anywhere; }
 .ds .tile .tile-from { grid-column: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ds .tile .arrow { grid-row: 1 / span 2; grid-column: 2; width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform var(--t-hover) linear; }
 .ds .tile a:hover img { transform: scale(1.03); }
 .ds .tile a:hover .arrow { transform: translateX(4px); }
 .ds .tile a:focus-visible { outline-offset: -6px; outline-color: var(--gold); }
-@media (max-width: 480px) { .ds .tile .tile-body { padding: 0.75rem; } .ds .tile .tile-name { font-size: 1.125rem; } .ds .tile .arrow { display: none; } }
+@media (max-width: 480px) { .ds .tile .tile-body { padding: 0.75rem; } .ds .tile .tile-name { font-size: 0.875rem; letter-spacing: 0.1em; } .ds .tile .arrow { display: none; } }
 .ds .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; list-style: none; margin: 0; padding: 0; }
 .ds .steps li { counter-increment: step; padding-top: 1.25rem; border-top: 1px solid currentColor; }
-.ds .steps li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-display); font-weight: 900; font-stretch: 70%; font-size: 4rem; line-height: 1; margin-bottom: 0.75rem; }
+.ds .steps li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 4.25rem; line-height: 1; margin-bottom: 0.75rem; color: var(--heather); }
 .ds .steps h3 { margin-bottom: 0.5rem; }
 .ds .steps p { margin: 0; }
 .ds .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
@@ -586,7 +592,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .page-top.on-navy h1 { color: var(--white); }
 .ds .audiences { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 2.5rem 0 0; padding: 0; }
 .ds .on-navy a.audience { display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; min-height: 112px; height: 100%; padding: 1.1rem 1.25rem; border: 2px solid var(--gold); border-radius: var(--radius-button); color: var(--white); text-decoration: none; }
-.ds .on-navy .audience-h { font-family: var(--font-display); font-weight: 800; font-stretch: 80%; font-size: 1.5rem; line-height: 1.05; text-transform: uppercase; color: var(--gold); }
+.ds .on-navy .audience-h { font-family: var(--font-display); font-weight: 500; font-stretch: 100%; font-size: 1.0625rem; line-height: 1.25; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 .ds .audience-p { font-size: 1rem; }
 .ds .on-navy a.audience:hover { background: var(--gold); color: var(--navy); }
 .ds .on-navy a.audience:hover .audience-h { color: var(--navy); }
@@ -681,7 +687,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .legacy .faq-body { padding: 0 0 1.5rem; max-width: 68ch; }
 .ds .legacy .faq summary { font-size: 1.1875rem; }
 .ds .legacy .pull-quote { padding: 1.5rem 0 1.5rem 1.5rem; border-left: 4px solid var(--heather); }
-.ds .legacy .pull-quote p { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.25; margin: 0 0 0.5rem; }
+.ds .legacy .pull-quote p { font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 1.875rem; line-height: 1.3; margin: 0 0 0.5rem; }
 .ds .legacy .pull-quote cite { font-style: normal; color: var(--grey-700); }
 .ds .legacy .trust-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .ds .legacy span.chip { display: inline-flex; align-items: center; padding: 0.3rem 0.75rem; background: var(--heather-tint); color: var(--ink); font-size: 0.9375rem; font-weight: 700; }
@@ -768,7 +774,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 /* the old pages' numbered steps, like the salon's */
 .ds .legacy .steps { counter-reset: step; gap: 2rem; }
 .ds .legacy .step { counter-increment: step; padding: 1.25rem 0 0; background: none; border: 0; border-top: 1px solid currentColor; border-radius: 0; }
-.ds .legacy .step::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-display); font-weight: 900; font-stretch: 70%; font-size: 4rem; line-height: 1; margin-bottom: 0.75rem; }
+.ds .legacy .step::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 4.25rem; line-height: 1; margin-bottom: 0.75rem; color: var(--heather); }
 /* ---- the inner pages opened out (29 Nov 2026): a photograph beside the first block, the facts on their own band ---- */
 .ds .legacy .split { align-items: center; }
 .ds .legacy .glance-wide .meta-panel dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 6rem); }
@@ -857,3 +863,11 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .legacy .section-head > * { margin-inline: auto; }
 @media (max-width: 800px) { .ds .hero > .hero-body { margin: 0; } }
 .ds .legacy .page-hero .crumbs ol { justify-content: center; align-items: baseline; }
+
+/* THE RHYTHM OF A SECTION (30 Nov 2026): a small label in wide capitals, the heading in light wide capitals, then one line in the
+   italic serif, then plain reading text. On a phone the serif line is a little smaller; it is never the body of a page. */
+@media (max-width: 700px) { .ds .lede { font-size: 1.3125rem; } .ds .hero-line { font-size: 1.375rem; } .ds .legacy .pull-quote p { font-size: 1.5rem; } }
+.ds .legacy .page-hero .lede { font-size: 1.5rem; }
+.ds .legacy .steps li::before, .ds .steps li::before { font-variant-numeric: lining-nums; }
+.ds .faq summary { font-weight: 500; font-stretch: 100%; letter-spacing: 0.01em; }
+.ds .nav-toggle > summary { font-family: var(--font-display); font-weight: 500; font-stretch: 100%; font-size: 0.8125rem; letter-spacing: var(--caps); text-transform: uppercase; border-width: 1px; padding-inline: 1rem; }

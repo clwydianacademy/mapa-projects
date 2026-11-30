@@ -49,12 +49,16 @@ check(gold_text and all(all(re.search(DARK, sel) for sel in rule.split("{")[0].s
 
 # 3. type: two families, the scale as the plan gives it
 families = set(re.findall(r'font-family:\s*"([^"]+)"', re.sub(r"\{[^{}]*\}", lambda m: m.group(0), plain.split(":root")[0])))
-check(families == {"Archivo", "Inter"}, "two typefaces are declared, Archivo and Inter, and no third", families)
+# RESTATED 30 Nov 2026 — MARK: "tweaking the fonts, eg changing them regularly … to get that feeling of luxury". A third face, an italic
+# serif, is the accent: opening lines, quotations and the step numerals. Headings stay Archivo, reading text stays Inter.
+check(families == {"Archivo", "Inter", "Cormorant Garamond"}, "three typefaces are declared — Archivo, Inter and the accent serif — and no fourth", families)
 check("Fraunces" not in css and "Jost" not in css, "Fraunces and Jost are not in the design system")
-check(css.count("font-display: swap") == 4 and css.count("@font-face") == 4, "all four font files use font-display: swap (two were added on 29 Nov 2026: Archivo's lighter weights)")
+check(css.count("font-display: swap") == 6 and css.count("@font-face") == 6, "all four font files use font-display: swap (two were added on 29 Nov 2026: Archivo's lighter weights)")
 def rule(selector):
     m = re.search(re.escape(selector) + r"\s*\{([^}]*)\}", plain); return m.group(1) if m else ""
 xl = rule(".ds .display-xl")
+check(re.search(r"--font-accent:\s*\"Cormorant Garamond\", [^;]*serif;", css) and "var(--font-accent)" in rule(".ds .lede") and "italic" in rule(".ds .lede"), "the accent face has a token, and the opening line under a heading is set in it, italic")
+check("var(--font-text)" in rule("body.ds") and "var(--font-accent)" not in rule(".ds .price") and "var(--font-accent)" not in rule(".ds .btn"), "reading text, prices and buttons are never the accent serif")
 # RESTATED 29 Nov 2026 — MARK'S RULING ("3. Change"): page headings are light capitals set wide, like the menu and the
 # buttons, in place of the heavy condensed ones; the hero's words and the section titles are centred.
 check("font-weight: 400" in xl and "font-stretch: 100%" in xl and "letter-spacing: 0.1em" in xl and "uppercase" in xl and "font-weight: 900" not in xl, "display-xl: Archivo 400 at full width, +0.1em, uppercase", xl)
@@ -77,14 +81,14 @@ check(not any("uppercase" in rule(sel) for sel in ("body.ds", ".ds p", ".ds .pri
 # 4. the font files: under the budget, and they hold every Welsh letter
 fonts = {n: os.path.getsize(os.path.join(DESIGN, "fonts", n)) for n in os.listdir(os.path.join(DESIGN, "fonts")) if n.endswith(".woff2")}
 # RESTATED 29 Nov 2026: the light capitals need Archivo below 700, which the display file does not hold. Two more files, the same licence, still under the budget.
-check(set(fonts) == {"archivo-display.woff2", "archivo-light-latin.woff2", "archivo-light-latin-ext.woff2", "inter-text.woff2"} and sum(fonts.values()) <= 150000, "four font files, %d KB in all (budget 150 KB)" % (sum(fonts.values()) / 1000), fonts)
-for n in ("OFL-Archivo.txt", "OFL-Inter.txt"):
+check(set(fonts) == {"archivo-display.woff2", "archivo-light-latin.woff2", "archivo-light-latin-ext.woff2", "inter-text.woff2", "cormorant-italic-latin.woff2", "cormorant-italic-welsh.woff2"} and sum(fonts.values()) <= 150000, "six font files, %d KB in all (budget 150 KB)" % (sum(fonts.values()) / 1000), fonts)
+for n in ("OFL-Archivo.txt", "OFL-Inter.txt", "OFL-Cormorant.txt"):
     check("SIL Open Font License" in open(os.path.join(DESIGN, "fonts", n), encoding="utf-8").read(), n + " is beside the font it licenses")
 GLYPHS = "Ŵŷ âêîôû ïë ẁẃẅ ỳý — Gwasanaethau Trin Gwallt a Barbwro ŴŶÂÊÎÔÛÏËẀẂẄỲÝ £’‘“”"
 try:
     from fontTools.ttLib import TTFont
     # the light weights are one face in two files (the browser picks by unicode-range), so they are read TOGETHER
-    faces = {"archivo-display.woff2": ["archivo-display.woff2"], "inter-text.woff2": ["inter-text.woff2"], "Archivo light (both files)": ["archivo-light-latin.woff2", "archivo-light-latin-ext.woff2"]}
+    faces = {"archivo-display.woff2": ["archivo-display.woff2"], "inter-text.woff2": ["inter-text.woff2"], "Archivo light (both files)": ["archivo-light-latin.woff2", "archivo-light-latin-ext.woff2"], "Cormorant italic (both files)": ["cormorant-italic-latin.woff2", "cormorant-italic-welsh.woff2"]}
     for n, files in sorted(faces.items()):
         cmap = {}
         for f in files: cmap.update(TTFont(os.path.join(DESIGN, "fonts", f)).getBestCmap())
@@ -97,6 +101,20 @@ try:
 except ImportError:
     print("  ----  fonttools is not on this machine: the glyph tables DID NOT RUN (the browser test still does)")
 
+# 4b. SPEED (30 Nov 2026, Mark: "iron out any issues, slow responses"). Read from the DEPLOYED folder, every page of it.
+SITE_ALL = [os.path.join(d, f) for d, _, fs in os.walk(os.path.join(REPO, "site")) for f in fs if f.endswith(".html")]
+service = [os.path.relpath(p, REPO) for p in SITE_ALL if re.search(r"fonts\.googleapis\.com|fonts\.gstatic\.com", open(p, encoding="utf-8").read())]
+check(len(SITE_ALL) > 60 and not service, "no deployed page asks a font service for anything (the four old faces were still being fetched, render-blocking, on every page)", "%d of %d pages, e.g. %s" % (len(service), len(SITE_ALL), service[:2]))
+nopre = [os.path.relpath(p, REPO) for p in SITE_ALL if "/assets/css/design.css" in open(p, encoding="utf-8").read() and 'href="/assets/fonts/archivo-light-latin.woff2" as="font"' not in open(p, encoding="utf-8").read()]
+check(not nopre, "every page preloads the face its heading is set in (Archivo light), so the heading does not redraw", "%d pages, e.g. %s" % (len(nopre), nopre[:2]))
+vj = json.load(open(os.path.join(REPO, "site", "vercel.json"), encoding="utf-8"))
+rules = {h["source"]: {x["key"].lower(): x["value"] for x in h["headers"]} for h in vj.get("headers", [])}
+longc = [v.get("cache-control", "") for k, v in rules.items() if "fonts" in k or "img" in k]
+check(len(longc) >= 2 and all(re.search(r"max-age=(\d+)", c) and int(re.search(r"max-age=(\d+)", c).group(1)) >= 2592000 for c in longc), "vercel.json tells a browser to keep the fonts and the pictures for at least 30 days", rules)
+shortc = [v.get("cache-control", "") for k, v in rules.items() if "css" in k or "js" in k]
+check(shortc and all("stale-while-revalidate" in c and "immutable" not in c for c in shortc), "and to keep the stylesheet and script for a short while, refreshing behind the scenes (they change, and their names do not)", rules)
+check(len(vj.get("redirects", [])) >= 4 and "buildCommand" in vj, "vercel.json still carries its redirects and its build command")
+
 # 5. the specimen: in a preview build, both languages, and nowhere in production
 preview = tempfile.mkdtemp(prefix="design-preview-")
 built = subprocess.run([sys.executable, os.path.join(REPO, "website", "_src", "build.py"), "--preview", preview], capture_output=True, text=True)
@@ -106,7 +124,7 @@ for loc, path in pages.items():
     if not os.path.exists(path): check(False, "the %s specimen page is built in a preview" % loc); continue
     h = open(path, encoding="utf-8").read()
     check(('<html lang="%s"' % ("en-GB" if loc == "en" else "cy")) in h and 'name="robots" content="noindex' in h, "%s specimen: right language, noindex" % loc)
-    check(h.count('rel="preload"') == 1 and 'href="/assets/fonts/archivo-display.woff2" as="font"' in h, "%s specimen: preloads the display font and only that" % loc)
+    check(h.count('rel="preload"') == 2 and 'href="/assets/fonts/archivo-display.woff2" as="font"' in h and 'href="/assets/fonts/archivo-light-latin.woff2" as="font"' in h, "%s specimen: preloads the two Archivo files a page opens with, and nothing else (the light one since 30 Nov 2026: headings are set in it)" % loc)
     check("/assets/css/design.css" in h and "main.css" not in h and "showcase.css" not in h, "%s specimen: stands on the new stylesheet alone" % loc)
     check("Ŵŷ âêîôû ïë ẁẃẅ ỳý — Gwasanaethau Trin Gwallt a Barbwro" in h, "%s specimen: shows the glyph test string" % loc)
     check(all(v in h for v in TOKENS.values()) and "#574463" not in h, "%s specimen: shows all ten colours, and not the old heather" % loc)

@@ -80,7 +80,9 @@ test("salon on: every academy page links to the salon; nothing unconfirmed is in
 
 test("salon on: the committed folder IS the build, and a production deployment's build step changes nothing in it", () => {
   const mine = JSON.parse(read(SITE, "vercel.json"));
-  assert.deepEqual(Object.keys(mine).sort(), ["buildCommand", "outputDirectory", "redirects"]);
+  // RESTATED 30 Nov 2026: "headers" joins the three — what a browser may keep (fonts, pictures, stylesheet, script). Nothing about protection, environment or credentials.
+  assert.deepEqual(Object.keys(mine).sort(), ["buildCommand", "headers", "outputDirectory", "redirects"]);
+  assert.ok(mine.headers.every((h) => /^\/assets\//.test(h.source) && h.headers.length === 1 && h.headers[0].key === "Cache-Control"), "a header rule that is not a cache rule on /assets/");
   assert.equal(mine.outputDirectory, ".", "with a build command Vercel needs to be told the built site is this folder");
   assert.match(mine.buildCommand, /^cd \.\. && \(python3 website\/_src\/build\.py --vercel \|\| echo /, "the build step is not the guarded preview build");
   const state = () => execFileSync("git", ["--no-optional-locks", "status", "--porcelain", "--", "site"], { cwd: REPO, encoding: "utf8" });

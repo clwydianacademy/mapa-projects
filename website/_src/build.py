@@ -408,7 +408,15 @@ def redirects(pages):
     # outputDirectory: once a build command exists Vercel looks for a folder called `public`
     # and fails the deployment without one (the first attempt, 24 Nov 2026, failed in three
     # seconds). The built site IS this folder, so say so.
-    write("vercel.json", json.dumps({"buildCommand": command, "outputDirectory": ".", "redirects": rules}, indent=2) + "\n")
+    # WHAT A BROWSER MAY KEEP (30 Nov 2026). Without this the host tells it to ask again for every file on every page.
+    # Fonts and pictures are kept for 30 days: a picture that is REPLACED must be given a new name. The stylesheet and the
+    # script change without changing name, so they are kept for an hour and refreshed behind the scenes for a day after.
+    keep = lambda value: [{"key": "Cache-Control", "value": value}]
+    headers = [{"source": "/assets/fonts/(.*)", "headers": keep("public, max-age=2592000, stale-while-revalidate=86400")},
+               {"source": "/assets/img/(.*)", "headers": keep("public, max-age=2592000, stale-while-revalidate=86400")},
+               {"source": "/assets/css/(.*)", "headers": keep("public, max-age=3600, stale-while-revalidate=86400")},
+               {"source": "/assets/js/(.*)", "headers": keep("public, max-age=3600, stale-while-revalidate=86400")}]
+    write("vercel.json", json.dumps({"buildCommand": command, "outputDirectory": ".", "redirects": rules, "headers": headers}, indent=2) + "\n")
     return len(wanted)
 
 def build():

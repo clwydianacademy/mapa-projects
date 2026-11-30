@@ -4942,3 +4942,37 @@ None new.
 
 - `main` fast-forwarded to `feat/salon`: headings in light wide capitals, the hero's words and section titles centred, Archivo's lighter weights (so the menu and buttons are now truly light), and the tests restated to the picture menu.
 - Every suite was read green before the push (the list is in the correction above).
+
+## BRIEF — 30 Nov 2026 — GO THROUGH THE WEBSITE: ISSUES, SLOW RESPONSES, AND THE FONTS (Mark)
+
+> Anything we can continue with building? It may be worth going through the website again to iron out any issues, slow responses and tweaking the fonts, eg changing them regularly like they do on Toni&Guy to get that feeling of luxury
+
+### REPORT — 30 Nov 2026 — SPEED, AND A THIRD VOICE IN THE TYPE
+
+**Measured first.** Nine pages of the built site on an emulated phone (slow 4G, a processor four times slower): 150 to 260 KB a page, nothing shifting as it loads, the main picture drawn in about 1.3 seconds. The pages themselves were not heavy. Two things were:
+
+- **Every one of the 71 pages still asked Google Fonts for a stylesheet and four typefaces (Fraunces, IBM Plex Mono, Inter, Jost) that the new design does not use.** That stylesheet blocks the page from drawing until it arrives, from another company's server. It was left in the head of every page when the design changed. Removed: no deployed page now asks a font service for anything. (It also means a visitor's address is no longer sent to Google by the site.)
+- **Nothing told a browser it could keep any file**, so every page asked the host again for every font, picture, stylesheet and script. `vercel.json` now carries cache rules for `/assets/` only: fonts and pictures 30 days, stylesheet and script one hour and refreshed behind the scenes for a day. **A picture that is REPLACED must now be given a new name**, or returning visitors keep the old one for up to 30 days. The redirects and the build command are unchanged; nothing about protection, environment or credentials is touched.
+- Every page now preloads the font its heading is set in.
+- NOT measured: the live site itself. This machine cannot reach it, so the before/after of the Google request is reasoned from the page source, not timed.
+
+**The fonts.** A third face, as an accent: **Cormorant Garamond italic** (SIL Open Font Licence, from `@fontsource/cormorant-garamond` 5.3.0; 24 KB, plus a 1.7 KB file cut down to the Welsh letters ŵ ŷ ẁ ẃ ẅ ỳ). The rhythm of a section is now: a small label in wide capitals → the heading in light wide capitals → ONE opening line in the italic serif → plain reading text in Inter.
+- In the serif: the line under the hero heading, the opening line under a section heading, quotations, and the step numerals (01, 02, 03), which are now heather-coloured italics in place of heavy black numbers.
+- Never in the serif: reading text, prices, buttons, forms, tables.
+- The labels on photograph tiles ("Start a career") and the "Menu" button follow the light wide capitals (they were the last heavy pieces; the tiles were listed as an open question yesterday).
+- Six font files, 137 KB in all, inside the 150 KB budget. A page fetches about 110 KB of them.
+
+**Guards, written first and watched fail:** no deployed page names a font service (failed: 71 of 71); every page preloads the light Archivo (failed); `vercel.json` cache rules for fonts and pictures, and for stylesheet and script (failed, failed); three typefaces and no fourth (failed); the accent has a token and the opening line uses it (failed); six font files under budget with their licences (failed); the serif's two files together hold every Welsh letter. Restated: the specimen's preload count (1 → 2); "exactly four deployed fonts" → six; `vercel.json` keys in `test_salon_pages.js` (+ `headers`, each a cache rule on `/assets/`); "no third typeface" in the browser suites → "no fourth". Gold step numerals failed the existing "gold text only on a dark surface" rule and were made heather.
+- **Run, each result read:** test_design 111/111 · test_showcase 17/17 · test_salon_pages 15/15 · test_enquiry 23/23 · design_browser 64/64 · design_components_browser 128/128 · salon_browser 320/320 · academy_browser 935/935 · check_claims, check_links, check_locale, check_forms, check_dates clean.
+- On `feat/salon` only. Not pushed to `main`.
+
+### NEEDS A HUMAN
+
+- **Mark to look at the preview and say "push".** A third typeface is a matter of taste: if the serif is wrong, it comes out by one token.
+- On inner pages with a long opening line (About), the centred hero panel is tall and covers the middle of the photograph. Options: shorter opening lines there, or the panel back at the lower left on those pages. Mark to say.
+- The display font file (37 KB) is now used only by the logo's name and a few small labels; it could be dropped for a lighter page if those go to the light face too.
+- The social-share image still has the old heavy heading.
+
+### WELSH FOR REVIEW
+
+- None: no new words.

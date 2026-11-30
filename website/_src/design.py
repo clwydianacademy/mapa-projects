@@ -135,6 +135,7 @@ def page(loc, manifest, photo_alt, ribbon="", legal=""):
 <meta name="theme-color" content="#2B1A35">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{"cy" if loc == "en" else "en-GB"}" href="{PATHS[other]}">
+<link rel="preload" href="/assets/fonts/archivo-light-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/design.css">
 <link rel="stylesheet" href="/assets/css/design-specimen.css">
