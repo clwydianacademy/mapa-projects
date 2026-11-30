@@ -2,20 +2,14 @@
    CLWYDIAN — the design system of 29 November 2026.
    docs/CODER-PLAN-design-rebuild-2026-11-29.md, section 3. One file, both sites.
 
-   Two typefaces and no third: Archivo (display) and Inter (text), both SIL OFL,
+   Two typefaces and no third: the display face (display) and Inter (text), both SIL OFL,
    both served from this origin, both cut to Latin + Welsh (scripts/subset_fonts.py).
    Only the display face is preloaded.
    ========================================================================== */
-@font-face { font-family: "Archivo"; src: url("/assets/fonts/archivo-display.woff2") format("woff2"); font-weight: 700 900; font-stretch: 62% 100%; font-style: normal; font-display: swap; }
-/* THE SAME TYPEFACE AT ITS LIGHTER WEIGHTS (29 Nov 2026), for the menu, the buttons and the headings in light capitals set wide.
-   The display file above holds 700 to 900 only, so "400" there drew as 700. Two small files, split the way the foundry's own
-   are: the second holds the Welsh letters the first does not (ŵ ŷ ẁ ẃ ẅ ỳ) and is fetched only by a page that uses them. */
-@font-face { font-family: "Archivo"; src: url("/assets/fonts/archivo-light-latin.woff2") format("woff2"); font-weight: 300 600; font-stretch: 100%; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "Archivo"; src: url("/assets/fonts/archivo-light-latin-ext.woff2") format("woff2"); font-weight: 300 600; font-stretch: 100%; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-/* THE ACCENT (30 Nov 2026, Mark: "changing them regularly … to get that feeling of luxury"): an italic serif for the opening line under
-   a heading, a quotation and the step numerals. One weight, italic only. The second file is the six Welsh letters the first lacks. */
-@font-face { font-family: "Cormorant Garamond"; src: url("/assets/fonts/cormorant-italic-latin.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "Cormorant Garamond"; src: url("/assets/fonts/cormorant-italic-welsh.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; unicode-range: U+0174-0177,U+1E80-1E85,U+1EF2-1EF3; }
+/* THE DISPLAY FACE IS JOST (30 Nov 2026 — Mark, of the italic serif and the capitals before it: "I don't like the script or sans"):
+   a geometric sans in the Futura manner, one variable file for every weight. The second file is the Welsh letters the first lacks. */
+@font-face { font-family: "Jost"; src: url("/assets/fonts/jost-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Jost"; src: url("/assets/fonts/jost-welsh.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0174-0177,U+1E80-1E85,U+1EF2-1EF3; }
 @font-face { font-family: "Inter"; src: url("/assets/fonts/inter-text.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
 
 :root {
@@ -32,9 +26,8 @@
   --error: #B3261E;
   --forest: #0E2A1C;         /* the Draft notices: a forest green as deep as the dark heather (Mark, 29 Nov 2026) */
 
-  --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Jost", "Futura", "Century Gothic", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
   --font-text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-accent: "Cormorant Garamond", "Iowan Old Style", Georgia, "Times New Roman", serif;
 
   --content: 1520px;
   --gutter: clamp(1rem, 4vw, 3rem);
@@ -71,7 +64,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .display-xl { font-size: clamp(2.25rem, 3vw + 1rem, 4rem); font-weight: 400; font-stretch: 100%; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.1em; }
 .ds .display-l, .ds h1 { font-size: clamp(2rem, 2.4vw + 1rem, 3.25rem); font-weight: 400; font-stretch: 100%; line-height: 1.12; text-transform: uppercase; letter-spacing: 0.1em; }
 .ds h2, .ds .h2 { font-size: clamp(1.5rem, 1.2vw + 1rem, 2rem); font-weight: 400; font-stretch: 100%; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.12em; }
-.ds h3, .ds .h3 { font-size: 1.5rem; font-weight: 700; font-stretch: 100%; line-height: 1.15; text-transform: none; }
+.ds h3, .ds .h3 { font-size: 1.5rem; font-weight: 500; letter-spacing: 0.01em; font-stretch: 100%; line-height: 1.15; text-transform: none; }
 @media (max-width: 700px) {
   .ds .display-xl { font-size: 1.875rem; }
   .ds .display-l, .ds h1 { font-size: 1.75rem; }
@@ -80,8 +73,8 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 }
 .ds .eyebrow { font-family: var(--font-text); font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--heather); margin: 0 0 1rem; }
 .ds .on-dark .eyebrow, .ds .on-navy .eyebrow, .ds .image-band .eyebrow, .ds .site-footer .eyebrow { color: var(--gold); }
-/* the opening line under a heading: the accent serif, italic, a size up (a serif of this cut reads small) */
-.ds .lede { font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 1.5rem; line-height: 1.4; max-width: 44ch; }
+/* the opening line under a heading: the display face, upright, a size up from the reading text */
+.ds .lede { font-family: var(--font-display); font-weight: 400; font-size: 1.375rem; line-height: 1.5; letter-spacing: 0.01em; max-width: 46ch; }
 .ds .secondary { color: var(--grey-700); }
 .ds .price { font-family: var(--font-text); font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; white-space: nowrap; }
 @media (max-width: 700px) { .ds .price { font-size: 1.375rem; } }
@@ -149,7 +142,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 @media (max-width: 800px) { .ds .legacy .page-hero--photo { min-height: 0; } .ds .legacy .page-hero--photo > .hero-media { position: relative; inset: auto; height: 38svh; min-height: 240px; } .ds .legacy .page-hero--photo > .wrap { max-width: none; margin: 0; padding: 1.75rem var(--gutter) 2.25rem; } }
 .ds .hero .eyebrow { color: var(--gold); }
 .ds .hero .display-xl { max-width: 20ch; /* was 14ch for the condensed face: wide capitals with letter-spacing need more */ }
-.ds .hero-line { margin: 1.25rem 0 1.75rem; max-width: 40ch; font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 1.625rem; line-height: 1.35; }
+.ds .hero-line { margin: 1.25rem 0 1.75rem; max-width: 42ch; font-family: var(--font-display); font-weight: 400; font-size: 1.375rem; line-height: 1.5; letter-spacing: 0.01em; }
 @media (prefers-reduced-motion: no-preference) {
   .ds .hero-body { animation: ds-hero-in var(--t-hero) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   @keyframes ds-hero-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -294,7 +287,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 @media (max-width: 480px) { .ds .tile .tile-body { padding: 0.75rem; } .ds .tile .tile-name { font-size: 0.875rem; letter-spacing: 0.1em; } .ds .tile .arrow { display: none; } }
 .ds .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; list-style: none; margin: 0; padding: 0; }
 .ds .steps li { counter-increment: step; padding-top: 1.25rem; border-top: 1px solid currentColor; }
-.ds .steps li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 4.25rem; line-height: 1; margin-bottom: 0.75rem; color: var(--heather); }
+.ds .steps li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-display); font-weight: 400; font-size: 4rem; letter-spacing: 0.04em; line-height: 1; margin-bottom: 0.75rem; color: var(--bronze); }
 .ds .steps h3 { margin-bottom: 0.5rem; }
 .ds .steps p { margin: 0; }
 .ds .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
@@ -687,7 +680,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 .ds .legacy .faq-body { padding: 0 0 1.5rem; max-width: 68ch; }
 .ds .legacy .faq summary { font-size: 1.1875rem; }
 .ds .legacy .pull-quote { padding: 1.5rem 0 1.5rem 1.5rem; border-left: 4px solid var(--heather); }
-.ds .legacy .pull-quote p { font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 1.875rem; line-height: 1.3; margin: 0 0 0.5rem; }
+.ds .legacy .pull-quote p { font-family: var(--font-display); font-weight: 400; font-size: 1.625rem; line-height: 1.4; margin: 0 0 0.5rem; }
 .ds .legacy .pull-quote cite { font-style: normal; color: var(--grey-700); }
 .ds .legacy .trust-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .ds .legacy span.chip { display: inline-flex; align-items: center; padding: 0.3rem 0.75rem; background: var(--heather-tint); color: var(--ink); font-size: 0.9375rem; font-weight: 700; }
@@ -774,7 +767,7 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 /* the old pages' numbered steps, like the salon's */
 .ds .legacy .steps { counter-reset: step; gap: 2rem; }
 .ds .legacy .step { counter-increment: step; padding: 1.25rem 0 0; background: none; border: 0; border-top: 1px solid currentColor; border-radius: 0; }
-.ds .legacy .step::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 4.25rem; line-height: 1; margin-bottom: 0.75rem; color: var(--heather); }
+.ds .legacy .step::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-display); font-weight: 400; font-size: 4rem; letter-spacing: 0.04em; line-height: 1; margin-bottom: 0.75rem; color: var(--bronze); }
 /* ---- the inner pages opened out (29 Nov 2026): a photograph beside the first block, the facts on their own band ---- */
 .ds .legacy .split { align-items: center; }
 .ds .legacy .glance-wide .meta-panel dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 6rem); }
@@ -864,10 +857,8 @@ body.ds.ds--salon { background: var(--white); }   /* the salon's ground is white
 @media (max-width: 800px) { .ds .hero > .hero-body { margin: 0; } }
 .ds .legacy .page-hero .crumbs ol { justify-content: center; align-items: baseline; }
 
-/* THE RHYTHM OF A SECTION (30 Nov 2026): a small label in wide capitals, the heading in light wide capitals, then one line in the
-   italic serif, then plain reading text. On a phone the serif line is a little smaller; it is never the body of a page. */
-@media (max-width: 700px) { .ds .lede { font-size: 1.3125rem; } .ds .hero-line { font-size: 1.375rem; } .ds .legacy .pull-quote p { font-size: 1.5rem; } }
-.ds .legacy .page-hero .lede { font-size: 1.5rem; }
-.ds .legacy .steps li::before, .ds .steps li::before { font-variant-numeric: lining-nums; }
-.ds .faq summary { font-weight: 500; font-stretch: 100%; letter-spacing: 0.01em; }
+/* THE RHYTHM OF A SECTION (30 Nov 2026): a small label in wide capitals, the heading in light wide capitals, one opening line in
+   the same face at ordinary case, then plain reading text. */
+@media (max-width: 700px) { .ds .lede, .ds .hero-line { font-size: 1.25rem; } .ds .legacy .pull-quote p { font-size: 1.375rem; } }
+.ds .faq summary { font-weight: 500; letter-spacing: 0.01em; }
 .ds .nav-toggle > summary { font-family: var(--font-display); font-weight: 500; font-stretch: 100%; font-size: 0.8125rem; letter-spacing: var(--caps); text-transform: uppercase; border-width: 1px; padding-inline: 1rem; }
